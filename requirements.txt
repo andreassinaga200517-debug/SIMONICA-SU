@@ -1,6 +1,0 @@
-streamlit
-pandas
-psycopg2-binary
-plotly
-requests
-mysql-connector-python
