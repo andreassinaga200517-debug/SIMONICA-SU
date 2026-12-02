@@ -1,3 +1,4 @@
+from urllib.parse import quote
 import streamlit as st
 import pandas as pd
 import psycopg2
@@ -7,6 +8,8 @@ import plotly.express as px
 # ==========================================
 # 1. KONFIGURASI WEBSITE & TEMA STIKER
 # ==========================================
+
+URL_WEBSITE_SIMONICA = "https://simonica-su-brsfbk9bt4oatxd8hezwqt.streamlit.app/"
 
 st.set_page_config(
     page_title="SIMONICA-SU · Monitoring Cabai Sumut",
@@ -140,6 +143,64 @@ st.markdown(f"""
         color: #475569;
         margin: 0;
         line-height: 1.45;
+    }}
+
+    /* Kartu Bagikan / Share Website */
+    .share-card {{
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid #E2E8F0;
+        border-top: 4px solid #15803D;
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-top: 20px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }}
+
+    .share-card-title {{
+        font-size: 1rem;
+        font-weight: 800;
+        color: #14532D;
+        margin: 0 0 4px 0;
+    }}
+
+    .share-card-desc {{
+        font-size: 0.84rem;
+        color: #475569;
+        margin: 0 0 12px 0;
+    }}
+
+    .share-btn-row {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+    }}
+
+    .share-btn-wa {{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #16A34A;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 8px 14px;
+        border-radius: 10px;
+    }}
+
+    .share-btn-tg {{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #0284C7;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 8px 14px;
+        border-radius: 10px;
     }}
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
@@ -277,7 +338,7 @@ st.markdown(f"""
 
     /* Footer */
     .app-footer {{
-        margin-top: 28px;
+        margin-top: 20px;
         padding: 16px 20px;
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(8px);
@@ -446,6 +507,34 @@ def ringkas_pilihan(selected_items, all_items, stiker_label):
     return f"{stiker_label}: {len(selected_items)} dari {len(all_items)} dipilih"
 
 
+def tampilkan_bagian_share(url_link, info_ringkas=""):
+    pesan_share = (
+        f"🌶️ Pantau data produksi & harga cabai Sumatera Utara di SIMONICA-SU"
+        f"{f' ({info_ringkas})' if info_ringkas else ''}: {url_link}"
+    )
+    wa_url = f"https://wa.me/?text={quote(pesan_share)}"
+    tg_url = f"https://t.me/share/url?url={quote(url_link)}&text={quote(pesan_share)}"
+
+    st.markdown("""
+    <div class="share-card">
+        <p class="share-card-title">🔗 Bagikan Website SIMONICA-SU</p>
+        <p class="share-card-desc">Salin tautan aplikasi di bawah ini atau bagikan langsung ke rekan dan kelompok Anda.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.code(url_link, language="text")
+
+    st.markdown(
+        f"""
+        <div class="share-btn-row">
+            <a class="share-btn-wa" href="{wa_url}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>
+            <a class="share-btn-tg" href="{tg_url}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
 # ==========================================
 # 2. KONEKSI DATABASE
 # ==========================================
@@ -528,6 +617,19 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+with st.expander("🔗 Link Share Website SIMONICA-SU (Klik untuk Salin & Bagikan)"):
+    st.caption("Klik tombol salin di pojok kanan kotak link atau kirim langsung via aplikasi pesan:")
+    st.code(URL_WEBSITE_SIMONICA, language="text")
+    st.markdown(
+        f"""
+        <div class="share-btn-row">
+            <a class="share-btn-wa" href="https://wa.me/?text={quote(f'🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara): {URL_WEBSITE_SIMONICA}')}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>
+            <a class="share-btn-tg" href="https://t.me/share/url?url={quote(URL_WEBSITE_SIMONICA)}&text={quote('🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara)')}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # ==========================================
@@ -715,14 +817,18 @@ filtered_df = df[
     (df["komoditas"].isin(selected_komoditas))
 ]
 
+ringkas_tahun = ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")
+ringkas_kab = ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")
+ringkas_kom = ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Komoditas")
+
 st.markdown(
     f"""
     <div class="filter-summary-bar">
         <div class="filter-pill-group">
             <span style="font-size:0.84rem;font-weight:700;color:#334155;">🎯 Opsi Aktif:</span>
-            <span class="filter-pill">{ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")}</span>
-            <span class="filter-pill">{ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")}</span>
-            <span class="filter-pill green">{ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Komoditas")}</span>
+            <span class="filter-pill">{ringkas_tahun}</span>
+            <span class="filter-pill">{ringkas_kab}</span>
+            <span class="filter-pill green">{ringkas_kom}</span>
         </div>
         <span class="filter-pill amber">📦 {len(filtered_df):,} baris data</span>
     </div>
@@ -964,8 +1070,13 @@ elif menu == "📋 Data Cabai":
 
 
 # ==========================================
-# 12. FOOTER
+# 12. BAGIAN SHARE & FOOTER
 # ==========================================
+
+tampilkan_bagian_share(
+    URL_WEBSITE_SIMONICA,
+    info_ringkas=f"{menu} · {ringkas_tahun} · {ringkas_kom}"
+)
 
 st.markdown("""
 <div class="app-footer">
