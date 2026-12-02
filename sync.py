@@ -6,14 +6,13 @@ import plotly.express as px
 
 
 # ==========================================
-# 1. KONFIGURASI WEBSITE, PEMBUAT & TEMA STIKER
+# 1. KONFIGURASI WEBSITE, AKUN ADMIN & TEMA
 # ==========================================
 
 URL_WEBSITE_SIMONICA = "https://simonica-su-brsfbk9bt4oatxd8hezwqt.streamlit.app/"
 
-# Ganti email dan password di bawah ini dengan milik Anda sebelum commit
-DEFAULT_ADMIN_EMAIL = "andreassinaga200517@gmail.com"
-DEFAULT_ADMIN_PASSWORD = "AdminSimonica2026!"
+ADMIN_EMAIL = "andreassinaga200517@gmail.com"
+ADMIN_PASSWORD = "AdminSimonica2026!"
 
 st.set_page_config(
     page_title="SIMONICA-SU · Monitoring Cabai Sumut",
@@ -83,7 +82,7 @@ st.markdown(f"""
         font-weight: 600;
     }}
 
-    /* Shape background putih untuk seluruh widget kontrol (Selectbox, Radio, Multiselect, Input, Form) */
+    /* Shape background putih untuk seluruh widget kontrol */
     .main [data-testid="stSelectbox"],
     .main [data-testid="stRadio"],
     .main [data-testid="stMultiSelect"],
@@ -102,7 +101,6 @@ st.markdown(f"""
         margin-bottom: 8px;
     }}
 
-    /* Kotak input di dalam Selectbox, Multiselect & Text/Number Input */
     [data-baseweb="select"] > div,
     [data-baseweb="input"] > div {{
         background-color: #F8FAFC !important;
@@ -116,7 +114,6 @@ st.markdown(f"""
         color: #0F172A !important;
     }}
 
-    /* Menu dropdown saat Selectbox/Multiselect dibuka */
     [data-baseweb="popover"],
     [data-baseweb="menu"],
     ul[role="listbox"] {{
@@ -139,7 +136,6 @@ st.markdown(f"""
         color: #991B1B !important;
     }}
 
-    /* Shape background untuk Tabs di Mode Admin */
     .main [data-testid="stTabs"] {{
         background: rgba(255, 255, 255, 0.96) !important;
         padding: 14px 16px;
@@ -148,7 +144,6 @@ st.markdown(f"""
         box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
     }}
 
-    /* Shape background untuk Expander & seluruh isinya */
     .main [data-testid="stExpander"],
     [data-testid="stSidebar"] [data-testid="stExpander"] {{
         background: rgba(255, 255, 255, 0.96) !important;
@@ -178,7 +173,6 @@ st.markdown(f"""
         border-radius: 0 0 16px 16px !important;
     }}
 
-    /* Shape background untuk Alert / Warning / Info & Tombol */
     [data-testid="stAlert"] {{
         background: rgba(255, 255, 255, 0.96) !important;
         border-radius: 14px !important;
@@ -203,6 +197,39 @@ st.markdown(f"""
     [data-testid="stFormSubmitButton"] button:hover {{
         background: #FEF2F2 !important;
         color: #7F1D1D !important;
+    }}
+
+    /* Kartu Halaman Login Awal */
+    .login-role-card {{
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(203, 213, 225, 0.95);
+        border-radius: 18px;
+        padding: 22px 24px;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+        height: 100%;
+    }}
+
+    .login-role-card.admin-card {{
+        border-top: 5px solid #DC2626;
+    }}
+
+    .login-role-card.user-card {{
+        border-top: 5px solid #15803D;
+    }}
+
+    .login-card-title {{
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #0F172A !important;
+        margin: 0 0 6px 0;
+    }}
+
+    .login-card-desc {{
+        font-size: 0.88rem;
+        color: #334155 !important;
+        font-weight: 500 !important;
+        margin: 0 0 14px 0;
+        line-height: 1.5;
     }}
 
     /* Hero Banner dengan Background Cabai yang Ikut Scroll */
@@ -482,7 +509,6 @@ st.markdown(f"""
         line-height: 1.4;
     }}
 
-    /* Shape label kategori di Sidebar */
     .filter-box-label {{
         background: #FEF2F2;
         border: 1px solid #FECACA;
@@ -704,7 +730,7 @@ def tampilkan_bagian_share(url_link, info_ringkas=""):
 
 
 # ==========================================
-# 2. KONEKSI DATABASE & AUTH PEMBUAT
+# 2. KONEKSI DATABASE & AUTH
 # ==========================================
 
 def get_database_url():
@@ -719,22 +745,10 @@ def get_database_url():
         st.stop()
 
 
-def get_admin_credentials():
-    try:
-        admin_email = str(st.secrets["admin"]["email"]).strip().lower()
-        admin_pass = str(st.secrets["admin"]["password"]).strip()
-        if admin_email and admin_pass:
-            return admin_email, admin_pass
-    except Exception:
-        pass
-    return DEFAULT_ADMIN_EMAIL.strip().lower(), DEFAULT_ADMIN_PASSWORD.strip()
-
-
 def cek_login_admin(email_input, password_input):
-    admin_email, admin_pass = get_admin_credentials()
     return (
-        email_input.strip().lower() == admin_email
-        and password_input.strip() == admin_pass
+        email_input.strip().lower() == ADMIN_EMAIL.strip().lower()
+        and password_input == ADMIN_PASSWORD
     )
 
 
@@ -791,7 +805,72 @@ def execute_query(query, params=None):
 
 
 # ==========================================
-# 3. TAMPILAN AWAL & HEADER WEBSITE
+# 3. LAYAR LOGIN AWAL (ADMIN VS PENGGUNA)
+# ==========================================
+
+if "role" not in st.session_state:
+    st.session_state["role"] = None
+
+if st.session_state["role"] is None:
+    st.markdown("""
+    <div class="hero-card">
+        <div class="hero-badge">🔐 Portal Masuk SIMONICA-SU</div>
+        <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
+        <p class="hero-subtitle">
+            Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk:
+            <strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau
+            <strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    col_admin_login, col_user_login = st.columns(2)
+
+    with col_admin_login:
+        st.markdown("""
+        <div class="login-role-card admin-card">
+            <p class="login-card-title">🛠️ Masuk sebagai Admin (Bisa Edit)</p>
+            <p class="login-card-desc">
+                Khusus pembuat/pengelola untuk menambah, mengubah, dan menghapus data cabai.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        with st.form("form_login_awal_admin"):
+            email_login = st.text_input("Email Admin", placeholder=ADMIN_EMAIL)
+            pass_login = st.text_input("Password Admin", type="password", placeholder="Masukkan password")
+            submit_admin = st.form_submit_button("🔓 Masuk sebagai Admin", width="stretch")
+
+            if submit_admin:
+                if cek_login_admin(email_login, pass_login):
+                    st.session_state["role"] = "admin"
+                    st.rerun()
+                else:
+                    st.error("Email atau password admin salah.")
+
+    with col_user_login:
+        st.markdown("""
+        <div class="login-role-card user-card">
+            <p class="login-card-title">👤 Masuk sebagai Pengguna (Tidak Bisa Edit)</p>
+            <p class="login-card-desc">
+                Akses lihat dashboard, grafik produksi & harga, filter data, serta unduh CSV tanpa hak edit.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        if st.button("➡️ Masuk sebagai Pengguna", width="stretch"):
+            st.session_state["role"] = "user"
+            st.rerun()
+
+    st.stop()
+
+
+is_admin = st.session_state["role"] == "admin"
+
+
+# ==========================================
+# 4. HEADER WEBSITE SETELAH MASUK
 # ==========================================
 
 st.markdown("""
@@ -843,7 +922,7 @@ with st.expander("🔗 Link Share Website SIMONICA-SU (Klik untuk Salin & Bagika
 
 
 # ==========================================
-# 4. MENGAMBIL DATA DARI DATABASE
+# 5. MENGAMBIL & MEMBERSIHKAN DATA
 # ==========================================
 
 @st.cache_data(ttl=300)
@@ -877,11 +956,6 @@ if df.empty:
     st.warning("Belum terdapat data pada database.")
     st.stop()
 
-
-# ==========================================
-# 5. MEMBERSIHKAN DATA
-# ==========================================
-
 kolom_numerik = [
     "produksi_kw",
     "harga_produsen_per_kg",
@@ -893,11 +967,8 @@ for kolom in kolom_numerik:
 
 
 # ==========================================
-# 6. SIDEBAR NAVIGASI, MODE PEMBUAT & OPSI PILIHAN FILTER
+# 6. SIDEBAR NAVIGASI, STATUS PERAN & FILTER
 # ==========================================
-
-if "is_admin" not in st.session_state:
-    st.session_state["is_admin"] = False
 
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -906,6 +977,15 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+if is_admin:
+    st.sidebar.success(f"🛠️ Mode Admin (Bisa Edit)\n{ADMIN_EMAIL}")
+else:
+    st.sidebar.info("👤 Mode Pengguna (Tidak Bisa Edit)")
+
+if st.sidebar.button("🚪 Ganti Peran / Keluar", width="stretch"):
+    st.session_state["role"] = None
+    st.rerun()
+
 daftar_halaman = [
     "🏠 Dashboard Utama",
     "🌾 Statistik Produksi",
@@ -913,8 +993,8 @@ daftar_halaman = [
     "📋 Data Cabai"
 ]
 
-if st.session_state["is_admin"]:
-    daftar_halaman.append("🛠️ Kelola & Edit Website (Admin)")
+if is_admin:
+    daftar_halaman.append("🛠️ Kelola & Edit Data (Admin)")
 
 menu = st.sidebar.radio(
     "🧭 Halaman Tampilan",
@@ -1024,25 +1104,6 @@ else:
             key="pilih_komoditas_pills"
         )
 
-# --- Panel Login Pembuat ---
-st.sidebar.divider()
-if not st.session_state["is_admin"]:
-    with st.sidebar.expander("🔐 Masuk Sebagai Pembuat"):
-        input_email = st.text_input("Email Pembuat", key="login_admin_email")
-        input_pass = st.text_input("Password", type="password", key="login_admin_pass")
-        if st.button("🔓 Masuk Mode Edit", width="stretch"):
-            if cek_login_admin(input_email, input_pass):
-                st.session_state["is_admin"] = True
-                st.rerun()
-            else:
-                st.error("Email atau password pembuat tidak sesuai.")
-else:
-    admin_aktif, _ = get_admin_credentials()
-    st.sidebar.success(f"✅ Mode Pembuat Aktif ({admin_aktif})")
-    if st.sidebar.button("🚪 Keluar dari Mode Pembuat", width="stretch"):
-        st.session_state["is_admin"] = False
-        st.rerun()
-
 
 # ==========================================
 # 7. FILTER DATA & RINGKASAN OPSI AKTIF
@@ -1057,6 +1118,7 @@ filtered_df = df[
 ringkas_tahun = ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")
 ringkas_kab = ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")
 ringkas_kom = ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Komoditas")
+label_peran = "🛠️ Admin (Bisa Edit)" if is_admin else "👤 Pengguna (Tidak Bisa Edit)"
 
 st.markdown(
     f"""
@@ -1066,6 +1128,7 @@ st.markdown(
             <span class="filter-pill">{ringkas_tahun}</span>
             <span class="filter-pill">{ringkas_kab}</span>
             <span class="filter-pill green">{ringkas_kom}</span>
+            <span class="filter-pill amber">{label_peran}</span>
         </div>
         <span class="filter-pill amber">📦 {len(filtered_df):,} baris data</span>
     </div>
@@ -1073,13 +1136,13 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-if filtered_df.empty and menu != "🛠️ Kelola & Edit Website (Admin)":
+if filtered_df.empty and menu != "🛠️ Kelola & Edit Data (Admin)":
     st.warning("Tidak ada data sesuai opsi pilihan yang dipilih. Coba ubah pilihan di panel samping atau klik Reset.")
     st.stop()
 
 
 # ==========================================
-# 8. DASHBOARD UTAMA
+# 8. HALAMAN-HALAMAN DASHBOARD
 # ==========================================
 
 if menu == "🏠 Dashboard Utama":
@@ -1138,10 +1201,6 @@ if menu == "🏠 Dashboard Utama":
     st.plotly_chart(fig, width="stretch")
 
 
-# ==========================================
-# 9. STATISTIK PRODUKSI
-# ==========================================
-
 elif menu == "🌾 Statistik Produksi":
     col_j1, col_c1 = st.columns([2, 2])
     with col_j1:
@@ -1199,10 +1258,6 @@ elif menu == "🌾 Statistik Produksi":
     )
     st.plotly_chart(fig2, width="stretch")
 
-
-# ==========================================
-# 10. STATISTIK HARGA
-# ==========================================
 
 elif menu == "💰 Statistik Harga":
     section_heading("💸 Dinamika Harga Cabai")
@@ -1266,10 +1321,6 @@ elif menu == "💰 Statistik Harga":
     st.plotly_chart(fig2, width="stretch")
 
 
-# ==========================================
-# 11. DATA CABAI
-# ==========================================
-
 elif menu == "📋 Data Cabai":
     section_heading("📋 Tabel Data Produksi & Harga Cabai")
 
@@ -1306,18 +1357,14 @@ elif menu == "📋 Data Cabai":
     )
 
 
-# ==========================================
-# 12. HALAMAN KHUSUS PEMBUAT (ADMIN EDIT)
-# ==========================================
-
-elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_admin"]:
-    section_heading("🛠️ Panel Pengelolaan Pembuat SIMONICA-SU")
-    st.info("Halaman ini hanya terlihat oleh Anda setelah masuk menggunakan email pembuat.")
+elif menu == "🛠️ Kelola & Edit Data (Admin)" and is_admin:
+    section_heading("🛠️ Panel Kelola & Edit Data (Khusus Admin)")
+    st.info("Anda masuk sebagai Admin sehingga data dapat ditambah, diubah, atau dihapus.")
 
     tab_tambah, tab_edit, tab_hapus = st.tabs([
-        "➕ Tambah Data Cabai",
-        "✏️ Edit Data Cabai",
-        "🗑️ Hapus Data Cabai"
+        "➕ Tambah Data",
+        "✏️ Edit Data",
+        "🗑️ Hapus Data"
     ])
 
     with tab_tambah:
@@ -1332,7 +1379,7 @@ elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_ad
                 hrg_prod_baru = st.number_input("💰 Harga Produsen (Rp/kg)", min_value=0.0, step=500.0)
                 hrg_kons_baru = st.number_input("💵 Harga Konsumen (Rp/kg)", min_value=0.0, step=500.0)
 
-            simpan = st.form_submit_button("💾 Simpan Data Baru ke Database")
+            simpan = st.form_submit_button("💾 Simpan Data Baru")
             if simpan:
                 if not kab_baru.strip():
                     st.warning("Nama kabupaten/kota wajib diisi.")
@@ -1349,7 +1396,7 @@ elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_ad
                         (kode_baru, int(tahun_baru), kab_baru.strip(), prod_baru, hrg_prod_baru, hrg_kons_baru)
                     )
                     st.cache_data.clear()
-                    st.success("Data baru berhasil disimpan dan tampilan web diperbarui!")
+                    st.success("Data baru berhasil disimpan!")
                     st.rerun()
 
     with tab_edit:
@@ -1368,7 +1415,7 @@ elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_ad
         ]
 
         if baris_edit.empty:
-            st.warning("Kombinasi kode, tahun, dan kabupaten tersebut tidak ditemukan di database.")
+            st.warning("Kombinasi kode, tahun, dan kabupaten tersebut tidak ditemukan.")
         else:
             row_awal = baris_edit.iloc[0]
             with st.form("form_edit_cabai"):
@@ -1429,12 +1476,12 @@ elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_ad
             """
             execute_query(query_delete, (hapus_kode, int(hapus_tahun), hapus_kab))
             st.cache_data.clear()
-            st.success("Data berhasil dihapus dari database.")
+            st.success("Data berhasil dihapus.")
             st.rerun()
 
 
 # ==========================================
-# 13. BAGIAN SHARE & FOOTER
+# 9. BAGIAN SHARE & FOOTER
 # ==========================================
 
 tampilkan_bagian_share(
