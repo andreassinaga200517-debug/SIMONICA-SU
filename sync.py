@@ -6,12 +6,12 @@ import plotly.express as px
 
 
 # ==========================================
-# 1. KONFIGURASI WEBSITE & TEMA STIKER
+# 1. KONFIGURASI WEBSITE, PEMBUAT & TEMA STIKER
 # ==========================================
 
 URL_WEBSITE_SIMONICA = "https://simonica-su-brsfbk9bt4oatxd8hezwqt.streamlit.app/"
 
-# Akun Pembuat (Admin) - Otomatis memakai Secrets [admin] jika ada, atau fallback di bawah
+# Ganti email dan password di bawah ini dengan milik Anda sebelum commit
 DEFAULT_ADMIN_EMAIL = "andreassinaga200517@gmail.com"
 DEFAULT_ADMIN_PASSWORD = "AdminSimonica2026!"
 
@@ -704,7 +704,7 @@ def tampilkan_bagian_share(url_link, info_ringkas=""):
 
 
 # ==========================================
-# 2. KONEKSI DATABASE & AUTH PEMBUAT (LANGKAH B)
+# 2. KONEKSI DATABASE & AUTH PEMBUAT
 # ==========================================
 
 def get_database_url():
@@ -721,18 +721,20 @@ def get_database_url():
 
 def get_admin_credentials():
     try:
-        admin_email = st.secrets["admin"]["email"].strip().lower()
-        admin_pass = st.secrets["admin"]["password"]
-        return admin_email, admin_pass
+        admin_email = str(st.secrets["admin"]["email"]).strip().lower()
+        admin_pass = str(st.secrets["admin"]["password"]).strip()
+        if admin_email and admin_pass:
+            return admin_email, admin_pass
     except Exception:
-        return DEFAULT_ADMIN_EMAIL.strip().lower(), DEFAULT_ADMIN_PASSWORD
+        pass
+    return DEFAULT_ADMIN_EMAIL.strip().lower(), DEFAULT_ADMIN_PASSWORD.strip()
 
 
 def cek_login_admin(email_input, password_input):
     admin_email, admin_pass = get_admin_credentials()
     return (
         email_input.strip().lower() == admin_email
-        and password_input == admin_pass
+        and password_input.strip() == admin_pass
     )
 
 
@@ -1022,7 +1024,7 @@ else:
             key="pilih_komoditas_pills"
         )
 
-# --- Panel Login Pembuat (Langkah B) ---
+# --- Panel Login Pembuat ---
 st.sidebar.divider()
 if not st.session_state["is_admin"]:
     with st.sidebar.expander("🔐 Masuk Sebagai Pembuat"):
@@ -1305,7 +1307,7 @@ elif menu == "📋 Data Cabai":
 
 
 # ==========================================
-# 12. HALAMAN KHUSUS PEMBUAT (ADMIN EDIT - LANGKAH B)
+# 12. HALAMAN KHUSUS PEMBUAT (ADMIN EDIT)
 # ==========================================
 
 elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_admin"]:
