@@ -21,83 +21,131 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-st.markdown("""
+# Latar belakang foto pertanian cabai dengan overlay gelap agar teks tetap terbaca jelas
+BG_PERKEBUNAN_CABAI = (
+    "https://images.unsplash.com/photo-1592924357228-91a4daadcfea"
+    "?auto=format&fit=crop&w=1600&q=80"
+)
+
+st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    html, body, [class*="css"] {
+    html, body, [class*="css"] {{
         font-family: 'Plus Jakarta Sans', sans-serif;
-    }
+    }}
 
-    .stApp {
-        background: linear-gradient(180deg, #FEF6F6 0%, #F8FAFC 220px, #F8FAFC 100%);
-    }
+    /* Latar Belakang Website Keseluruhan */
+    .stApp {{
+        background:
+            linear-gradient(180deg, rgba(254, 246, 246, 0.90) 0%, rgba(248, 250, 252, 0.95) 360px, rgba(248, 250, 252, 0.98) 100%),
+            url("{BG_PERKEBUNAN_CABAI}") center / cover fixed no-repeat;
+    }}
 
-    .block-container {
-        padding-top: 2rem;
+    .block-container {{
+        padding-top: 1.75rem;
         padding-bottom: 2.5rem;
-    }
+    }}
 
-    /* Hero Banner Tema Cabai Sumatera Utara */
-    .hero-card {
-        background: linear-gradient(125deg, #7F1D1D 0%, #B91C1C 55%, #14532D 135%);
+    /* Tampilan Awal / Hero Banner dengan Latar Belakang Foto & Gradasi Tema Cabai */
+    .hero-card {{
+        position: relative;
+        overflow: hidden;
+        background:
+            linear-gradient(115deg, rgba(69, 10, 10, 0.88) 0%, rgba(153, 27, 27, 0.78) 52%, rgba(20, 83, 45, 0.84) 100%),
+            url("{BG_PERKEBUNAN_CABAI}") center / cover no-repeat;
         color: #FFFFFF;
-        padding: 28px 32px;
-        border-radius: 20px;
-        box-shadow: 0 12px 28px rgba(127, 29, 29, 0.14);
+        padding: 34px 36px;
+        border-radius: 22px;
+        box-shadow: 0 16px 34px rgba(69, 10, 10, 0.18);
         margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-    }
+        border: 1px solid rgba(255, 255, 255, 0.22);
+    }}
 
-    .hero-badge {
+    .hero-badge {{
         display: inline-block;
-        background: rgba(255, 255, 255, 0.16);
+        background: rgba(254, 240, 138, 0.18);
         color: #FEF08A;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
-        padding: 5px 12px;
+        padding: 6px 13px;
         border-radius: 999px;
-        margin-bottom: 10px;
-    }
+        margin-bottom: 12px;
+        border: 1px solid rgba(254, 240, 138, 0.35);
+    }}
 
-    .hero-title {
-        font-size: 2rem;
+    .hero-title {{
+        font-size: 2.15rem;
         font-weight: 800;
-        margin: 0 0 8px 0;
-        line-height: 1.2;
+        margin: 0 0 10px 0;
+        line-height: 1.18;
         color: #FFFFFF;
-    }
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }}
 
-    .hero-subtitle {
-        font-size: 0.98rem;
-        line-height: 1.6;
+    .hero-subtitle {{
+        font-size: 1rem;
+        line-height: 1.65;
         margin: 0;
-        color: #F1F5F9;
-        max-width: 820px;
-    }
+        color: #F8FAFC;
+        max-width: 840px;
+    }}
 
-    .hero-stickers {
+    .hero-stickers {{
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 14px;
-    }
+        margin-top: 16px;
+    }}
 
-    .sticker-chip {
-        background: rgba(255, 255, 255, 0.14);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+    .sticker-chip {{
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         color: #FFFFFF;
         font-size: 0.8rem;
         font-weight: 600;
-        padding: 4px 11px;
+        padding: 5px 12px;
         border-radius: 999px;
-    }
+    }}
+
+    /* Kartu Sorotan Awal di Halaman Utama */
+    .welcome-strip {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }}
+
+    .welcome-box {{
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 14px 16px;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }}
+
+    .welcome-box-title {{
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #7F1D1D;
+        margin: 0 0 4px 0;
+    }}
+
+    .welcome-box-text {{
+        font-size: 0.82rem;
+        color: #475569;
+        margin: 0;
+        line-height: 1.45;
+    }}
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
-    .filter-summary-bar {
-        background: #FFFFFF;
+    .filter-summary-bar {{
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
         border: 1px solid #E2E8F0;
         border-left: 5px solid #B91C1C;
         border-radius: 14px;
@@ -108,17 +156,17 @@ st.markdown("""
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }}
 
-    .filter-pill-group {
+    .filter-pill-group {{
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
-    }
+    }}
 
-    .filter-pill {
+    .filter-pill {{
         background: #FEF2F2;
         color: #991B1B;
         border: 1px solid #FECACA;
@@ -126,110 +174,113 @@ st.markdown("""
         border-radius: 999px;
         font-size: 0.8rem;
         font-weight: 600;
-    }
+    }}
 
-    .filter-pill.green {
+    .filter-pill.green {{
         background: #F0FDF4;
         color: #166534;
         border-color: #BBF7D0;
-    }
+    }}
 
-    .filter-pill.amber {
+    .filter-pill.amber {{
         background: #FFFBEB;
         color: #92400E;
         border-color: #FDE68A;
-    }
+    }}
 
     /* Kartu Metrik */
-    [data-testid="stMetric"] {
-        background: #FFFFFF;
+    [data-testid="stMetric"] {{
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
         padding: 18px 20px;
         border-radius: 16px;
         border: 1px solid #E2E8F0;
         border-top: 4px solid #DC2626;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
+    }}
 
-    [data-testid="stMetricLabel"] {
+    [data-testid="stMetricLabel"] {{
         font-size: 0.85rem !important;
         font-weight: 600 !important;
         color: #475569 !important;
-    }
+    }}
 
-    [data-testid="stMetricValue"] {
+    [data-testid="stMetricValue"] {{
         font-size: 1.55rem !important;
         font-weight: 800 !important;
         color: #0F172A !important;
-    }
+    }}
 
     /* Judul Bagian */
-    .section-header {
+    .section-header {{
         display: flex;
         align-items: center;
         gap: 10px;
         margin: 8px 0 14px 0;
         padding-bottom: 8px;
         border-bottom: 2px solid #FEE2E2;
-    }
+    }}
 
-    .section-title {
+    .section-title {{
         font-size: 1.2rem;
         font-weight: 700;
         color: #1E293B;
         margin: 0;
-    }
+    }}
 
     /* Sidebar Styling */
-    [data-testid="stSidebar"] {
-        background: #FFFFFF;
+    [data-testid="stSidebar"] {{
+        background: rgba(255, 255, 255, 0.98);
         border-right: 1px solid #E2E8F0;
-    }
+    }}
 
-    .sidebar-brand {
+    .sidebar-brand {{
         background: #FEF2F2;
         border: 1px solid #FECACA;
         border-radius: 14px;
         padding: 14px 16px;
         margin-bottom: 14px;
-    }
+    }}
 
-    .sidebar-brand-title {
+    .sidebar-brand-title {{
         font-weight: 800;
         font-size: 1rem;
         color: #991B1B;
         margin: 0 0 4px 0;
-    }
+    }}
 
-    .sidebar-brand-desc {
+    .sidebar-brand-desc {{
         font-size: 0.8rem;
         color: #475569;
         margin: 0;
         line-height: 1.4;
-    }
+    }}
 
-    .filter-box-label {
+    .filter-box-label {{
         font-size: 0.86rem;
         font-weight: 700;
         color: #7F1D1D;
         margin-top: 6px;
         margin-bottom: 4px;
-    }
+    }}
 
     /* Container Chart & Tabel */
     [data-testid="stPlotlyChart"],
-    [data-testid="stDataFrame"] {
-        background: #FFFFFF;
+    [data-testid="stDataFrame"] {{
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
         padding: 12px;
         border-radius: 16px;
         border: 1px solid #E2E8F0;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
-    }
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }}
 
     /* Footer */
-    .app-footer {
+    .app-footer {{
         margin-top: 28px;
         padding: 16px 20px;
-        background: #FFFFFF;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
         border: 1px solid #E2E8F0;
         border-radius: 14px;
         display: flex;
@@ -238,7 +289,7 @@ st.markdown("""
         gap: 8px;
         font-size: 0.84rem;
         color: #64748B;
-    }
+    }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -385,14 +436,14 @@ def buat_chart_multi_seri(data_df, x_col, y_col, color_col, jenis_chart, title_t
     return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=rotate_x)
 
 
-def ringkas_pilihan(selected_items, all_items, label_tunggal):
+def ringkas_pilihan(selected_items, all_items, stiker_label):
     if not selected_items:
-        return f"{label_tunggal}: Belum dipilih"
+        return f"{stiker_label}: Belum dipilih"
     if len(selected_items) == len(all_items):
-        return f"{label_tunggal}: Semua ({len(all_items)})"
+        return f"{stiker_label}: Semua ({len(all_items)})"
     if len(selected_items) <= 2:
-        return f"{label_tunggal}: {', '.join(str(x) for x in selected_items)}"
-    return f"{label_tunggal}: {len(selected_items)} dari {len(all_items)} dipilih"
+        return f"{stiker_label}: {', '.join(str(x) for x in selected_items)}"
+    return f"{stiker_label}: {len(selected_items)} dari {len(all_items)} dipilih"
 
 
 # ==========================================
@@ -441,16 +492,16 @@ def read_data(query, params=None):
 
 
 # ==========================================
-# 3. HEADER WEBSITE
+# 3. TAMPILAN AWAL & HEADER WEBSITE
 # ==========================================
 
 st.markdown("""
 <div class="hero-card">
-    <div class="hero-badge">🌶️ Provinsi Sumatera Utara · Agribisnis Komoditas Cabai</div>
+    <div class="hero-badge">🌶️ Selamat Datang di Portal Data Cabai Sumatera Utara</div>
     <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
     <p class="hero-subtitle">
         Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk
-        memantau produksi, harga di tingkat produsen, dan harga di tingkat konsumen
+        memantau produksi, harga di tingkat produsen, dan harga konsumen
         cabai merah keriting serta cabai rawit antar-kabupaten/kota.
     </p>
     <div class="hero-stickers">
@@ -459,6 +510,21 @@ st.markdown("""
         <span class="sticker-chip">💰 Harga Produsen</span>
         <span class="sticker-chip">💵 Harga Konsumen</span>
         <span class="sticker-chip">📍 Kab/Kota Sumut</span>
+    </div>
+</div>
+
+<div class="welcome-strip">
+    <div class="welcome-box">
+        <p class="welcome-box-title">🌾 Pantau Produksi Panen</p>
+        <p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>
+    </div>
+    <div class="welcome-box">
+        <p class="welcome-box-title">💰 Bandingkan Harga Pasar</p>
+        <p class="welcome-box-text">Amati pergerakan rata-rata harga produsen dan harga konsumen (Rp/kg) secara interaktif.</p>
+    </div>
+    <div class="welcome-box">
+        <p class="welcome-box-title">📥 Eksplorasi & Unduh CSV</p>
+        <p class="welcome-box-text">Saring data sesuai kebutuhan lalu unduh tabel hasil filter langsung dalam format CSV.</p>
     </div>
 </div>
 """, unsafe_allow_html=True)
