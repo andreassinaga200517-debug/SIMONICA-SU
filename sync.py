@@ -11,6 +11,10 @@ import plotly.express as px
 
 URL_WEBSITE_SIMONICA = "https://simonica-su-brsfbk9bt4oatxd8hezwqt.streamlit.app/"
 
+# Akun Pembuat (Admin) - Otomatis memakai Secrets [admin] jika ada, atau fallback di bawah
+DEFAULT_ADMIN_EMAIL = "andreassinaga200517@gmail.com"
+DEFAULT_ADMIN_PASSWORD = "AdminSimonica2026!"
+
 st.set_page_config(
     page_title="SIMONICA-SU · Monitoring Cabai Sumut",
     page_icon="🌶️",
@@ -24,7 +28,6 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-# Ganti ke URL Raw gambar cabai di repo Anda jika ingin gambar khusus
 BG_CABAI_SCROLL = (
     "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:"
     "ANd9GcSo2yWWy_lGZVHcy_4fuvL25FJWKeCSrDBCItGDw7sw0b8LDulckxUQfzlb8xbgMVv6SrsefSgJHOfp2jM"
@@ -80,13 +83,17 @@ st.markdown(f"""
         font-weight: 600;
     }}
 
-    /* Shape background putih untuk seluruh widget kontrol (Selectbox, Radio, Multiselect) */
+    /* Shape background putih untuk seluruh widget kontrol (Selectbox, Radio, Multiselect, Input, Form) */
     .main [data-testid="stSelectbox"],
     .main [data-testid="stRadio"],
     .main [data-testid="stMultiSelect"],
+    .main [data-testid="stTextInput"],
+    .main [data-testid="stNumberInput"],
+    .main [data-testid="stForm"],
     [data-testid="stSidebar"] [data-testid="stSelectbox"],
     [data-testid="stSidebar"] [data-testid="stRadio"],
-    [data-testid="stSidebar"] [data-testid="stMultiSelect"] {{
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"],
+    [data-testid="stSidebar"] [data-testid="stTextInput"] {{
         background: rgba(255, 255, 255, 0.96) !important;
         padding: 10px 14px;
         border-radius: 14px;
@@ -95,15 +102,17 @@ st.markdown(f"""
         margin-bottom: 8px;
     }}
 
-    /* Kotak input di dalam Selectbox & Multiselect */
-    [data-baseweb="select"] > div {{
+    /* Kotak input di dalam Selectbox, Multiselect & Text/Number Input */
+    [data-baseweb="select"] > div,
+    [data-baseweb="input"] > div {{
         background-color: #F8FAFC !important;
         color: #0F172A !important;
         border-color: #CBD5E1 !important;
     }}
 
     [data-baseweb="select"] span,
-    [data-baseweb="select"] div {{
+    [data-baseweb="select"] div,
+    [data-baseweb="input"] input {{
         color: #0F172A !important;
     }}
 
@@ -130,8 +139,18 @@ st.markdown(f"""
         color: #991B1B !important;
     }}
 
-    /* Shape background untuk Expander (Link Share) & seluruh isinya */
-    .main [data-testid="stExpander"] {{
+    /* Shape background untuk Tabs di Mode Admin */
+    .main [data-testid="stTabs"] {{
+        background: rgba(255, 255, 255, 0.96) !important;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(203, 213, 225, 0.95);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+    }}
+
+    /* Shape background untuk Expander & seluruh isinya */
+    .main [data-testid="stExpander"],
+    [data-testid="stSidebar"] [data-testid="stExpander"] {{
         background: rgba(255, 255, 255, 0.96) !important;
         border-radius: 16px !important;
         border: 1px solid rgba(203, 213, 225, 0.95) !important;
@@ -139,24 +158,27 @@ st.markdown(f"""
         margin-bottom: 16px;
     }}
 
-    .main [data-testid="stExpander"] summary {{
+    .main [data-testid="stExpander"] summary,
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {{
         background: rgba(254, 242, 242, 0.85) !important;
         border-radius: 14px !important;
         padding: 10px 14px !important;
     }}
 
-    .main [data-testid="stExpander"] summary p {{
+    .main [data-testid="stExpander"] summary p,
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary p {{
         color: #7F1D1D !important;
         font-weight: 800 !important;
     }}
 
-    .main [data-testid="stExpanderDetails"] {{
+    .main [data-testid="stExpanderDetails"],
+    [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {{
         background: #FFFFFF !important;
         padding: 12px 16px 16px 16px !important;
         border-radius: 0 0 16px 16px !important;
     }}
 
-    /* Shape background untuk Alert / Warning / Info & Tombol Download / Button */
+    /* Shape background untuk Alert / Warning / Info & Tombol */
     [data-testid="stAlert"] {{
         background: rgba(255, 255, 255, 0.96) !important;
         border-radius: 14px !important;
@@ -165,7 +187,8 @@ st.markdown(f"""
     }}
 
     [data-testid="stDownloadButton"] button,
-    [data-testid="stButton"] button {{
+    [data-testid="stButton"] button,
+    [data-testid="stFormSubmitButton"] button {{
         background: #FFFFFF !important;
         color: #991B1B !important;
         border: 1.5px solid #DC2626 !important;
@@ -176,7 +199,8 @@ st.markdown(f"""
     }}
 
     [data-testid="stDownloadButton"] button:hover,
-    [data-testid="stButton"] button:hover {{
+    [data-testid="stButton"] button:hover,
+    [data-testid="stFormSubmitButton"] button:hover {{
         background: #FEF2F2 !important;
         color: #7F1D1D !important;
     }}
@@ -680,7 +704,7 @@ def tampilkan_bagian_share(url_link, info_ringkas=""):
 
 
 # ==========================================
-# 2. KONEKSI DATABASE
+# 2. KONEKSI DATABASE & AUTH PEMBUAT (LANGKAH B)
 # ==========================================
 
 def get_database_url():
@@ -693,6 +717,23 @@ def get_database_url():
             "pada bagian [datawarehouse] -> url."
         )
         st.stop()
+
+
+def get_admin_credentials():
+    try:
+        admin_email = st.secrets["admin"]["email"].strip().lower()
+        admin_pass = st.secrets["admin"]["password"]
+        return admin_email, admin_pass
+    except Exception:
+        return DEFAULT_ADMIN_EMAIL.strip().lower(), DEFAULT_ADMIN_PASSWORD
+
+
+def cek_login_admin(email_input, password_input):
+    admin_email, admin_pass = get_admin_credentials()
+    return (
+        email_input.strip().lower() == admin_email
+        and password_input == admin_pass
+    )
 
 
 def read_data(query, params=None):
@@ -719,6 +760,29 @@ def read_data(query, params=None):
         st.error(f"Application Error: {type(e).__name__}: {e}")
         raise
 
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def execute_query(query, params=None):
+    conn = None
+    try:
+        database_url = get_database_url()
+        conn = psycopg2.connect(
+            database_url,
+            connect_timeout=20,
+            sslmode="require",
+            application_name="SIMONICA_SU_ADMIN"
+        )
+        with conn.cursor() as cur:
+            cur.execute(query, params)
+        conn.commit()
+    except Exception as e:
+        if conn:
+            conn.rollback()
+        st.error(f"Gagal menyimpan perubahan: {type(e).__name__}: {e}")
+        raise
     finally:
         if conn is not None:
             conn.close()
@@ -827,8 +891,11 @@ for kolom in kolom_numerik:
 
 
 # ==========================================
-# 6. SIDEBAR NAVIGASI & OPSI PILIHAN FILTER
+# 6. SIDEBAR NAVIGASI, MODE PEMBUAT & OPSI PILIHAN FILTER
 # ==========================================
+
+if "is_admin" not in st.session_state:
+    st.session_state["is_admin"] = False
 
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -837,14 +904,19 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+daftar_halaman = [
+    "🏠 Dashboard Utama",
+    "🌾 Statistik Produksi",
+    "💰 Statistik Harga",
+    "📋 Data Cabai"
+]
+
+if st.session_state["is_admin"]:
+    daftar_halaman.append("🛠️ Kelola & Edit Website (Admin)")
+
 menu = st.sidebar.radio(
     "🧭 Halaman Tampilan",
-    [
-        "🏠 Dashboard Utama",
-        "🌾 Statistik Produksi",
-        "💰 Statistik Harga",
-        "📋 Data Cabai"
-    ]
+    daftar_halaman
 )
 
 st.sidebar.divider()
@@ -950,6 +1022,25 @@ else:
             key="pilih_komoditas_pills"
         )
 
+# --- Panel Login Pembuat (Langkah B) ---
+st.sidebar.divider()
+if not st.session_state["is_admin"]:
+    with st.sidebar.expander("🔐 Masuk Sebagai Pembuat"):
+        input_email = st.text_input("Email Pembuat", key="login_admin_email")
+        input_pass = st.text_input("Password", type="password", key="login_admin_pass")
+        if st.button("🔓 Masuk Mode Edit", width="stretch"):
+            if cek_login_admin(input_email, input_pass):
+                st.session_state["is_admin"] = True
+                st.rerun()
+            else:
+                st.error("Email atau password pembuat tidak sesuai.")
+else:
+    admin_aktif, _ = get_admin_credentials()
+    st.sidebar.success(f"✅ Mode Pembuat Aktif ({admin_aktif})")
+    if st.sidebar.button("🚪 Keluar dari Mode Pembuat", width="stretch"):
+        st.session_state["is_admin"] = False
+        st.rerun()
+
 
 # ==========================================
 # 7. FILTER DATA & RINGKASAN OPSI AKTIF
@@ -980,7 +1071,7 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-if filtered_df.empty:
+if filtered_df.empty and menu != "🛠️ Kelola & Edit Website (Admin)":
     st.warning("Tidak ada data sesuai opsi pilihan yang dipilih. Coba ubah pilihan di panel samping atau klik Reset.")
     st.stop()
 
@@ -1214,7 +1305,134 @@ elif menu == "📋 Data Cabai":
 
 
 # ==========================================
-# 12. BAGIAN SHARE & FOOTER
+# 12. HALAMAN KHUSUS PEMBUAT (ADMIN EDIT - LANGKAH B)
+# ==========================================
+
+elif menu == "🛠️ Kelola & Edit Website (Admin)" and st.session_state["is_admin"]:
+    section_heading("🛠️ Panel Pengelolaan Pembuat SIMONICA-SU")
+    st.info("Halaman ini hanya terlihat oleh Anda setelah masuk menggunakan email pembuat.")
+
+    tab_tambah, tab_edit, tab_hapus = st.tabs([
+        "➕ Tambah Data Cabai",
+        "✏️ Edit Data Cabai",
+        "🗑️ Hapus Data Cabai"
+    ])
+
+    with tab_tambah:
+        with st.form("form_tambah_cabai"):
+            col_a, col_b = st.columns(2)
+            with col_a:
+                kode_baru = st.selectbox("🏷️ Kode Komoditas", ["CMK01", "CR01"])
+                tahun_baru = st.number_input("📅 Tahun", min_value=2015, max_value=2035, value=2025, step=1)
+                kab_baru = st.text_input("📍 Nama Kabupaten / Kota", placeholder="Contoh: Karo")
+            with col_b:
+                prod_baru = st.number_input("🌾 Produksi (kw)", min_value=0.0, step=10.0)
+                hrg_prod_baru = st.number_input("💰 Harga Produsen (Rp/kg)", min_value=0.0, step=500.0)
+                hrg_kons_baru = st.number_input("💵 Harga Konsumen (Rp/kg)", min_value=0.0, step=500.0)
+
+            simpan = st.form_submit_button("💾 Simpan Data Baru ke Database")
+            if simpan:
+                if not kab_baru.strip():
+                    st.warning("Nama kabupaten/kota wajib diisi.")
+                else:
+                    query_insert = """
+                        INSERT INTO cabai_pusat (
+                            kode_cabai, tahun, kabupaten, produksi_kw,
+                            harga_produsen_per_kg, harga_konsumen_per_kg
+                        )
+                        VALUES (%s, %s, %s, %s, %s, %s)
+                    """
+                    execute_query(
+                        query_insert,
+                        (kode_baru, int(tahun_baru), kab_baru.strip(), prod_baru, hrg_prod_baru, hrg_kons_baru)
+                    )
+                    st.cache_data.clear()
+                    st.success("Data baru berhasil disimpan dan tampilan web diperbarui!")
+                    st.rerun()
+
+    with tab_edit:
+        col_e1, col_e2, col_e3 = st.columns(3)
+        with col_e1:
+            edit_kode = st.selectbox("🏷️ Pilih Kode Cabai", sorted(df["kode_cabai"].unique()), key="edit_kode")
+        with col_e2:
+            edit_tahun = st.selectbox("📅 Pilih Tahun", sorted(df["tahun"].unique()), key="edit_tahun")
+        with col_e3:
+            edit_kab = st.selectbox("📍 Pilih Kabupaten", sorted(df["kabupaten"].unique()), key="edit_kab")
+
+        baris_edit = df[
+            (df["kode_cabai"] == edit_kode) &
+            (df["tahun"] == edit_tahun) &
+            (df["kabupaten"] == edit_kab)
+        ]
+
+        if baris_edit.empty:
+            st.warning("Kombinasi kode, tahun, dan kabupaten tersebut tidak ditemukan di database.")
+        else:
+            row_awal = baris_edit.iloc[0]
+            with st.form("form_edit_cabai"):
+                col_ea, col_eb, col_ec = st.columns(3)
+                with col_ea:
+                    prod_edit = st.number_input(
+                        "🌾 Produksi (kw)",
+                        min_value=0.0,
+                        value=float(row_awal["produksi_kw"]) if pd.notna(row_awal["produksi_kw"]) else 0.0,
+                        step=10.0
+                    )
+                with col_eb:
+                    hrg_prod_edit = st.number_input(
+                        "💰 Harga Produsen (Rp/kg)",
+                        min_value=0.0,
+                        value=float(row_awal["harga_produsen_per_kg"]) if pd.notna(row_awal["harga_produsen_per_kg"]) else 0.0,
+                        step=500.0
+                    )
+                with col_ec:
+                    hrg_kons_edit = st.number_input(
+                        "💵 Harga Konsumen (Rp/kg)",
+                        min_value=0.0,
+                        value=float(row_awal["harga_konsumen_per_kg"]) if pd.notna(row_awal["harga_konsumen_per_kg"]) else 0.0,
+                        step=500.0
+                    )
+
+                simpan_edit = st.form_submit_button("✅ Perbarui Data")
+                if simpan_edit:
+                    query_update = """
+                        UPDATE cabai_pusat
+                        SET produksi_kw = %s,
+                            harga_produsen_per_kg = %s,
+                            harga_konsumen_per_kg = %s
+                        WHERE kode_cabai = %s AND tahun = %s AND kabupaten = %s
+                    """
+                    execute_query(
+                        query_update,
+                        (prod_edit, hrg_prod_edit, hrg_kons_edit, edit_kode, int(edit_tahun), edit_kab)
+                    )
+                    st.cache_data.clear()
+                    st.success("Data berhasil diperbarui!")
+                    st.rerun()
+
+    with tab_hapus:
+        st.dataframe(df, width="stretch", hide_index=True)
+        col_h1, col_h2, col_h3 = st.columns(3)
+        with col_h1:
+            hapus_kode = st.selectbox("🏷️ Pilih Kode Cabai", sorted(df["kode_cabai"].unique()), key="hapus_kode")
+        with col_h2:
+            hapus_tahun = st.selectbox("📅 Pilih Tahun", sorted(df["tahun"].unique()), key="hapus_tahun")
+        with col_h3:
+            hapus_kab = st.selectbox("📍 Pilih Kabupaten", sorted(df["kabupaten"].unique()), key="hapus_kab")
+
+        if st.button("🗑️ Hapus Data Terpilih"):
+            query_delete = """
+                DELETE FROM cabai_pusat
+                WHERE kode_cabai = %s AND tahun = %s AND kabupaten = %s
+            """
+            execute_query(query_delete, (hapus_kode, int(hapus_tahun), hapus_kab))
+            st.cache_data.clear()
+            st.success("Data berhasil dihapus dari database.")
+            st.rerun()
+
+
+# ==========================================
+# 13. BAGIAN SHARE & FOOTER
 # ==========================================
 
 tampilkan_bagian_share(
