@@ -35,20 +35,18 @@ st.markdown("""
 # ==========================================
 
 def get_database_url():
-
     try:
         return st.secrets["datawarehouse"]["url"]
-
     except KeyError:
         st.error(
             "Konfigurasi database tidak ditemukan. "
-            "Periksa Secrets Streamlit Cloud."
+            "Periksa Secrets Streamlit Cloud (.streamlit/secrets.toml) "
+            "pada bagian [datawarehouse] -> url."
         )
         st.stop()
 
 
 def read_data(query, params=None):
-
     conn = None
 
     try:
@@ -62,7 +60,6 @@ def read_data(query, params=None):
         )
 
         with conn.cursor() as cur:
-
             cur.execute(query, params)
 
             columns = [
@@ -80,23 +77,18 @@ def read_data(query, params=None):
         return df
 
     except psycopg2.Error as e:
-
         st.error(
-            f"Database Error: {type(e)._name_}: {e}"
+            f"Database Error: {type(e).__name__}: {e}"
         )
-
         raise
 
     except Exception as e:
-
         st.error(
-            f"Application Error: {type(e)._name_}: {e}"
+            f"Application Error: {type(e).__name__}: {e}"
         )
-
         raise
 
     finally:
-
         if conn is not None:
             conn.close()
 
@@ -124,9 +116,7 @@ st.divider()
 # ==========================================
 
 @st.cache_data(ttl=300)
-
 def load_data():
-
     query = """
         SELECT
             kode_cabai,
@@ -136,31 +126,27 @@ def load_data():
             harga_produsen_per_kg,
             harga_konsumen_per_kg,
             CASE
-                WHEN kode_cabai LIKE 'CMK%%'
+                WHEN kode_cabai LIKE 'CMK%'
                     THEN 'Cabai Merah Keriting'
-                WHEN kode_cabai LIKE 'CR%%'
+                WHEN kode_cabai LIKE 'CR%'
                     THEN 'Cabai Rawit'
                 ELSE 'Tidak Diketahui'
             END AS komoditas
         FROM cabai
         ORDER BY tahun, kabupaten
     """
-
     return read_data(query)
 
 
 try:
     df = load_data()
-
 except Exception:
     st.error("Gagal mengambil data dari database.")
     st.stop()
 
 
 if df.empty:
-
     st.warning("Belum terdapat data pada database.")
-
     st.stop()
 
 
@@ -175,7 +161,6 @@ kolom_numerik = [
 ]
 
 for kolom in kolom_numerik:
-
     df[kolom] = pd.to_numeric(
         df[kolom],
         errors="coerce"
@@ -232,11 +217,9 @@ filtered_df = df[
 
 
 if filtered_df.empty:
-
     st.warning(
         "Tidak ada data sesuai filter yang dipilih."
     )
-
     st.stop()
 
 
@@ -260,7 +243,6 @@ menu = st.sidebar.radio(
 # ==========================================
 
 if menu == "Dashboard Utama":
-
     st.subheader("Ringkasan Data Cabai")
 
     total_produksi = filtered_df[
@@ -336,7 +318,6 @@ if menu == "Dashboard Utama":
 # ==========================================
 
 elif menu == "Statistik Produksi":
-
     st.subheader("Statistik Produksi Cabai")
 
     produksi_tahun = (
@@ -400,7 +381,6 @@ elif menu == "Statistik Produksi":
 # ==========================================
 
 elif menu == "Statistik Harga":
-
     st.subheader("Statistik Harga Cabai")
 
     harga_tahun = (
@@ -487,7 +467,6 @@ elif menu == "Statistik Harga":
 # ==========================================
 
 elif menu == "Data Cabai":
-
     st.subheader("Tabel Data Produksi dan Harga Cabai")
 
     tabel = filtered_df[
