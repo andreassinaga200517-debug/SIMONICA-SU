@@ -24,10 +24,10 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-# Latar belakang foto pertanian cabai dengan overlay gelap agar teks tetap terbaca jelas
+# Latar belakang foto panen cabai merah dengan overlay gradasi agar teks tetap terbaca jelas
 BG_PERKEBUNAN_CABAI = (
-    "https://images.unsplash.com/photo-1592924357228-91a4daadcfea"
-    "?auto=format&fit=crop&w=1600&q=80"
+    "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:"
+    "ANd9GcQhJyw8y_b2Q6RDT3ipLbaQWPbeOJS4JB0qRn6oOnYJmGOziSBAp1w0n-wLQM6BTqB4aaW1z8_raSVah4E"
 )
 
 st.markdown(f"""
@@ -50,7 +50,7 @@ st.markdown(f"""
         padding-bottom: 2.5rem;
     }}
 
-    /* Tampilan Awal / Hero Banner dengan Latar Belakang Foto & Gradasi Tema Cabai */
+    /* Tampilan Awal / Hero Banner dengan Latar Belakang Panen Cabai & Gradasi */
     .hero-card {{
         position: relative;
         overflow: hidden;
