@@ -132,7 +132,7 @@ def load_data():
                     THEN 'Cabai Rawit'
                 ELSE 'Tidak Diketahui'
             END AS komoditas
-        FROM cabai
+        FROM cabai_pusat
         ORDER BY tahun, kabupaten
     """
     return read_data(query)
