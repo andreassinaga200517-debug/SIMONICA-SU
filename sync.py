@@ -21,15 +21,17 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Warna chart: Merah untuk Cabai Merah Keriting, Hijau untuk Cabai Rawit
 WARNA_KOMODITAS = {
     "Cabai Merah Keriting": "#DC2626",
-    "Cabai Rawit": "#EA580C",
+    "Cabai Rawit": "#16A34A",
     "Tidak Diketahui": "#64748B"
 }
 
+# Gambar panen cabai merah segar
 BG_CABAI_SCROLL = (
-    "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:"
-    "ANd9GcSo2yWWy_lGZVHcy_4fuvL25FJWKeCSrDBCItGDw7sw0b8LDulckxUQfzlb8xbgMVv6SrsefSgJHOfp2jM"
+    "https://png.pngtree.com/thumb_back/fh260/background/20250704/"
+    "pngtree-fresh-red-chili-peppers-heap-spicy-food-harvest-image_17591770.webp"
 )
 
 st.markdown(f"""
@@ -40,7 +42,7 @@ st.markdown(f"""
         font-family: 'Plus Jakarta Sans', sans-serif;
     }}
 
-    /* Background cabai ikut di-scroll & terlihat jelas di sela-sela kartu */
+    /* Background cabai segar ikut di-scroll & terlihat jelas di sela-sela kartu */
     .stApp {{
         background-color: #F8FAFC;
         background-image:
@@ -76,10 +78,9 @@ st.markdown(f"""
     .main label,
     .main [data-testid="stWidgetLabel"] p,
     [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{
         color: #0F172A !important;
-        font-weight: 600;
+        font-weight: 500;
     }}
 
     /* Shape background putih untuk seluruh widget kontrol */
@@ -163,7 +164,7 @@ st.markdown(f"""
     .main [data-testid="stExpander"] summary p,
     [data-testid="stSidebar"] [data-testid="stExpander"] summary p {{
         color: #7F1D1D !important;
-        font-weight: 800 !important;
+        font-weight: 700 !important;
     }}
 
     .main [data-testid="stExpanderDetails"],
@@ -187,7 +188,7 @@ st.markdown(f"""
         color: #991B1B !important;
         border: 1.5px solid #DC2626 !important;
         border-radius: 12px !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         padding: 8px 16px !important;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }}
@@ -227,17 +228,17 @@ st.markdown(f"""
     .login-card-desc {{
         font-size: 0.88rem;
         color: #334155 !important;
-        font-weight: 500 !important;
+        font-weight: 400 !important;
         margin: 0 0 14px 0;
         line-height: 1.5;
     }}
 
-    /* Hero Banner dengan Background Cabai yang Ikut Scroll */
+    /* Hero Banner dengan Background Cabai Segar yang Ikut Scroll */
     .hero-card {{
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(115deg, rgba(69, 10, 10, 0.64) 0%, rgba(127, 29, 29, 0.54) 52%, rgba(20, 83, 45, 0.60) 100%),
+            linear-gradient(115deg, rgba(69, 10, 10, 0.62) 0%, rgba(127, 29, 29, 0.50) 52%, rgba(20, 83, 45, 0.58) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
         padding: 34px 36px;
@@ -325,7 +326,7 @@ st.markdown(f"""
     .welcome-box-text {{
         font-size: 0.84rem;
         color: #1E293B !important;
-        font-weight: 500 !important;
+        font-weight: 400 !important;
         margin: 0;
         line-height: 1.45;
     }}
@@ -351,7 +352,7 @@ st.markdown(f"""
     .share-card-desc {{
         font-size: 0.85rem;
         color: #334155 !important;
-        font-weight: 500 !important;
+        font-weight: 400 !important;
         margin: 0 0 12px 0;
     }}
 
@@ -423,7 +424,7 @@ st.markdown(f"""
         padding: 4px 11px;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 700;
+        font-weight: 600;
     }}
 
     .filter-pill.green {{
@@ -450,7 +451,7 @@ st.markdown(f"""
 
     [data-testid="stMetricLabel"] {{
         font-size: 0.86rem !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         color: #334155 !important;
     }}
 
@@ -481,32 +482,39 @@ st.markdown(f"""
         margin: 0;
     }}
 
-    /* Sidebar Styling */
+    /* Sidebar Styling - Rapih & Tidak Bold */
     [data-testid="stSidebar"] {{
         background: rgba(248, 250, 252, 0.98);
         border-right: 1px solid #E2E8F0;
     }}
 
     .sidebar-brand {{
-        background: #FEF2F2;
-        border: 1px solid #FECACA;
-        border-radius: 14px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #DC2626;
+        border-radius: 12px;
         padding: 14px 16px;
         margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }}
 
     .sidebar-brand-title {{
-        font-weight: 800;
-        font-size: 1rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 500 !important;
+        font-size: 0.96rem;
+        letter-spacing: 0.01em;
         color: #991B1B !important;
-        margin: 0 0 4px 0;
+        margin: 0 0 6px 0;
+        line-height: 1.35;
     }}
 
     .sidebar-brand-desc {{
-        font-size: 0.8rem;
-        color: #334155 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 400 !important;
+        font-size: 0.82rem;
+        color: #475569 !important;
         margin: 0;
-        line-height: 1.4;
+        line-height: 1.5;
     }}
 
     .filter-box-label {{
@@ -514,8 +522,8 @@ st.markdown(f"""
         border: 1px solid #FECACA;
         border-radius: 10px;
         padding: 6px 12px;
-        font-size: 0.86rem;
-        font-weight: 700;
+        font-size: 0.85rem;
+        font-weight: 500;
         color: #7F1D1D !important;
         margin-top: 8px;
         margin-bottom: 6px;
@@ -837,7 +845,7 @@ if st.session_state["role"] is None:
         """, unsafe_allow_html=True)
 
         with st.form("form_login_awal_admin"):
-            email_login = st.text_input("Email Admin", placeholder=ADMIN_EMAIL)
+            email_login = st.text_input("Email Admin", placeholder="Masukkan email admin")
             pass_login = st.text_input("Password Admin", type="password", placeholder="Masukkan password")
             submit_admin = st.form_submit_button("🔓 Masuk sebagai Admin", width="stretch")
 
