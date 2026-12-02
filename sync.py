@@ -38,16 +38,17 @@ st.markdown(f"""
         font-family: 'Plus Jakarta Sans', sans-serif;
     }}
 
-    /* Background gambar cabai lebih jelas, ikut di-scroll (scroll), tanpa blur */
+    /* Background cabai ikut di-scroll & kontrasnya dipudarkan lembut agar tulisan jelas */
     .stApp {{
-        background-color: #1F0909;
+        background-color: #F8FAFC;
         background-image:
-            linear-gradient(180deg, rgba(20, 8, 8, 0.10) 0%, rgba(15, 23, 18, 0.14) 55%, rgba(20, 8, 8, 0.18) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.40) 50%, rgba(255, 255, 255, 0.48) 100%),
             url("{BG_CABAI_SCROLL}");
         background-size: cover;
         background-position: center top;
         background-repeat: no-repeat;
         background-attachment: scroll;
+        color: #0F172A;
     }}
 
     [data-testid="stAppViewContainer"] > .main {{
@@ -56,7 +57,8 @@ st.markdown(f"""
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(31, 9, 9, 0.35) !important;
+        background: rgba(255, 255, 255, 0.72) !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
     }}
 
     .block-container {{
@@ -65,25 +67,57 @@ st.markdown(f"""
         background: transparent;
     }}
 
+    /* Pastikan seluruh teks umum & label widget kontras dan terbaca jelas */
+    .main [data-testid="stMarkdownContainer"] p,
+    .main [data-testid="stMarkdownContainer"] li,
+    .main [data-testid="stMarkdownContainer"] span,
+    .main label,
+    .main [data-testid="stWidgetLabel"] p {{
+        color: #0F172A !important;
+        font-weight: 600;
+    }}
+
+    /* Beri latar putih bersih pada kotak Selectbox, Radio, dan Expander di area utama */
+    .main [data-testid="stSelectbox"],
+    .main [data-testid="stRadio"] {{
+        background: rgba(255, 255, 255, 0.92);
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(203, 213, 225, 0.9);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }}
+
+    .main [data-testid="stExpander"] {{
+        background: rgba(255, 255, 255, 0.93) !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(203, 213, 225, 0.9) !important;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }}
+
+    .main [data-testid="stExpander"] summary p {{
+        color: #7F1D1D !important;
+        font-weight: 700 !important;
+    }}
+
     /* Hero Banner dengan Background Cabai yang Ikut Scroll */
     .hero-card {{
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(115deg, rgba(69, 10, 10, 0.45) 0%, rgba(153, 27, 27, 0.35) 52%, rgba(20, 83, 45, 0.42) 100%),
+            linear-gradient(115deg, rgba(69, 10, 10, 0.62) 0%, rgba(127, 29, 29, 0.52) 52%, rgba(20, 83, 45, 0.58) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
         padding: 34px 36px;
         border-radius: 22px;
-        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
         margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.45);
     }}
 
     .hero-badge {{
         display: inline-block;
-        background: rgba(20, 8, 8, 0.55);
-        color: #FEF08A;
+        background: rgba(15, 23, 42, 0.68);
+        color: #FEF08A !important;
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -91,7 +125,7 @@ st.markdown(f"""
         padding: 6px 13px;
         border-radius: 999px;
         margin-bottom: 12px;
-        border: 1px solid rgba(254, 240, 138, 0.45);
+        border: 1px solid rgba(254, 240, 138, 0.5);
     }}
 
     .hero-title {{
@@ -99,20 +133,20 @@ st.markdown(f"""
         font-weight: 800;
         margin: 0 0 10px 0;
         line-height: 1.18;
-        color: #FFFFFF;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+        color: #FFFFFF !important;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
     }}
 
     .hero-subtitle {{
         font-size: 1rem;
         line-height: 1.65;
         margin: 0;
-        color: #F8FAFC;
+        color: #FFFFFF !important;
         max-width: 840px;
-        background: rgba(15, 23, 42, 0.42);
-        padding: 10px 14px;
+        background: rgba(15, 23, 42, 0.55);
+        padding: 12px 16px;
         border-radius: 12px;
-        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }}
 
     .hero-stickers {{
@@ -123,9 +157,9 @@ st.markdown(f"""
     }}
 
     .sticker-chip {{
-        background: rgba(15, 23, 42, 0.62);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        color: #FFFFFF;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #FFFFFF !important;
         font-size: 0.8rem;
         font-weight: 600;
         padding: 5px 12px;
@@ -141,48 +175,50 @@ st.markdown(f"""
     }}
 
     .welcome-box {{
-        background: rgba(255, 255, 255, 0.86);
-        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(226, 232, 240, 0.95);
         border-radius: 16px;
         padding: 14px 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
     }}
 
     .welcome-box-title {{
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         font-weight: 800;
-        color: #7F1D1D;
+        color: #7F1D1D !important;
         margin: 0 0 4px 0;
     }}
 
     .welcome-box-text {{
-        font-size: 0.82rem;
-        color: #334155;
+        font-size: 0.84rem;
+        color: #1E293B !important;
+        font-weight: 500 !important;
         margin: 0;
         line-height: 1.45;
     }}
 
     /* Kartu Bagikan / Share Website */
     .share-card {{
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(226, 232, 240, 0.95);
         border-top: 4px solid #15803D;
         border-radius: 16px;
         padding: 18px 20px;
         margin-top: 20px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
     }}
 
     .share-card-title {{
         font-size: 1rem;
         font-weight: 800;
-        color: #14532D;
+        color: #14532D !important;
         margin: 0 0 4px 0;
     }}
 
     .share-card-desc {{
-        font-size: 0.84rem;
-        color: #475569;
+        font-size: 0.85rem;
+        color: #334155 !important;
+        font-weight: 500 !important;
         margin: 0 0 12px 0;
     }}
 
@@ -221,8 +257,8 @@ st.markdown(f"""
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {{
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(226, 232, 240, 0.95);
         border-left: 5px solid #B91C1C;
         border-radius: 14px;
         padding: 12px 18px;
@@ -232,7 +268,7 @@ st.markdown(f"""
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
     }}
 
     .filter-pill-group {{
@@ -244,40 +280,40 @@ st.markdown(f"""
 
     .filter-pill {{
         background: #FEF2F2;
-        color: #991B1B;
+        color: #991B1B !important;
         border: 1px solid #FECACA;
         padding: 4px 11px;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
     }}
 
     .filter-pill.green {{
         background: #F0FDF4;
-        color: #166534;
+        color: #166534 !important;
         border-color: #BBF7D0;
     }}
 
     .filter-pill.amber {{
         background: #FFFBEB;
-        color: #92400E;
+        color: #92400E !important;
         border-color: #FDE68A;
     }}
 
     /* Kartu Metrik */
     [data-testid="stMetric"] {{
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.94);
         padding: 18px 20px;
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(226, 232, 240, 0.95);
         border-top: 4px solid #DC2626;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
     }}
 
     [data-testid="stMetricLabel"] {{
-        font-size: 0.85rem !important;
+        font-size: 0.86rem !important;
         font-weight: 700 !important;
-        color: #475569 !important;
+        color: #334155 !important;
     }}
 
     [data-testid="stMetricValue"] {{
@@ -292,22 +328,24 @@ st.markdown(f"""
         align-items: center;
         gap: 10px;
         margin: 8px 0 14px 0;
-        padding: 8px 14px;
-        background: rgba(255, 255, 255, 0.86);
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.94);
         border-radius: 12px;
-        border-left: 4px solid #DC2626;
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        border-left: 5px solid #DC2626;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
     }}
 
     .section-title {{
         font-size: 1.15rem;
         font-weight: 800;
-        color: #1E293B;
+        color: #0F172A !important;
         margin: 0;
     }}
 
     /* Sidebar Styling */
     [data-testid="stSidebar"] {{
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.98);
         border-right: 1px solid #E2E8F0;
     }}
 
@@ -322,13 +360,13 @@ st.markdown(f"""
     .sidebar-brand-title {{
         font-weight: 800;
         font-size: 1rem;
-        color: #991B1B;
+        color: #991B1B !important;
         margin: 0 0 4px 0;
     }}
 
     .sidebar-brand-desc {{
         font-size: 0.8rem;
-        color: #475569;
+        color: #334155 !important;
         margin: 0;
         line-height: 1.4;
     }}
@@ -336,7 +374,7 @@ st.markdown(f"""
     .filter-box-label {{
         font-size: 0.86rem;
         font-weight: 700;
-        color: #7F1D1D;
+        color: #7F1D1D !important;
         margin-top: 6px;
         margin-bottom: 4px;
     }}
@@ -344,26 +382,26 @@ st.markdown(f"""
     /* Container Chart & Tabel */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
-        background: rgba(255, 255, 255, 0.90);
-        padding: 12px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 14px;
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.85);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
     }}
 
     /* Footer */
     .app-footer {{
         margin-top: 20px;
         padding: 16px 20px;
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(226, 232, 240, 0.95);
         border-radius: 14px;
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
         gap: 8px;
         font-size: 0.84rem;
-        color: #334155;
+        color: #1E293B !important;
     }}
 </style>
 """, unsafe_allow_html=True)
@@ -385,7 +423,7 @@ def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Plus Jakarta Sans, sans-serif", color="#1E293B", size=12),
+        font=dict(family="Plus Jakarta Sans, sans-serif", color="#0F172A", size=12),
         legend=dict(
             title_text="",
             orientation="h",
@@ -398,7 +436,7 @@ def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
     )
     if not is_pie:
         if y_title:
-            fig.update_yaxes(title_text=y_title, showgrid=True, gridcolor="#F1F5F9")
+            fig.update_yaxes(title_text=y_title, showgrid=True, gridcolor="#E2E8F0")
         if x_title:
             fig.update_xaxes(title_text=x_title, showgrid=False)
         if rotate_x:
@@ -839,7 +877,7 @@ st.markdown(
     f"""
     <div class="filter-summary-bar">
         <div class="filter-pill-group">
-            <span style="font-size:0.84rem;font-weight:700;color:#334155;">🎯 Opsi Aktif:</span>
+            <span style="font-size:0.84rem;font-weight:700;color:#0F172A;">🎯 Opsi Aktif:</span>
             <span class="filter-pill">{ringkas_tahun}</span>
             <span class="filter-pill">{ringkas_kab}</span>
             <span class="filter-pill green">{ringkas_kom}</span>
