@@ -24,10 +24,9 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-# Gambar latar belakang panen cabai (gunakan URL gambar cabai langsung atau path lokal di repo)
+# Ganti dengan URL gambar cabai beresolusi tinggi atau URL Raw file di repo Anda
 BG_CABAI_SCROLL = (
-    "https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:"
-    "ANd9GcQhJyw8y_b2Q6RDT3ipLbaQWPbeOJS4JB0qRn6oOnYJmGOziSBAp1w0n-wLQM6BTqB4aaW1z8_raSVah4E"
+    "https://raw.githubusercontent.com/andreassinaga200517-debug/SIMONICA-SU/main/assets/cabai-bg.jpg"
 )
 
 st.markdown(f"""
@@ -38,11 +37,11 @@ st.markdown(f"""
         font-family: 'Plus Jakarta Sans', sans-serif;
     }}
 
-    /* Background ikut di-scroll (background-attachment: scroll) & overlay tipis agar cabai terlihat */
+    /* Background gambar cabai tajam, ikut di-scroll (scroll), tanpa blur */
     .stApp {{
-        background-color: #2A0909;
+        background-color: #1F0909;
         background-image:
-            linear-gradient(180deg, rgba(40, 8, 8, 0.42) 0%, rgba(20, 45, 28, 0.52) 55%, rgba(25, 10, 10, 0.62) 100%),
+            linear-gradient(180deg, rgba(20, 8, 8, 0.22) 0%, rgba(15, 23, 18, 0.28) 55%, rgba(20, 8, 8, 0.36) 100%),
             url("{BG_CABAI_SCROLL}");
         background-size: cover;
         background-position: center top;
@@ -56,8 +55,7 @@ st.markdown(f"""
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(42, 9, 9, 0.55) !important;
-        backdrop-filter: blur(6px);
+        background: rgba(31, 9, 9, 0.45) !important;
     }}
 
     .block-container {{
@@ -71,19 +69,19 @@ st.markdown(f"""
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(115deg, rgba(69, 10, 10, 0.72) 0%, rgba(153, 27, 27, 0.62) 52%, rgba(20, 83, 45, 0.68) 100%),
+            linear-gradient(115deg, rgba(69, 10, 10, 0.68) 0%, rgba(153, 27, 27, 0.56) 52%, rgba(20, 83, 45, 0.62) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
         padding: 34px 36px;
         border-radius: 22px;
-        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
         margin-bottom: 18px;
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.32);
     }}
 
     .hero-badge {{
         display: inline-block;
-        background: rgba(254, 240, 138, 0.2);
+        background: rgba(254, 240, 138, 0.22);
         color: #FEF08A;
         font-size: 0.78rem;
         font-weight: 700;
@@ -92,7 +90,7 @@ st.markdown(f"""
         padding: 6px 13px;
         border-radius: 999px;
         margin-bottom: 12px;
-        border: 1px solid rgba(254, 240, 138, 0.4);
+        border: 1px solid rgba(254, 240, 138, 0.45);
     }}
 
     .hero-title {{
@@ -101,7 +99,7 @@ st.markdown(f"""
         margin: 0 0 10px 0;
         line-height: 1.18;
         color: #FFFFFF;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
     }}
 
     .hero-subtitle {{
@@ -110,7 +108,7 @@ st.markdown(f"""
         margin: 0;
         color: #F8FAFC;
         max-width: 840px;
-        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
     }}
 
     .hero-stickers {{
@@ -121,9 +119,8 @@ st.markdown(f"""
     }}
 
     .sticker-chip {{
-        background: rgba(15, 23, 42, 0.45);
-        backdrop-filter: blur(6px);
-        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.32);
         color: #FFFFFF;
         font-size: 0.8rem;
         font-weight: 600;
@@ -140,9 +137,8 @@ st.markdown(f"""
     }}
 
     .welcome-box {{
-        background: rgba(255, 255, 255, 0.90);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-radius: 16px;
         padding: 14px 16px;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
@@ -164,9 +160,8 @@ st.markdown(f"""
 
     /* Kartu Bagikan / Share Website */
     .share-card {{
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-top: 4px solid #15803D;
         border-radius: 16px;
         padding: 18px 20px;
@@ -222,9 +217,8 @@ st.markdown(f"""
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {{
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-left: 5px solid #B91C1C;
         border-radius: 14px;
         padding: 12px 18px;
@@ -268,11 +262,10 @@ st.markdown(f"""
 
     /* Kartu Metrik */
     [data-testid="stMetric"] {{
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.95);
         padding: 18px 20px;
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-top: 4px solid #DC2626;
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }}
@@ -296,8 +289,7 @@ st.markdown(f"""
         gap: 10px;
         margin: 8px 0 14px 0;
         padding: 8px 14px;
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(6px);
+        background: rgba(255, 255, 255, 0.92);
         border-radius: 12px;
         border-left: 4px solid #DC2626;
     }}
@@ -311,7 +303,7 @@ st.markdown(f"""
 
     /* Sidebar Styling */
     [data-testid="stSidebar"] {{
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.98);
         border-right: 1px solid #E2E8F0;
     }}
 
@@ -348,11 +340,10 @@ st.markdown(f"""
     /* Container Chart & Tabel */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
-        background: rgba(255, 255, 255, 0.93);
-        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.96);
         padding: 12px;
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }}
 
@@ -360,9 +351,8 @@ st.markdown(f"""
     .app-footer {{
         margin-top: 20px;
         padding: 16px 20px;
-        background: rgba(255, 255, 255, 0.92);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-radius: 14px;
         display: flex;
         justify-content: space-between;
