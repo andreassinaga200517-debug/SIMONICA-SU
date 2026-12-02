@@ -5,7 +5,7 @@ import plotly.express as px
 
 
 # ==========================================
-# 1. KONFIGURASI WEBSITE & TEMA
+# 1. KONFIGURASI WEBSITE & TEMA STIKER
 # ==========================================
 
 st.set_page_config(
@@ -78,6 +78,23 @@ st.markdown("""
         max-width: 820px;
     }
 
+    .hero-stickers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .sticker-chip {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #FFFFFF;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 11px;
+        border-radius: 999px;
+    }
+
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {
         background: #FFFFFF;
@@ -115,6 +132,12 @@ st.markdown("""
         background: #F0FDF4;
         color: #166534;
         border-color: #BBF7D0;
+    }
+
+    .filter-pill.amber {
+        background: #FFFBEB;
+        color: #92400E;
+        border-color: #FDE68A;
     }
 
     /* Kartu Metrik */
@@ -231,7 +254,7 @@ def section_heading(title_text):
     )
 
 
-def style_chart(fig, y_title, x_title=None, rotate_x=False):
+def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
     fig.update_layout(
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
@@ -246,14 +269,120 @@ def style_chart(fig, y_title, x_title=None, rotate_x=False):
             x=1
         ),
         margin=dict(l=12, r=12, t=48, b=12),
-        yaxis_title=y_title
     )
-    if x_title:
-        fig.update_xaxes(title_text=x_title, showgrid=False)
-    fig.update_yaxes(showgrid=True, gridcolor="#F1F5F9")
-    if rotate_x:
-        fig.update_xaxes(tickangle=-35)
+    if not is_pie:
+        if y_title:
+            fig.update_yaxes(title_text=y_title, showgrid=True, gridcolor="#F1F5F9")
+        if x_title:
+            fig.update_xaxes(title_text=x_title, showgrid=False)
+        if rotate_x:
+            fig.update_xaxes(tickangle=-35)
     return fig
+
+
+def buat_chart_kategori(data_df, label_col, value_col, jenis_chart, title_text, y_label, x_label):
+    if jenis_chart == "🥧 Pie Chart":
+        fig = px.pie(
+            data_df,
+            names=label_col,
+            values=value_col,
+            color=label_col,
+            color_discrete_map=WARNA_KOMODITAS if label_col == "komoditas" else None,
+            title=title_text,
+            hole=0.0
+        )
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        return style_chart(fig, is_pie=True)
+
+    if jenis_chart == "🍩 Donut Chart":
+        fig = px.pie(
+            data_df,
+            names=label_col,
+            values=value_col,
+            color=label_col,
+            color_discrete_map=WARNA_KOMODITAS if label_col == "komoditas" else None,
+            title=title_text,
+            hole=0.45
+        )
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        return style_chart(fig, is_pie=True)
+
+    if jenis_chart == "📈 Line Chart":
+        fig = px.line(
+            data_df,
+            x=label_col,
+            y=value_col,
+            color=label_col if label_col == "komoditas" else None,
+            color_discrete_map=WARNA_KOMODITAS if label_col == "komoditas" else None,
+            markers=True,
+            title=title_text,
+            labels={label_col: x_label, value_col: y_label}
+        )
+        return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=(label_col == "kabupaten"))
+
+    fig = px.bar(
+        data_df,
+        x=label_col,
+        y=value_col,
+        color=label_col if label_col == "komoditas" else None,
+        color_discrete_map=WARNA_KOMODITAS if label_col == "komoditas" else None,
+        text_auto=".2s",
+        title=title_text,
+        labels={label_col: x_label, value_col: y_label}
+    )
+    return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=(label_col == "kabupaten"))
+
+
+def buat_chart_multi_seri(data_df, x_col, y_col, color_col, jenis_chart, title_text, y_label, x_label, rotate_x=False):
+    if jenis_chart == "📊 Bar Chart":
+        fig = px.bar(
+            data_df,
+            x=x_col,
+            y=y_col,
+            color=color_col,
+            color_discrete_map=WARNA_KOMODITAS if color_col == "komoditas" else None,
+            barmode="group",
+            title=title_text,
+            labels={x_col: x_label, y_col: y_label}
+        )
+        return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=rotate_x)
+
+    if jenis_chart == "🌄 Area Chart":
+        fig = px.area(
+            data_df,
+            x=x_col,
+            y=y_col,
+            color=color_col,
+            color_discrete_map=WARNA_KOMODITAS if color_col == "komoditas" else None,
+            markers=True,
+            title=title_text,
+            labels={x_col: x_label, y_col: y_label}
+        )
+        return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=rotate_x)
+
+    if jenis_chart == "🥧 Pie Chart":
+        fig = px.pie(
+            data_df,
+            names=color_col if x_col == "tahun" else x_col,
+            values=y_col,
+            color=color_col if x_col == "tahun" else x_col,
+            color_discrete_map=WARNA_KOMODITAS if (color_col == "komoditas" and x_col == "tahun") else None,
+            title=title_text
+        )
+        fig.update_traces(textposition="inside", textinfo="percent+label")
+        return style_chart(fig, is_pie=True)
+
+    fig = px.line(
+        data_df,
+        x=x_col,
+        y=y_col,
+        color=color_col,
+        color_discrete_map=WARNA_KOMODITAS if color_col == "komoditas" else None,
+        markers=True,
+        title=title_text,
+        labels={x_col: x_label, y_col: y_label}
+    )
+    return style_chart(fig, y_title=y_label, x_title=x_label, rotate_x=rotate_x)
 
 
 def ringkas_pilihan(selected_items, all_items, label_tunggal):
@@ -317,13 +446,20 @@ def read_data(query, params=None):
 
 st.markdown("""
 <div class="hero-card">
-    <div class="hero-badge">Provinsi Sumatera Utara · Agribisnis Komoditas Cabai</div>
+    <div class="hero-badge">🌶️ Provinsi Sumatera Utara · Agribisnis Komoditas Cabai</div>
     <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
     <p class="hero-subtitle">
         Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk
         memantau produksi, harga di tingkat produsen, dan harga di tingkat konsumen
         cabai merah keriting serta cabai rawit antar-kabupaten/kota.
     </p>
+    <div class="hero-stickers">
+        <span class="sticker-chip">🌶️ Komoditas Cabai</span>
+        <span class="sticker-chip">🌾 Produksi (kw)</span>
+        <span class="sticker-chip">💰 Harga Produsen</span>
+        <span class="sticker-chip">💵 Harga Konsumen</span>
+        <span class="sticker-chip">📍 Kab/Kota Sumut</span>
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -385,17 +521,17 @@ for kolom in kolom_numerik:
 st.sidebar.markdown("""
 <div class="sidebar-brand">
     <p class="sidebar-brand-title">🌶️ Panel Kontrol SIMONICA-SU</p>
-    <p class="sidebar-brand-desc">Pilih halaman dan sesuaikan opsi Tahun, Kabupaten, serta Komoditas.</p>
+    <p class="sidebar-brand-desc">Pilih halaman dan sesuaikan opsi 📅 Tahun, 📍 Kabupaten, serta 🌶️ Komoditas.</p>
 </div>
 """, unsafe_allow_html=True)
 
 menu = st.sidebar.radio(
-    "Halaman Tampilan",
+    "🧭 Halaman Tampilan",
     [
-        "Dashboard Utama",
-        "Statistik Produksi",
-        "Statistik Harga",
-        "Data Cabai"
+        "🏠 Dashboard Utama",
+        "🌾 Statistik Produksi",
+        "💰 Statistik Harga",
+        "📋 Data Cabai"
     ]
 )
 
@@ -431,7 +567,7 @@ if mode_tahun == "Semua Tahun":
     selected_tahun = tahun_options
 elif mode_tahun == "Satu Tahun":
     tahun_tunggal = st.sidebar.selectbox(
-        "Pilih satu tahun",
+        "📅 Pilih satu tahun",
         options=tahun_options,
         index=len(tahun_options) - 1 if tahun_options else 0,
         key="pilih_tahun_single"
@@ -439,7 +575,7 @@ elif mode_tahun == "Satu Tahun":
     selected_tahun = [tahun_tunggal] if tahun_tunggal is not None else []
 else:
     selected_tahun = st.sidebar.multiselect(
-        "Pilih satu atau lebih tahun",
+        "📅 Pilih satu atau lebih tahun",
         options=tahun_options,
         default=st.session_state.get("pilih_tahun_multi", tahun_options),
         key="pilih_tahun_multi"
@@ -459,14 +595,14 @@ if mode_kabupaten == "Semua Kabupaten":
     selected_kabupaten = kabupaten_options
 elif mode_kabupaten == "Satu Kabupaten":
     kab_tunggal = st.sidebar.selectbox(
-        "Pilih satu kabupaten / kota",
+        "📍 Pilih satu kabupaten / kota",
         options=kabupaten_options,
         key="pilih_kabupaten_single"
     )
     selected_kabupaten = [kab_tunggal] if kab_tunggal is not None else []
 else:
     selected_kabupaten = st.sidebar.multiselect(
-        "Pilih satu atau lebih kabupaten / kota",
+        "📍 Pilih satu atau lebih kabupaten / kota",
         options=kabupaten_options,
         default=st.session_state.get("pilih_kabupaten_multi", kabupaten_options),
         key="pilih_kabupaten_multi"
@@ -487,7 +623,7 @@ if mode_komoditas == "Semua Komoditas":
 else:
     if hasattr(st.sidebar, "pills"):
         selected_komoditas = st.sidebar.pills(
-            "Klik komoditas yang ingin ditampilkan",
+            "🌶️ Klik komoditas yang ingin ditampilkan",
             options=komoditas_options,
             default=st.session_state.get("pilih_komoditas_pills", komoditas_options),
             selection_mode="multi",
@@ -496,7 +632,7 @@ else:
         selected_komoditas = list(selected_komoditas) if selected_komoditas else []
     else:
         selected_komoditas = st.sidebar.multiselect(
-            "Pilih komoditas cabai",
+            "🌶️ Pilih komoditas cabai",
             options=komoditas_options,
             default=st.session_state.get("pilih_komoditas_pills", komoditas_options),
             key="pilih_komoditas_pills"
@@ -517,12 +653,12 @@ st.markdown(
     f"""
     <div class="filter-summary-bar">
         <div class="filter-pill-group">
-            <span style="font-size:0.84rem;font-weight:700;color:#334155;">Opsi Aktif:</span>
-            <span class="filter-pill">{ringkas_pilihan(selected_tahun, tahun_options, "Tahun")}</span>
-            <span class="filter-pill">{ringkas_pilihan(selected_kabupaten, kabupaten_options, "Kabupaten")}</span>
-            <span class="filter-pill green">{ringkas_pilihan(selected_komoditas, komoditas_options, "Komoditas")}</span>
+            <span style="font-size:0.84rem;font-weight:700;color:#334155;">🎯 Opsi Aktif:</span>
+            <span class="filter-pill">{ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")}</span>
+            <span class="filter-pill">{ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")}</span>
+            <span class="filter-pill green">{ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Komoditas")}</span>
         </div>
-        <span style="font-size:0.82rem;color:#64748B;">Menampilkan <strong>{len(filtered_df):,}</strong> baris data</span>
+        <span class="filter-pill amber">📦 {len(filtered_df):,} baris data</span>
     </div>
     """,
     unsafe_allow_html=True
@@ -537,8 +673,8 @@ if filtered_df.empty:
 # 8. DASHBOARD UTAMA
 # ==========================================
 
-if menu == "Dashboard Utama":
-    section_heading("Ringkasan Indikator Utama")
+if menu == "🏠 Dashboard Utama":
+    section_heading("📌 Ringkasan Indikator Utama")
 
     total_produksi = filtered_df["produksi_kw"].sum(min_count=1)
     rata_produsen = filtered_df["harga_produsen_per_kg"].mean()
@@ -548,24 +684,32 @@ if menu == "Dashboard Utama":
     c1, c2, c3, c4 = st.columns(4)
 
     c1.metric(
-        "Total Produksi",
+        "🌾 Total Produksi",
         f"{total_produksi:,.2f} kw" if pd.notna(total_produksi) else "-"
     )
     c2.metric(
-        "Rata-rata Harga Produsen",
+        "💰 Rata-rata Harga Produsen",
         f"Rp {rata_produsen:,.0f}" if pd.notna(rata_produsen) else "-"
     )
     c3.metric(
-        "Rata-rata Harga Konsumen",
+        "💵 Rata-rata Harga Konsumen",
         f"Rp {rata_konsumen:,.0f}" if pd.notna(rata_konsumen) else "-"
     )
     c4.metric(
-        "Wilayah Tercakup",
+        "📍 Wilayah Tercakup",
         f"{total_kabupaten} Kab/Kota"
     )
 
     st.markdown("<br>", unsafe_allow_html=True)
-    section_heading("Produksi Cabai Berdasarkan Komoditas")
+    col_j0, col_c0 = st.columns([2, 2])
+    with col_j0:
+        section_heading("🌶️ Produksi Cabai Berdasarkan Komoditas")
+    with col_c0:
+        jenis_chart_utama = st.selectbox(
+            "📊 Pilih Jenis Chart",
+            ["📊 Bar Chart", "🥧 Pie Chart", "🍩 Donut Chart", "📈 Line Chart"],
+            key="chart_dashboard_utama"
+        )
 
     produksi_komoditas = (
         filtered_df.groupby("komoditas", as_index=False)["produksi_kw"]
@@ -573,19 +717,15 @@ if menu == "Dashboard Utama":
         .sort_values("produksi_kw", ascending=False)
     )
 
-    fig = px.bar(
+    fig = buat_chart_kategori(
         produksi_komoditas,
-        x="komoditas",
-        y="produksi_kw",
-        color="komoditas",
-        color_discrete_map=WARNA_KOMODITAS,
-        text_auto=".2s",
-        labels={
-            "komoditas": "Jenis Cabai",
-            "produksi_kw": "Produksi (kw)"
-        }
+        label_col="komoditas",
+        value_col="produksi_kw",
+        jenis_chart=jenis_chart_utama,
+        title_text="🌾 Produksi Cabai Berdasarkan Komoditas",
+        y_label="🌾 Produksi (kw)",
+        x_label="🌶️ Komoditas Cabai"
     )
-    style_chart(fig, y_title="Produksi (kw)", x_title="Komoditas Cabai")
     st.plotly_chart(fig, width="stretch")
 
 
@@ -593,44 +733,61 @@ if menu == "Dashboard Utama":
 # 9. STATISTIK PRODUKSI
 # ==========================================
 
-elif menu == "Statistik Produksi":
-    section_heading("Tren Produksi Tahunan")
+elif menu == "🌾 Statistik Produksi":
+    col_j1, col_c1 = st.columns([2, 2])
+    with col_j1:
+        section_heading("📈 Tren Produksi Tahunan")
+    with col_c1:
+        jenis_chart_prod_tahun = st.selectbox(
+            "📊 Pilih Jenis Chart Tren",
+            ["📈 Line Chart", "📊 Bar Chart", "🌄 Area Chart", "🥧 Pie Chart"],
+            key="chart_prod_tahun"
+        )
 
     produksi_tahun = (
         filtered_df.groupby(["tahun", "komoditas"], as_index=False)["produksi_kw"]
         .sum()
     )
 
-    fig = px.line(
+    fig = buat_chart_multi_seri(
         produksi_tahun,
-        x="tahun",
-        y="produksi_kw",
-        color="komoditas",
-        color_discrete_map=WARNA_KOMODITAS,
-        markers=True,
-        title="Perkembangan Produksi Cabai per Tahun"
+        x_col="tahun",
+        y_col="produksi_kw",
+        color_col="komoditas",
+        jenis_chart=jenis_chart_prod_tahun,
+        title_text="🌾 Perkembangan Produksi Cabai per Tahun",
+        y_label="🌾 Produksi (kw)",
+        x_label="📅 Tahun"
     )
-    style_chart(fig, y_title="Produksi (kw)", x_title="Tahun")
     st.plotly_chart(fig, width="stretch")
 
     st.markdown("<br>", unsafe_allow_html=True)
-    section_heading("Perbandingan Produksi Antar Kabupaten / Kota")
+    col_j2, col_c2 = st.columns([2, 2])
+    with col_j2:
+        section_heading("📍 Perbandingan Produksi Antar Kabupaten / Kota")
+    with col_c2:
+        jenis_chart_prod_kab = st.selectbox(
+            "📊 Pilih Jenis Chart Wilayah",
+            ["📊 Bar Chart", "📈 Line Chart", "🌄 Area Chart", "🥧 Pie Chart"],
+            key="chart_prod_kab"
+        )
 
     produksi_kabupaten = (
         filtered_df.groupby(["kabupaten", "komoditas"], as_index=False)["produksi_kw"]
         .sum()
     )
 
-    fig2 = px.bar(
+    fig2 = buat_chart_multi_seri(
         produksi_kabupaten,
-        x="kabupaten",
-        y="produksi_kw",
-        color="komoditas",
-        color_discrete_map=WARNA_KOMODITAS,
-        barmode="group",
-        title="Produksi Cabai per Kabupaten / Kota"
+        x_col="kabupaten",
+        y_col="produksi_kw",
+        color_col="komoditas",
+        jenis_chart=jenis_chart_prod_kab,
+        title_text="🌾 Produksi Cabai per Kabupaten / Kota",
+        y_label="🌾 Produksi (kw)",
+        x_label="📍 Kabupaten / Kota",
+        rotate_x=True
     )
-    style_chart(fig2, y_title="Produksi (kw)", x_title="Kabupaten / Kota", rotate_x=True)
     st.plotly_chart(fig2, width="stretch")
 
 
@@ -638,17 +795,26 @@ elif menu == "Statistik Produksi":
 # 10. STATISTIK HARGA
 # ==========================================
 
-elif menu == "Statistik Harga":
-    section_heading("Dinamika Harga Cabai")
+elif menu == "💰 Statistik Harga":
+    section_heading("💸 Dinamika Harga Cabai")
 
-    jenis_harga = st.radio(
-        "Pilih Tingkat Harga",
-        ["Harga Produsen", "Harga Konsumen"],
-        horizontal=True
-    )
+    col_opt1, col_opt2 = st.columns([2, 2])
+    with col_opt1:
+        jenis_harga = st.radio(
+            "💳 Pilih Tingkat Harga",
+            ["💰 Harga Produsen", "💵 Harga Konsumen"],
+            horizontal=True
+        )
+    with col_opt2:
+        jenis_chart_harga = st.selectbox(
+            "📊 Pilih Jenis Chart Harga",
+            ["📈 Line Chart", "📊 Bar Chart", "🌄 Area Chart", "🥧 Pie Chart"],
+            key="chart_harga"
+        )
+
     kolom_harga = (
         "harga_produsen_per_kg"
-        if jenis_harga == "Harga Produsen"
+        if jenis_harga == "💰 Harga Produsen"
         else "harga_konsumen_per_kg"
     )
 
@@ -657,36 +823,37 @@ elif menu == "Statistik Harga":
         .mean()
     )
 
-    fig = px.line(
+    fig = buat_chart_multi_seri(
         harga_tahun,
-        x="tahun",
-        y=kolom_harga,
-        color="komoditas",
-        color_discrete_map=WARNA_KOMODITAS,
-        markers=True,
-        title=f"Perkembangan Rata-rata {jenis_harga}"
+        x_col="tahun",
+        y_col=kolom_harga,
+        color_col="komoditas",
+        jenis_chart=jenis_chart_harga,
+        title_text=f"📈 Perkembangan Rata-rata {jenis_harga}",
+        y_label=f"{jenis_harga} (Rp/kg)",
+        x_label="📅 Tahun"
     )
-    style_chart(fig, y_title="Harga (Rp/kg)", x_title="Tahun")
     st.plotly_chart(fig, width="stretch")
 
     st.markdown("<br>", unsafe_allow_html=True)
-    section_heading(f"Rata-rata {jenis_harga} per Kabupaten / Kota")
+    section_heading(f"📍 Rata-rata {jenis_harga} per Kabupaten / Kota")
 
     harga_kabupaten = (
         filtered_df.groupby(["kabupaten", "komoditas"], as_index=False)[kolom_harga]
         .mean()
     )
 
-    fig2 = px.bar(
+    fig2 = buat_chart_multi_seri(
         harga_kabupaten,
-        x="kabupaten",
-        y=kolom_harga,
-        color="komoditas",
-        color_discrete_map=WARNA_KOMODITAS,
-        barmode="group",
-        title=f"{jenis_harga} Berdasarkan Kabupaten / Kota"
+        x_col="kabupaten",
+        y_col=kolom_harga,
+        color_col="komoditas",
+        jenis_chart="📊 Bar Chart" if jenis_chart_harga == "🥧 Pie Chart" else jenis_chart_harga,
+        title_text=f"🏙️ {jenis_harga} Berdasarkan Kabupaten / Kota",
+        y_label=f"{jenis_harga} (Rp/kg)",
+        x_label="📍 Kabupaten / Kota",
+        rotate_x=True
     )
-    style_chart(fig2, y_title="Harga (Rp/kg)", x_title="Kabupaten / Kota", rotate_x=True)
     st.plotly_chart(fig2, width="stretch")
 
 
@@ -694,8 +861,8 @@ elif menu == "Statistik Harga":
 # 11. DATA CABAI
 # ==========================================
 
-elif menu == "Data Cabai":
-    section_heading("Tabel Data Produksi & Harga Cabai")
+elif menu == "📋 Data Cabai":
+    section_heading("📋 Tabel Data Produksi & Harga Cabai")
 
     tabel = filtered_df[
         [
@@ -710,13 +877,13 @@ elif menu == "Data Cabai":
     ].copy()
 
     tabel.columns = [
-        "Kode Cabai",
-        "Tahun",
-        "Kabupaten / Kota",
-        "Komoditas",
-        "Produksi (kw)",
-        "Harga Produsen (Rp/kg)",
-        "Harga Konsumen (Rp/kg)"
+        "🏷️ Kode Cabai",
+        "📅 Tahun",
+        "📍 Kabupaten / Kota",
+        "🌶️ Komoditas",
+        "🌾 Produksi (kw)",
+        "💰 Harga Produsen (Rp/kg)",
+        "💵 Harga Konsumen (Rp/kg)"
     ]
 
     st.dataframe(tabel, width="stretch", hide_index=True)
@@ -736,7 +903,7 @@ elif menu == "Data Cabai":
 
 st.markdown("""
 <div class="app-footer">
-    <span><strong>SIMONICA-SU</strong> · Sistem Monitoring Cabai Sumatera Utara</span>
-    <span>Sumber data: Data Warehouse Kelompok (<code>cabai_pusat</code>)</span>
+    <span>🌶️ <strong>SIMONICA-SU</strong> · Sistem Monitoring Cabai Sumatera Utara</span>
+    <span>🗄️ Sumber data: Data Warehouse Kelompok (<code>cabai_pusat</code>)</span>
 </div>
 """, unsafe_allow_html=True)
