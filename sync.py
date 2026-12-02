@@ -38,11 +38,11 @@ st.markdown(f"""
         font-family: 'Plus Jakarta Sans', sans-serif;
     }}
 
-    /* Background cabai ikut di-scroll & kontrasnya dipudarkan lembut agar tulisan jelas */
+    /* Background cabai ikut di-scroll & terlihat jelas di sela-sela kartu */
     .stApp {{
         background-color: #F8FAFC;
         background-image:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.40) 50%, rgba(255, 255, 255, 0.48) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 255, 255, 0.38) 100%),
             url("{BG_CABAI_SCROLL}");
         background-size: cover;
         background-position: center top;
@@ -57,8 +57,8 @@ st.markdown(f"""
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(255, 255, 255, 0.72) !important;
-        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+        background: rgba(255, 255, 255, 0.85) !important;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.10);
     }}
 
     .block-container {{
@@ -67,36 +67,118 @@ st.markdown(f"""
         background: transparent;
     }}
 
-    /* Pastikan seluruh teks umum & label widget kontras dan terbaca jelas */
+    /* Seluruh teks umum & label widget gelap dan kontras */
     .main [data-testid="stMarkdownContainer"] p,
     .main [data-testid="stMarkdownContainer"] li,
     .main [data-testid="stMarkdownContainer"] span,
     .main label,
-    .main [data-testid="stWidgetLabel"] p {{
+    .main [data-testid="stWidgetLabel"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {{
         color: #0F172A !important;
         font-weight: 600;
     }}
 
-    /* Beri latar putih bersih pada kotak Selectbox, Radio, dan Expander di area utama */
+    /* Shape background putih untuk seluruh widget kontrol (Selectbox, Radio, Multiselect) */
     .main [data-testid="stSelectbox"],
-    .main [data-testid="stRadio"] {{
-        background: rgba(255, 255, 255, 0.92);
+    .main [data-testid="stRadio"],
+    .main [data-testid="stMultiSelect"],
+    [data-testid="stSidebar"] [data-testid="stSelectbox"],
+    [data-testid="stSidebar"] [data-testid="stRadio"],
+    [data-testid="stSidebar"] [data-testid="stMultiSelect"] {{
+        background: rgba(255, 255, 255, 0.96) !important;
         padding: 10px 14px;
         border-radius: 14px;
-        border: 1px solid rgba(203, 213, 225, 0.9);
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        border: 1px solid rgba(203, 213, 225, 0.95);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        margin-bottom: 8px;
     }}
 
+    /* Kotak input di dalam Selectbox & Multiselect */
+    [data-baseweb="select"] > div {{
+        background-color: #F8FAFC !important;
+        color: #0F172A !important;
+        border-color: #CBD5E1 !important;
+    }}
+
+    [data-baseweb="select"] span,
+    [data-baseweb="select"] div {{
+        color: #0F172A !important;
+    }}
+
+    /* Menu dropdown saat Selectbox/Multiselect dibuka */
+    [data-baseweb="popover"],
+    [data-baseweb="menu"],
+    ul[role="listbox"] {{
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16) !important;
+    }}
+
+    ul[role="listbox"] li,
+    [data-baseweb="menu"] li {{
+        color: #0F172A !important;
+        background-color: #FFFFFF !important;
+    }}
+
+    ul[role="listbox"] li:hover,
+    [data-baseweb="menu"] li:hover {{
+        background-color: #FEF2F2 !important;
+        color: #991B1B !important;
+    }}
+
+    /* Shape background untuk Expander (Link Share) & seluruh isinya */
     .main [data-testid="stExpander"] {{
-        background: rgba(255, 255, 255, 0.93) !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(203, 213, 225, 0.95) !important;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        margin-bottom: 16px;
+    }}
+
+    .main [data-testid="stExpander"] summary {{
+        background: rgba(254, 242, 242, 0.85) !important;
         border-radius: 14px !important;
-        border: 1px solid rgba(203, 213, 225, 0.9) !important;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        padding: 10px 14px !important;
     }}
 
     .main [data-testid="stExpander"] summary p {{
         color: #7F1D1D !important;
+        font-weight: 800 !important;
+    }}
+
+    .main [data-testid="stExpanderDetails"] {{
+        background: #FFFFFF !important;
+        padding: 12px 16px 16px 16px !important;
+        border-radius: 0 0 16px 16px !important;
+    }}
+
+    /* Shape background untuk Alert / Warning / Info & Tombol Download / Button */
+    [data-testid="stAlert"] {{
+        background: rgba(255, 255, 255, 0.96) !important;
+        border-radius: 14px !important;
+        border: 1px solid #FECACA !important;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }}
+
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stButton"] button {{
+        background: #FFFFFF !important;
+        color: #991B1B !important;
+        border: 1.5px solid #DC2626 !important;
+        border-radius: 12px !important;
         font-weight: 700 !important;
+        padding: 8px 16px !important;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }}
+
+    [data-testid="stDownloadButton"] button:hover,
+    [data-testid="stButton"] button:hover {{
+        background: #FEF2F2 !important;
+        color: #7F1D1D !important;
     }}
 
     /* Hero Banner dengan Background Cabai yang Ikut Scroll */
@@ -104,7 +186,7 @@ st.markdown(f"""
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(115deg, rgba(69, 10, 10, 0.62) 0%, rgba(127, 29, 29, 0.52) 52%, rgba(20, 83, 45, 0.58) 100%),
+            linear-gradient(115deg, rgba(69, 10, 10, 0.64) 0%, rgba(127, 29, 29, 0.54) 52%, rgba(20, 83, 45, 0.60) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
         padding: 34px 36px;
@@ -116,7 +198,7 @@ st.markdown(f"""
 
     .hero-badge {{
         display: inline-block;
-        background: rgba(15, 23, 42, 0.68);
+        background: rgba(15, 23, 42, 0.72);
         color: #FEF08A !important;
         font-size: 0.78rem;
         font-weight: 700;
@@ -143,7 +225,7 @@ st.markdown(f"""
         margin: 0;
         color: #FFFFFF !important;
         max-width: 840px;
-        background: rgba(15, 23, 42, 0.55);
+        background: rgba(15, 23, 42, 0.60);
         padding: 12px 16px;
         border-radius: 12px;
         text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
@@ -157,7 +239,7 @@ st.markdown(f"""
     }}
 
     .sticker-chip {{
-        background: rgba(15, 23, 42, 0.72);
+        background: rgba(15, 23, 42, 0.74);
         border: 1px solid rgba(255, 255, 255, 0.4);
         color: #FFFFFF !important;
         font-size: 0.8rem;
@@ -175,7 +257,7 @@ st.markdown(f"""
     }}
 
     .welcome-box {{
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.95);
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-radius: 16px;
         padding: 14px 16px;
@@ -199,7 +281,7 @@ st.markdown(f"""
 
     /* Kartu Bagikan / Share Website */
     .share-card {{
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-top: 4px solid #15803D;
         border-radius: 16px;
@@ -227,6 +309,11 @@ st.markdown(f"""
         flex-wrap: wrap;
         gap: 10px;
         margin-top: 10px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(226, 232, 240, 0.95);
+        width: fit-content;
     }}
 
     .share-btn-wa {{
@@ -257,7 +344,7 @@ st.markdown(f"""
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {{
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-left: 5px solid #B91C1C;
         border-radius: 14px;
@@ -302,7 +389,7 @@ st.markdown(f"""
 
     /* Kartu Metrik */
     [data-testid="stMetric"] {{
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         padding: 18px 20px;
         border-radius: 16px;
         border: 1px solid rgba(226, 232, 240, 0.95);
@@ -329,7 +416,7 @@ st.markdown(f"""
         gap: 10px;
         margin: 8px 0 14px 0;
         padding: 10px 16px;
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         border-radius: 12px;
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-left: 5px solid #DC2626;
@@ -345,7 +432,7 @@ st.markdown(f"""
 
     /* Sidebar Styling */
     [data-testid="stSidebar"] {{
-        background: rgba(255, 255, 255, 0.98);
+        background: rgba(248, 250, 252, 0.98);
         border-right: 1px solid #E2E8F0;
     }}
 
@@ -371,18 +458,23 @@ st.markdown(f"""
         line-height: 1.4;
     }}
 
+    /* Shape label kategori di Sidebar */
     .filter-box-label {{
+        background: #FEF2F2;
+        border: 1px solid #FECACA;
+        border-radius: 10px;
+        padding: 6px 12px;
         font-size: 0.86rem;
         font-weight: 700;
         color: #7F1D1D !important;
-        margin-top: 6px;
-        margin-bottom: 4px;
+        margin-top: 8px;
+        margin-bottom: 6px;
     }}
 
     /* Container Chart & Tabel */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
-        background: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.96);
         padding: 14px;
         border-radius: 16px;
         border: 1px solid rgba(226, 232, 240, 0.95);
@@ -393,7 +485,7 @@ st.markdown(f"""
     .app-footer {{
         margin-top: 20px;
         padding: 16px 20px;
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-radius: 14px;
         display: flex;
