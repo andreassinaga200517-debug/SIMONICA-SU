@@ -4,6 +4,7 @@ import streamlit.components.v1 as components
 import pandas as pd
 import psycopg2
 import plotly.express as px
+import plotly.graph_objects as go
 
 
 # ==========================================
@@ -38,9 +39,9 @@ BG_CABAI_SCROLL = (
 # Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit
 HERO_2D_SVG = (
     '<div class="hero-2d-stage" aria-hidden="true">'
-    '<svg class="hero-2d-particle p1" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.8"/></svg>'
-    '<svg class="hero-2d-particle p2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#FDE68A" fill-opacity="0.8"/></svg>'
-    '<svg class="hero-2d-particle p3" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.8"/></svg>'
+    '<svg class="hero-2d-particle p1" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.85"/></svg>'
+    '<svg class="hero-2d-particle p2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#FDE68A" fill-opacity="0.85"/></svg>'
+    '<svg class="hero-2d-particle p3" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.85"/></svg>'
     '<svg class="chili-2d-red" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">'
     '<ellipse cx="92" cy="162" rx="42" ry="8" fill="rgba(15,23,42,0.28)"/>'
     '<path d="M118 36 C126 22, 142 18, 150 24 C144 30, 134 34, 126 42" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>'
@@ -78,7 +79,7 @@ st.markdown(f"""
     }}
 
     /* ==========================================
-       KEYFRAMES ANIMASI ENTRANCE & MOTION HALUS
+       KEYFRAMES ANIMASI ENTRANCE, MARQUEE & MOTION
        ========================================== */
     @keyframes entranceCurtainFade {{
         0% {{
@@ -120,7 +121,7 @@ st.markdown(f"""
             opacity: 0;
         }}
         100% {{
-            width: 140px;
+            width: 150px;
             opacity: 1;
         }}
     }}
@@ -128,7 +129,7 @@ st.markdown(f"""
     @keyframes fadeSlideUp {{
         0% {{
             opacity: 0;
-            transform: translateY(28px) scale(0.985);
+            transform: translateY(26px) scale(0.985);
             filter: blur(2px);
         }}
         100% {{
@@ -141,7 +142,7 @@ st.markdown(f"""
     @keyframes heroReveal {{
         0% {{
             opacity: 0;
-            transform: translateY(24px) scale(0.975);
+            transform: translateY(22px) scale(0.98);
             filter: blur(3px);
         }}
         100% {{
@@ -159,6 +160,15 @@ st.markdown(f"""
         100% {{
             opacity: 1;
             transform: translateX(0);
+        }}
+    }}
+
+    @keyframes marqueeScroll {{
+        0% {{
+            transform: translateX(0%);
+        }}
+        100% {{
+            transform: translateX(-50%);
         }}
     }}
 
@@ -247,7 +257,7 @@ st.markdown(f"""
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        animation: entranceCurtainFade 1.35s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        animation: entranceCurtainFade 1.3s cubic-bezier(0.77, 0, 0.175, 1) forwards;
     }}
 
     .entrance-emblem {{
@@ -368,6 +378,7 @@ st.markdown(f"""
 
     .main [data-testid="stSelectbox"]:hover,
     .main [data-testid="stRadio"]:hover,
+    .main [data-testid="stTextInput"]:hover,
     .main [data-testid="stForm"]:hover {{
         transform: translateY(-2px);
         box-shadow: 0 12px 26px rgba(28, 25, 23, 0.08);
@@ -549,7 +560,7 @@ st.markdown(f"""
         padding: 40px 42px 50px 42px;
         border-radius: 26px;
         box-shadow: 0 18px 38px rgba(28, 25, 23, 0.16);
-        margin-bottom: 24px;
+        margin-bottom: 18px;
         border: 1px solid #D6CFC0;
         animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
     }}
@@ -735,6 +746,59 @@ st.markdown(f"""
         color: #FDFBF7 !important;
     }}
 
+    /* Ticker Berita Pasar Berjalan (Marquee Kekinian) */
+    .market-marquee-wrap {{
+        background: #14361F;
+        color: #FDFBF7;
+        border-radius: 999px;
+        padding: 9px 18px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        border: 1px solid #15803D;
+        box-shadow: 0 8px 20px rgba(20, 54, 31, 0.14);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        animation: fadeSlideUp 0.7s ease-out 0.45s both;
+    }}
+
+    .marquee-tag {{
+        background: #B91C1C;
+        color: #FDFBF7 !important;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }}
+
+    .marquee-viewport {{
+        overflow: hidden;
+        flex: 1;
+        mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }}
+
+    .marquee-track {{
+        display: inline-flex;
+        white-space: nowrap;
+        gap: 36px;
+        animation: marqueeScroll 28s linear infinite;
+    }}
+
+    .market-marquee-wrap:hover .marquee-track {{
+        animation-play-state: paused;
+    }}
+
+    .marquee-item {{
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #FDFBF7 !important;
+    }}
+
     /* Kartu Sorotan Awal Gaya Katalog Editorial */
     .welcome-strip {{
         display: grid;
@@ -799,6 +863,55 @@ st.markdown(f"""
         font-weight: 400 !important;
         margin: 0;
         line-height: 1.55;
+    }}
+
+    /* Kartu Smart Insight Analitik */
+    .insight-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 18px 0 22px 0;
+    }}
+
+    .insight-card {{
+        background: linear-gradient(145deg, #FFFFFF 0%, #FDFBF7 100%);
+        border: 1px solid #E5DFD0;
+        border-left: 5px solid #15803D;
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: 0 8px 20px rgba(28, 25, 23, 0.05);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }}
+
+    .insight-card.red {{ border-left-color: #B91C1C; }}
+    .insight-card.amber {{ border-left-color: #D97706; }}
+
+    .insight-card:hover {{
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(28, 25, 23, 0.10);
+    }}
+
+    .insight-kicker {{
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #57534E !important;
+        margin: 0 0 4px 0;
+    }}
+
+    .insight-main {{
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #1C1917 !important;
+        margin: 0 0 4px 0;
+    }}
+
+    .insight-sub {{
+        font-size: 0.82rem;
+        color: #44403C !important;
+        margin: 0;
     }}
 
     /* Kartu Bagikan / Share Website */
@@ -1145,6 +1258,7 @@ def aktifkan_scroll_motion():
                 '.share-card',
                 '.app-footer',
                 '.welcome-box',
+                '.insight-card',
                 '.login-role-card'
             ];
 
@@ -1563,75 +1677,7 @@ if st.session_state["entrance_shown_for"] != st.session_state["role"]:
 
 
 # ==========================================
-# 4. HEADER WEBSITE SETELAH MASUK
-# ==========================================
-
-st.markdown(
-    f'<div class="hero-card">'
-    f'<div class="hero-content-wrap">'
-    f'<div class="hero-badge"><span class="live-radar-dot"></span> Portal Data Cabai Sumatera Utara</div>'
-    f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
-    f'<p class="hero-subtitle">'
-    f'Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk '
-    f'memantau produksi, harga di tingkat produsen, dan harga konsumen '
-    f'cabai merah keriting serta cabai rawit antar-kabupaten/kota.'
-    f'</p>'
-    f'<div class="hero-stickers">'
-    f'<span class="sticker-chip">🌶️ Komoditas Cabai</span>'
-    f'<span class="sticker-chip">🌾 Produksi (kw)</span>'
-    f'<span class="sticker-chip">💰 Harga Produsen</span>'
-    f'<span class="sticker-chip">💵 Harga Konsumen</span>'
-    f'<span class="sticker-chip">📍 Kab/Kota Sumut</span>'
-    f'</div>'
-    f'</div>'
-    f'{HERO_2D_SVG}'
-    f'</div>'
-    f'<div class="welcome-strip">'
-    f'<div class="welcome-box">'
-    f'<div class="welcome-box-head">'
-    f'<span class="icon-2d-badge" style="background:#FEE2E2;">'
-    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1.5" fill="#B91C1C"/><rect x="10" y="7" width="4" height="13" rx="1.5" fill="#DC2626"/><rect x="17" y="4" width="4" height="16" rx="1.5" fill="#15803D"/></svg>'
-    f'</span>'
-    f'<p class="welcome-box-title">Pantau Produksi Panen</p>'
-    f'</div>'
-    f'<p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>'
-    f'</div>'
-    f'<div class="welcome-box">'
-    f'<div class="welcome-box-head">'
-    f'<span class="icon-2d-badge" style="background:#DCFCE7;">'
-    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17L9 11L13 15L21 7" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7H21V12" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    f'</span>'
-    f'<p class="welcome-box-title">Bandingkan Harga Pasar</p>'
-    f'</div>'
-    f'<p class="welcome-box-text">Amati pergerakan rata-rata harga produsen dan harga konsumen (Rp/kg) secara interaktif.</p>'
-    f'</div>'
-    f'<div class="welcome-box">'
-    f'<div class="welcome-box-head">'
-    f'<span class="icon-2d-badge" style="background:#FEF3C7;">'
-    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18H20" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/></svg>'
-    f'</span>'
-    f'<p class="welcome-box-title">Eksplorasi & Unduh CSV</p>'
-    f'</div>'
-    f'<p class="welcome-box-text">Saring data sesuai kebutuhan lalu unduh tabel hasil filter langsung dalam format CSV.</p>'
-    f'</div>'
-    f'</div>',
-    unsafe_allow_html=True
-)
-
-with st.expander("🔗 Link Share Website SIMONICA-SU (Klik untuk Salin & Bagikan)"):
-    st.caption("Klik tombol salin di pojok kanan kotak link atau kirim langsung via aplikasi pesan:")
-    st.code(URL_WEBSITE_SIMONICA, language="text")
-    st.markdown(
-        f'<div class="share-btn-row">'
-        f'<a class="share-btn-wa" href="https://wa.me/?text={quote(f"🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara): {URL_WEBSITE_SIMONICA}")}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>'
-        f'<a class="share-btn-tg" href="https://t.me/share/url?url={quote(URL_WEBSITE_SIMONICA)}&text={quote("🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara)")}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-
-
-# ==========================================
-# 5. MENGAMBIL & MEMBERSIHKAN DATA
+# 4. MENGAMBIL & MEMBERSIHKAN DATA
 # ==========================================
 
 @st.cache_data(ttl=300)
@@ -1673,6 +1719,99 @@ kolom_numerik = [
 
 for kolom in kolom_numerik:
     df[kolom] = pd.to_numeric(df[kolom], errors="coerce")
+
+
+# ==========================================
+# 5. HEADER WEBSITE & TICKER INFO PASAR
+# ==========================================
+
+st.markdown(
+    f'<div class="hero-card">'
+    f'<div class="hero-content-wrap">'
+    f'<div class="hero-badge"><span class="live-radar-dot"></span> Portal Data Cabai Sumatera Utara</div>'
+    f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
+    f'<p class="hero-subtitle">'
+    f'Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk '
+    f'memantau produksi, harga di tingkat produsen, dan harga konsumen '
+    f'cabai merah keriting serta cabai rawit antar-kabupaten/kota.'
+    f'</p>'
+    f'<div class="hero-stickers">'
+    f'<span class="sticker-chip">🌶️ Komoditas Cabai</span>'
+    f'<span class="sticker-chip">🌾 Produksi (kw)</span>'
+    f'<span class="sticker-chip">💰 Harga Produsen</span>'
+    f'<span class="sticker-chip">💵 Harga Konsumen</span>'
+    f'<span class="sticker-chip">📍 Kab/Kota Sumut</span>'
+    f'</div>'
+    f'</div>'
+    f'{HERO_2D_SVG}'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
+# Ringkasan cepat untuk ticker berjalan
+top_kab_global = df.groupby("kabupaten")["produksi_kw"].sum().idxmax() if df["produksi_kw"].notna().any() else "-"
+top_kab_val = df.groupby("kabupaten")["produksi_kw"].sum().max() if df["produksi_kw"].notna().any() else 0
+avg_prod_all = df["harga_produsen_per_kg"].mean()
+avg_kons_all = df["harga_konsumen_per_kg"].mean()
+selisih_all = (avg_kons_all - avg_prod_all) if (pd.notna(avg_kons_all) and pd.notna(avg_prod_all)) else 0
+
+ticker_items = (
+    f'<span class="marquee-item">🏆 Sentra Produksi Tertinggi: <strong>{top_kab_global}</strong> ({top_kab_val:,.0f} kw)</span>'
+    f'<span class="marquee-item">💰 Rata-rata Harga Produsen: <strong>Rp {avg_prod_all:,.0f}/kg</strong></span>'
+    f'<span class="marquee-item">💵 Rata-rata Harga Konsumen: <strong>Rp {avg_kons_all:,.0f}/kg</strong></span>'
+    f'<span class="marquee-item">📊 Selisih Rantai Pasok: <strong>Rp {selisih_all:,.0f}/kg</strong></span>'
+    f'<span class="marquee-item">📍 Cakupan Wilayah: <strong>{df["kabupaten"].nunique()} Kabupaten/Kota</strong> di Sumatera Utara</span>'
+)
+
+st.markdown(
+    f'<div class="market-marquee-wrap">'
+    f'<span class="marquee-tag">⚡ Kilas Data Sumut</span>'
+    f'<div class="marquee-viewport">'
+    f'<div class="marquee-track">{ticker_items}{ticker_items}</div>'
+    f'</div>'
+    f'</div>'
+    f'<div class="welcome-strip">'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#FEE2E2;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1.5" fill="#B91C1C"/><rect x="10" y="7" width="4" height="13" rx="1.5" fill="#DC2626"/><rect x="17" y="4" width="4" height="16" rx="1.5" fill="#15803D"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Pantau Produksi Panen</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>'
+    f'</div>'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#DCFCE7;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17L9 11L13 15L21 7" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7H21V12" stroke="#B91C1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Bandingkan Harga & Margin</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Amati pergerakan harga produsen, konsumen, serta disparitas margin pasar (Rp/kg).</p>'
+    f'</div>'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#FEF3C7;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18H20" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Cari Cepat & Unduh CSV</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Cari kabupaten secara instan, saring data sesuai kebutuhan, lalu unduh dalam format CSV.</p>'
+    f'</div>'
+    f'</div>',
+    unsafe_allow_html=True
+)
+
+with st.expander("🔗 Link Share Website SIMONICA-SU (Klik untuk Salin & Bagikan)"):
+    st.caption("Klik tombol salin di pojok kanan kotak link atau kirim langsung via aplikasi pesan:")
+    st.code(URL_WEBSITE_SIMONICA, language="text")
+    st.markdown(
+        f'<div class="share-btn-row">'
+        f'<a class="share-btn-wa" href="https://wa.me/?text={quote(f"🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara): {URL_WEBSITE_SIMONICA}")}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>'
+        f'<a class="share-btn-tg" href="https://t.me/share/url?url={quote(URL_WEBSITE_SIMONICA)}&text={quote("🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara)")}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
 
 
 # ==========================================
@@ -1824,7 +1963,7 @@ filtered_df = df[
     (df["tahun"].isin(selected_tahun)) &
     (df["kabupaten"].isin(selected_kabupaten)) &
     (df["komoditas"].isin(selected_komoditas))
-]
+].copy()
 
 ringkas_tahun = ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")
 ringkas_kab = ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")
@@ -1881,7 +2020,39 @@ if menu == "🏠 Dashboard Utama":
         f"{total_kabupaten} Kab/Kota"
     )
 
-    st.markdown("<br>", unsafe_allow_html=True)
+    # Smart Insight Otomatis sesuai Filter Aktif
+    prod_by_kab = filtered_df.groupby("kabupaten")["produksi_kw"].sum().dropna()
+    sentra_nama = prod_by_kab.idxmax() if not prod_by_kab.empty else "-"
+    sentra_val = prod_by_kab.max() if not prod_by_kab.empty else 0
+
+    harga_by_kab = filtered_df.groupby("kabupaten")["harga_konsumen_per_kg"].mean().dropna()
+    mahal_nama = harga_by_kab.idxmax() if not harga_by_kab.empty else "-"
+    mahal_val = harga_by_kab.max() if not harga_by_kab.empty else 0
+
+    selisih_margin = (rata_konsumen - rata_produsen) if (pd.notna(rata_konsumen) and pd.notna(rata_produsen)) else 0
+    persen_margin = ((selisih_margin / rata_produsen) * 100) if (pd.notna(rata_produsen) and rata_produsen > 0) else 0
+
+    st.markdown(
+        f'<div class="insight-grid">'
+        f'<div class="insight-card">'
+        f'<p class="insight-kicker">🏆 Sentra Produksi Tertinggi</p>'
+        f'<p class="insight-main">{sentra_nama}</p>'
+        f'<p class="insight-sub">Kontribusi panen mencapai <strong>{sentra_val:,.2f} kw</strong> pada filter terpilih.</p>'
+        f'</div>'
+        f'<div class="insight-card red">'
+        f'<p class="insight-kicker">🔥 Harga Konsumen Tertinggi</p>'
+        f'<p class="insight-main">{mahal_nama}</p>'
+        f'<p class="insight-sub">Rata-rata harga tingkat konsumen <strong>Rp {mahal_val:,.0f}/kg</strong>.</p>'
+        f'</div>'
+        f'<div class="insight-card amber">'
+        f'<p class="insight-kicker">⚖️ Selisih Harga Produsen → Konsumen</p>'
+        f'<p class="insight-main">Rp {selisih_margin:,.0f} / kg (+{persen_margin:.1f}%)</p>'
+        f'<p class="insight-sub">Estimasi rata-rata margin distribusi dari petani ke pasar konsumen.</p>'
+        f'</div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
+
     col_j0, col_c0 = st.columns([2, 2])
     with col_j0:
         section_heading("🌶️ Produksi Cabai Berdasarkan Komoditas")
@@ -1967,6 +2138,28 @@ elif menu == "🌾 Statistik Produksi":
     )
     st.plotly_chart(fig2, width="stretch")
 
+    st.markdown("<br>", unsafe_allow_html=True)
+    section_heading("🏆 Top 10 Sentra Produksi Cabai Tertinggi")
+    top10_prod = (
+        filtered_df.groupby("kabupaten", as_index=False)["produksi_kw"]
+        .sum()
+        .sort_values("produksi_kw", ascending=True)
+        .tail(10)
+    )
+    fig_top10 = px.bar(
+        top10_prod,
+        x="produksi_kw",
+        y="kabupaten",
+        orientation="h",
+        text_auto=".2s",
+        title="🥇 10 Kabupaten / Kota dengan Volume Produksi Terbesar",
+        labels={"produksi_kw": "🌾 Total Produksi (kw)", "kabupaten": "📍 Kabupaten / Kota"},
+        color="produksi_kw",
+        color_continuous_scale=["#86EFAC", "#15803D", "#14532D"]
+    )
+    fig_top10.update_coloraxes(showscale=False)
+    st.plotly_chart(style_chart(fig_top10, y_title="📍 Kabupaten / Kota", x_title="🌾 Total Produksi (kw)"), width="stretch")
+
 
 elif menu == "💰 Statistik Harga":
     section_heading("💸 Dinamika Harga Cabai")
@@ -2029,11 +2222,50 @@ elif menu == "💰 Statistik Harga":
     )
     st.plotly_chart(fig2, width="stretch")
 
+    st.markdown("<br>", unsafe_allow_html=True)
+    section_heading("⚖️ Perbandingan Harga Produsen vs Harga Konsumen (Margin Pasar)")
+    margin_df = (
+        filtered_df.groupby("tahun", as_index=False)[["harga_produsen_per_kg", "harga_konsumen_per_kg"]]
+        .mean()
+    )
+    fig_margin = go.Figure()
+    fig_margin.add_trace(go.Bar(
+        x=margin_df["tahun"],
+        y=margin_df["harga_produsen_per_kg"],
+        name="💰 Harga Produsen (Rp/kg)",
+        marker_color="#15803D"
+    ))
+    fig_margin.add_trace(go.Bar(
+        x=margin_df["tahun"],
+        y=margin_df["harga_konsumen_per_kg"],
+        name="💵 Harga Konsumen (Rp/kg)",
+        marker_color="#B91C1C"
+    ))
+    fig_margin.update_layout(
+        barmode="group",
+        title="📊 Selisih Rata-rata Harga Tingkat Produsen vs Konsumen per Tahun"
+    )
+    st.plotly_chart(style_chart(fig_margin, y_title="Harga (Rp/kg)", x_title="📅 Tahun"), width="stretch")
+
 
 elif menu == "📋 Data Cabai":
     section_heading("📋 Tabel Data Produksi & Harga Cabai")
 
-    tabel = filtered_df[
+    kata_kunci = st.text_input(
+        "🔍 Cari Cepat Kabupaten / Kota atau Kode Cabai",
+        placeholder="Ketik nama kabupaten (misal: Karo, Simalungun, Deli Serdang) atau CMK01..."
+    )
+
+    tabel_sumber = filtered_df.copy()
+    if kata_kunci.strip():
+        q_cari = kata_kunci.strip().lower()
+        tabel_sumber = tabel_sumber[
+            tabel_sumber["kabupaten"].str.lower().str.contains(q_cari, na=False) |
+            tabel_sumber["kode_cabai"].str.lower().str.contains(q_cari, na=False) |
+            tabel_sumber["komoditas"].str.lower().str.contains(q_cari, na=False)
+        ]
+
+    tabel = tabel_sumber[
         [
             "kode_cabai",
             "tahun",
