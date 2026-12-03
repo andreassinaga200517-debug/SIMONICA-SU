@@ -35,6 +35,65 @@ BG_CABAI_SCROLL = (
     "pngtree-fresh-red-chili-peppers-heap-spicy-food-harvest-image_17591770.webp"
 )
 
+# Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit untuk Hero Banner
+HERO_2D_SVG = """
+<div class="hero-2d-stage" aria-hidden="true">
+    <!-- Partikel 2D Geometri & Daun -->
+    <svg class="hero-2d-particle p1" viewBox="0 0 40 40">
+        <path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.75"/>
+    </svg>
+    <svg class="hero-2d-particle p2" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="10" fill="#FEF08A" fill-opacity="0.7"/>
+    </svg>
+    <svg class="hero-2d-particle p3" viewBox="0 0 40 40">
+        <path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.75"/>
+    </svg>
+
+    <!-- Ilustrasi 2D Cabai Merah Keriting -->
+    <svg class="chili-2d-red" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="92" cy="162" rx="42" ry="8" fill="rgba(15,23,42,0.28)"/>
+        <!-- Tangkai Hijau -->
+        <path d="M118 36 C126 22, 142 18, 150 24 C144 30, 134 34, 126 42" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>
+        <path d="M106 44 C112 34, 126 34, 130 44 C122 50, 112 50, 106 44 Z" fill="#16A34A"/>
+        <!-- Badan Cabai Merah 2D -->
+        <path d="M114 42 C132 58, 134 94, 106 124 C84 148, 50 156, 34 148 C28 145, 30 138, 38 134 C60 124, 78 104, 88 76 C94 58, 100 44, 114 42 Z"
+              fill="url(#gradCabaiMerah)" stroke="#FEE2E2" stroke-width="2.5"/>
+        <!-- Kilau 2D -->
+        <path d="M104 56 C112 68, 110 88, 96 106" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>
+        <defs>
+            <linearGradient id="gradCabaiMerah" x1="34" y1="42" x2="128" y2="152" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="55%" stop-color="#DC2626"/>
+                <stop offset="100%" stop-color="#991B1B"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Ilustrasi 2D Cabai Rawit Hijau -->
+    <svg class="chili-2d-green" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M44 32 C36 20, 24 18, 18 24 C24 29, 32 32, 38 38" stroke="#86EFAC" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M46 36 C32 48, 30 76, 52 98 C68 114, 92 120, 104 114 C108 112, 106 106, 100 103 C84 96, 70 82, 63 62 C59 49, 55 38, 46 36 Z"
+              fill="url(#gradCabaiRawit)" stroke="#DCFCE7" stroke-width="2"/>
+        <path d="M52 48 C48 58, 50 72, 60 85" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
+        <defs>
+            <linearGradient id="gradCabaiRawit" x1="32" y1="36" x2="106" y2="116" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4ADE80"/>
+                <stop offset="55%" stop-color="#16A34A"/>
+                <stop offset="100%" stop-color="#14532D"/>
+            </linearGradient>
+        </defs>
+    </svg>
+</div>
+
+<!-- Gelombang 2D Animasi di Dasar Hero -->
+<div class="hero-wave-2d" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path class="wave-layer-1" d="M0,36 C240,68 480,4 720,36 C960,68 1200,4 1440,36 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.16)"/>
+        <path class="wave-layer-2" d="M0,46 C320,14 640,72 960,38 C1180,16 1320,52 1440,42 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.24)"/>
+    </svg>
+</div>
+"""
+
 st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -48,7 +107,7 @@ st.markdown(f"""
     }}
 
     /* ==========================================
-       KEYFRAMES ANIMASI MOTION & INTERAKTIF
+       KEYFRAMES ANIMASI 2D & MOTION INTERAKTIF
        ========================================== */
     @keyframes fadeSlideUp {{
         0% {{
@@ -81,6 +140,47 @@ st.markdown(f"""
         }}
     }}
 
+    @keyframes chiliSwayRed {{
+        0%, 100% {{
+            transform: translateY(0px) rotate(-4deg);
+        }}
+        50% {{
+            transform: translateY(-10px) rotate(5deg);
+        }}
+    }}
+
+    @keyframes chiliSwayGreen {{
+        0%, 100% {{
+            transform: translateY(0px) rotate(6deg);
+        }}
+        50% {{
+            transform: translateY(-8px) rotate(-6deg);
+        }}
+    }}
+
+    @keyframes particleFloat {{
+        0%, 100% {{
+            transform: translateY(0px) rotate(0deg) scale(1);
+            opacity: 0.75;
+        }}
+        50% {{
+            transform: translateY(-14px) rotate(22deg) scale(1.12);
+            opacity: 1;
+        }}
+    }}
+
+    @keyframes waveFlow {{
+        0% {{
+            transform: translateX(0px);
+        }}
+        50% {{
+            transform: translateX(-28px);
+        }}
+        100% {{
+            transform: translateX(0px);
+        }}
+    }}
+
     @keyframes shimmerSweep {{
         0% {{
             transform: translateX(-120%) skewX(-20deg);
@@ -92,10 +192,10 @@ st.markdown(f"""
 
     @keyframes pulseDot {{
         0%, 100% {{
-            box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.55);
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
         }}
         50% {{
-            box-shadow: 0 0 0 8px rgba(254, 240, 138, 0);
+            box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
         }}
     }}
 
@@ -375,15 +475,15 @@ st.markdown(f"""
         line-height: 1.5;
     }}
 
-    /* Hero Banner Modern dengan Animasi Masuk & Kilau Halus */
+    /* Hero Banner Modern dengan Ilustrasi & Gelombang 2D Animasi */
     .hero-card {{
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(120deg, rgba(69, 10, 10, 0.68) 0%, rgba(153, 27, 27, 0.55) 50%, rgba(20, 83, 45, 0.64) 100%),
+            linear-gradient(120deg, rgba(69, 10, 10, 0.72) 0%, rgba(153, 27, 27, 0.58) 50%, rgba(20, 83, 45, 0.68) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
-        padding: 36px 38px;
+        padding: 36px 38px 46px 38px;
         border-radius: 24px;
         box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
         margin-bottom: 20px;
@@ -398,14 +498,109 @@ st.markdown(f"""
         left: 0;
         width: 45%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
         animation: shimmerSweep 5.5s ease-in-out infinite;
         pointer-events: none;
     }}
 
+    .hero-content-wrap {{
+        position: relative;
+        z-index: 2;
+        max-width: calc(100% - 210px);
+    }}
+
+    @media (max-width: 900px) {{
+        .hero-content-wrap {{
+            max-width: 100%;
+        }}
+        .hero-2d-stage {{
+            display: none;
+        }}
+    }}
+
+    /* Panggung Animasi Vektor 2D di Sisi Kanan Hero */
+    .hero-2d-stage {{
+        position: absolute;
+        right: 26px;
+        top: 18px;
+        width: 200px;
+        height: 200px;
+        z-index: 2;
+        pointer-events: auto;
+    }}
+
+    .chili-2d-red {{
+        position: absolute;
+        right: 12px;
+        top: 14px;
+        width: 152px;
+        height: 152px;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+        animation: chiliSwayRed 3.8s ease-in-out infinite;
+        transition: transform 0.3s ease;
+    }}
+
+    .hero-2d-stage:hover .chili-2d-red {{
+        transform: scale(1.1) rotate(10deg);
+    }}
+
+    .chili-2d-green {{
+        position: absolute;
+        left: -6px;
+        bottom: 12px;
+        width: 104px;
+        height: 104px;
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+        animation: chiliSwayGreen 3.2s ease-in-out infinite;
+        transition: transform 0.3s ease;
+    }}
+
+    .hero-2d-stage:hover .chili-2d-green {{
+        transform: scale(1.12) rotate(-12deg);
+    }}
+
+    .hero-2d-particle {{
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        animation: particleFloat 4s ease-in-out infinite;
+    }}
+
+    .hero-2d-particle.p1 {{ top: 4px; left: 26px; animation-delay: 0s; }}
+    .hero-2d-particle.p2 {{ top: 52px; right: 2px; width: 16px; height: 16px; animation-delay: 1.1s; }}
+    .hero-2d-particle.p3 {{ bottom: 18px; right: 20px; animation-delay: 2.2s; }}
+
+    /* Gelombang 2D Animasi di Bagian Bawah Hero */
+    .hero-wave-2d {{
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 108%;
+        height: 44px;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+    }}
+
+    .hero-wave-2d svg {{
+        width: 100%;
+        height: 100%;
+        display: block;
+    }}
+
+    .wave-layer-1 {{
+        animation: waveFlow 6s ease-in-out infinite;
+    }}
+
+    .wave-layer-2 {{
+        animation: waveFlow 4.5s ease-in-out infinite reverse;
+    }}
+
     .hero-badge {{
-        display: inline-block;
-        background: rgba(15, 23, 42, 0.75);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(15, 23, 42, 0.78);
         backdrop-filter: blur(8px);
         color: #FEF08A !important;
         font-size: 0.78rem;
@@ -416,7 +611,16 @@ st.markdown(f"""
         border-radius: 999px;
         margin-bottom: 12px;
         border: 1px solid rgba(254, 240, 138, 0.55);
-        animation: floatGentle 3.4s ease-in-out infinite, pulseDot 2.8s infinite;
+        animation: floatGentle 3.4s ease-in-out infinite;
+    }}
+
+    .live-radar-dot {{
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4ADE80;
+        display: inline-block;
+        animation: pulseDot 2s infinite;
     }}
 
     .hero-title {{
@@ -434,8 +638,8 @@ st.markdown(f"""
         line-height: 1.65;
         margin: 0;
         color: #FFFFFF !important;
-        max-width: 840px;
-        background: rgba(15, 23, 42, 0.62);
+        max-width: 780px;
+        background: rgba(15, 23, 42, 0.64);
         backdrop-filter: blur(8px);
         padding: 13px 18px;
         border-radius: 14px;
@@ -451,7 +655,7 @@ st.markdown(f"""
     }}
 
     .sticker-chip {{
-        background: rgba(15, 23, 42, 0.76);
+        background: rgba(15, 23, 42, 0.78);
         backdrop-filter: blur(6px);
         border: 1px solid rgba(255, 255, 255, 0.42);
         color: #FFFFFF !important;
@@ -468,7 +672,7 @@ st.markdown(f"""
         border-color: #FEF08A;
     }}
 
-    /* Kartu Sorotan Awal dengan Glassmorphism */
+    /* Kartu Sorotan Awal dengan Ikon 2D Animasi */
     .welcome-strip {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -477,7 +681,7 @@ st.markdown(f"""
     }}
 
     .welcome-box {{
-        background: rgba(255, 255, 255, 0.90);
+        background: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border: 1px solid rgba(255, 255, 255, 0.85);
@@ -498,11 +702,33 @@ st.markdown(f"""
         border-color: #FCA5A5;
     }}
 
+    .welcome-box-head {{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+    }}
+
+    .icon-2d-badge {{
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }}
+
+    .welcome-box:hover .icon-2d-badge {{
+        transform: rotate(-8deg) scale(1.1);
+    }}
+
     .welcome-box-title {{
         font-size: 0.94rem;
         font-weight: 800;
         color: #7F1D1D !important;
-        margin: 0 0 5px 0;
+        margin: 0;
     }}
 
     .welcome-box-text {{
@@ -1185,15 +1411,18 @@ if "role" not in st.session_state:
     st.session_state["role"] = None
 
 if st.session_state["role"] is None:
-    st.markdown("""
+    st.markdown(f"""
     <div class="hero-card">
-        <div class="hero-badge">🔐 Portal Masuk SIMONICA-SU</div>
-        <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
-        <p class="hero-subtitle">
-            Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk:
-            <strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau
-            <strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).
-        </p>
+        <div class="hero-content-wrap">
+            <div class="hero-badge"><span class="live-radar-dot"></span> Portal Masuk SIMONICA-SU</div>
+            <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
+            <p class="hero-subtitle">
+                Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk:
+                <strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau
+                <strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).
+            </p>
+        </div>
+        {HERO_2D_SVG}
     </div>
     """, unsafe_allow_html=True)
 
@@ -1247,35 +1476,63 @@ is_admin = st.session_state["role"] == "admin"
 # 4. HEADER WEBSITE SETELAH MASUK
 # ==========================================
 
-st.markdown("""
+st.markdown(f"""
 <div class="hero-card">
-    <div class="hero-badge">🌶️ Selamat Datang di Portal Data Cabai Sumatera Utara</div>
-    <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
-    <p class="hero-subtitle">
-        Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk
-        memantau produksi, harga di tingkat produsen, dan harga konsumen
-        cabai merah keriting serta cabai rawit antar-kabupaten/kota.
-    </p>
-    <div class="hero-stickers">
-        <span class="sticker-chip">🌶️ Komoditas Cabai</span>
-        <span class="sticker-chip">🌾 Produksi (kw)</span>
-        <span class="sticker-chip">💰 Harga Produsen</span>
-        <span class="sticker-chip">💵 Harga Konsumen</span>
-        <span class="sticker-chip">📍 Kab/Kota Sumut</span>
+    <div class="hero-content-wrap">
+        <div class="hero-badge"><span class="live-radar-dot"></span> Portal Data Cabai Sumatera Utara</div>
+        <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
+        <p class="hero-subtitle">
+            Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk
+            memantau produksi, harga di tingkat produsen, dan harga konsumen
+            cabai merah keriting serta cabai rawit antar-kabupaten/kota.
+        </p>
+        <div class="hero-stickers">
+            <span class="sticker-chip">🌶️ Komoditas Cabai</span>
+            <span class="sticker-chip">🌾 Produksi (kw)</span>
+            <span class="sticker-chip">💰 Harga Produsen</span>
+            <span class="sticker-chip">💵 Harga Konsumen</span>
+            <span class="sticker-chip">📍 Kab/Kota Sumut</span>
+        </div>
     </div>
+    {HERO_2D_SVG}
 </div>
 
 <div class="welcome-strip">
     <div class="welcome-box">
-        <p class="welcome-box-title">🌾 Pantau Produksi Panen</p>
+        <div class="welcome-box-head">
+            <span class="icon-2d-badge" style="background:#FEE2E2;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="12" width="4" height="8" rx="1.5" fill="#DC2626"/>
+                    <rect x="10" y="7" width="4" height="13" rx="1.5" fill="#EF4444"/>
+                    <rect x="17" y="4" width="4" height="16" rx="1.5" fill="#16A34A"/>
+                </svg>
+            </span>
+            <p class="welcome-box-title">Pantau Produksi Panen</p>
+        </div>
         <p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>
     </div>
     <div class="welcome-box">
-        <p class="welcome-box-title">💰 Bandingkan Harga Pasar</p>
+        <div class="welcome-box-head">
+            <span class="icon-2d-badge" style="background:#DCFCE7;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 17L9 11L13 15L21 7" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 7H21V12" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <p class="welcome-box-title">Bandingkan Harga Pasar</p>
+        </div>
         <p class="welcome-box-text">Amati pergerakan rata-rata harga produsen dan harga konsumen (Rp/kg) secara interaktif.</p>
     </div>
     <div class="welcome-box">
-        <p class="welcome-box-title">📥 Eksplorasi & Unduh CSV</p>
+        <div class="welcome-box-head">
+            <span class="icon-2d-badge" style="background:#FEF3C7;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M4 18H20" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <p class="welcome-box-title">Eksplorasi & Unduh CSV</p>
+        </div>
         <p class="welcome-box-text">Saring data sesuai kebutuhan lalu unduh tabel hasil filter langsung dalam format CSV.</p>
     </div>
 </div>
