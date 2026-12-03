@@ -53,7 +53,7 @@ st.markdown(f"""
     @keyframes fadeSlideUp {{
         0% {{
             opacity: 0;
-            transform: translateY(28px) scale(0.985);
+            transform: translateY(26px) scale(0.985);
         }}
         100% {{
             opacity: 1;
@@ -64,7 +64,7 @@ st.markdown(f"""
     @keyframes heroReveal {{
         0% {{
             opacity: 0;
-            transform: translateY(-20px) scale(0.98);
+            transform: translateY(-18px) scale(0.985);
         }}
         100% {{
             opacity: 1;
@@ -99,12 +99,33 @@ st.markdown(f"""
         }}
     }}
 
+    @keyframes gradientShift {{
+        0% {{ background-position: 0% 50%; }}
+        50% {{ background-position: 100% 50%; }}
+        100% {{ background-position: 0% 50%; }}
+    }}
+
+    /* Bilah Progres Scroll di Paling Atas Layar */
+    #simonica-scroll-progress {{
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 4px;
+        width: 0%;
+        background: linear-gradient(90deg, #DC2626, #F59E0B, #16A34A);
+        background-size: 200% 200%;
+        animation: gradientShift 4s ease infinite;
+        z-index: 999999;
+        border-radius: 0 4px 4px 0;
+        transition: width 0.12s ease-out;
+    }}
+
     /* Kelas helper untuk Scroll Reveal via JavaScript */
     .reveal-on-scroll {{
         opacity: 0;
-        transform: translateY(26px);
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(24px);
+        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }}
 
     .reveal-on-scroll.is-visible {{
@@ -112,11 +133,11 @@ st.markdown(f"""
         transform: translateY(0);
     }}
 
-    /* Background cabai segar ikut di-scroll & terlihat jelas di sela-sela kartu */
+    /* Background cabai segar ikut di-scroll */
     .stApp {{
         background-color: #F8FAFC;
         background-image:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.30) 50%, rgba(255, 255, 255, 0.38) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0.35) 100%),
             url("{BG_CABAI_SCROLL}");
         background-size: cover;
         background-position: center top;
@@ -131,9 +152,10 @@ st.markdown(f"""
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(255, 255, 255, 0.85) !important;
-        backdrop-filter: blur(8px);
-        border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.80) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
     }}
 
     .block-container {{
@@ -154,7 +176,7 @@ st.markdown(f"""
         font-weight: 500;
     }}
 
-    /* Shape background putih untuk seluruh widget kontrol + transisi halus */
+    /* Glassmorphism Modern untuk Widget Kontrol */
     .main [data-testid="stSelectbox"],
     .main [data-testid="stRadio"],
     .main [data-testid="stMultiSelect"],
@@ -165,12 +187,14 @@ st.markdown(f"""
     [data-testid="stSidebar"] [data-testid="stRadio"],
     [data-testid="stSidebar"] [data-testid="stMultiSelect"],
     [data-testid="stSidebar"] [data-testid="stTextInput"] {{
-        background: rgba(255, 255, 255, 0.96) !important;
-        padding: 10px 14px;
-        border-radius: 14px;
-        border: 1px solid rgba(203, 213, 225, 0.95);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-        margin-bottom: 8px;
+        background: rgba(255, 255, 255, 0.90) !important;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 12px 15px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        margin-bottom: 10px;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }}
 
@@ -178,15 +202,16 @@ st.markdown(f"""
     .main [data-testid="stRadio"]:hover,
     .main [data-testid="stForm"]:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.11);
-        border-color: rgba(220, 38, 38, 0.35);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+        border-color: rgba(220, 38, 38, 0.40);
     }}
 
     [data-baseweb="select"] > div,
     [data-baseweb="input"] > div {{
-        background-color: #F8FAFC !important;
+        background-color: rgba(248, 250, 252, 0.95) !important;
         color: #0F172A !important;
         border-color: #CBD5E1 !important;
+        border-radius: 11px !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }}
 
@@ -202,8 +227,8 @@ st.markdown(f"""
         background-color: #FFFFFF !important;
         color: #0F172A !important;
         border: 1px solid #CBD5E1 !important;
-        border-radius: 12px !important;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16) !important;
+        border-radius: 14px !important;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18) !important;
         animation: fadeSlideUp 0.22s ease-out;
     }}
 
@@ -222,34 +247,36 @@ st.markdown(f"""
     }}
 
     .main [data-testid="stTabs"] {{
-        background: rgba(255, 255, 255, 0.96) !important;
-        padding: 14px 16px;
-        border-radius: 16px;
-        border: 1px solid rgba(203, 213, 225, 0.95);
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(14px);
+        padding: 16px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
         animation: fadeSlideUp 0.5s ease-out;
     }}
 
     .main [data-testid="stExpander"],
     [data-testid="stSidebar"] [data-testid="stExpander"] {{
-        background: rgba(255, 255, 255, 0.96) !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(14px);
         border-radius: 16px !important;
-        border: 1px solid rgba(203, 213, 225, 0.95) !important;
-        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.85) !important;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
         margin-bottom: 16px;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }}
 
     .main [data-testid="stExpander"]:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
     }}
 
     .main [data-testid="stExpander"] summary,
     [data-testid="stSidebar"] [data-testid="stExpander"] summary {{
-        background: rgba(254, 242, 242, 0.85) !important;
+        background: linear-gradient(90deg, rgba(254, 242, 242, 0.9), rgba(240, 253, 244, 0.9)) !important;
         border-radius: 14px !important;
-        padding: 10px 14px !important;
+        padding: 11px 15px !important;
     }}
 
     .main [data-testid="stExpander"] summary p,
@@ -266,34 +293,35 @@ st.markdown(f"""
     }}
 
     [data-testid="stAlert"] {{
-        background: rgba(255, 255, 255, 0.96) !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(12px);
         border-radius: 14px !important;
         border: 1px solid #FECACA !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
         animation: fadeSlideUp 0.45s ease-out;
     }}
 
-    /* Tombol Interaktif dengan Efek Lift & Tekan */
+    /* Tombol Interaktif Modern */
     [data-testid="stDownloadButton"] button,
     [data-testid="stButton"] button,
     [data-testid="stFormSubmitButton"] button {{
-        background: #FFFFFF !important;
+        background: linear-gradient(135deg, #FFFFFF 0%, #FEF2F2 100%) !important;
         color: #991B1B !important;
         border: 1.5px solid #DC2626 !important;
         border-radius: 12px !important;
         font-weight: 600 !important;
-        padding: 8px 16px !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-        transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        padding: 9px 18px !important;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.10);
+        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
 
     [data-testid="stDownloadButton"] button:hover,
     [data-testid="stButton"] button:hover,
     [data-testid="stFormSubmitButton"] button:hover {{
-        background: #DC2626 !important;
+        background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%) !important;
         color: #FFFFFF !important;
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25) !important;
+        box-shadow: 0 10px 22px rgba(220, 38, 38, 0.28) !important;
     }}
 
     [data-testid="stDownloadButton"] button:active,
@@ -302,20 +330,22 @@ st.markdown(f"""
         transform: translateY(0px) scale(0.98);
     }}
 
-    /* Kartu Halaman Login Awal dengan Animasi Masuk Staggered */
+    /* Kartu Halaman Login Awal dengan Glassmorphism */
     .login-role-card {{
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(203, 213, 225, 0.95);
-        border-radius: 18px;
-        padding: 22px 24px;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 20px;
+        padding: 24px 26px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
         height: 100%;
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
     }}
 
     .login-role-card:hover {{
         transform: translateY(-6px);
-        box-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
+        box-shadow: 0 20px 38px rgba(15, 23, 42, 0.20);
     }}
 
     .login-role-card.admin-card {{
@@ -325,7 +355,7 @@ st.markdown(f"""
     }}
 
     .login-role-card.user-card {{
-        border-top: 5px solid #15803D;
+        border-top: 5px solid #16A34A;
         animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
         animation-delay: 0.26s;
     }}
@@ -345,18 +375,18 @@ st.markdown(f"""
         line-height: 1.5;
     }}
 
-    /* Hero Banner dengan Animasi Masuk & Kilau Halus */
+    /* Hero Banner Modern dengan Animasi Masuk & Kilau Halus */
     .hero-card {{
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(115deg, rgba(69, 10, 10, 0.62) 0%, rgba(127, 29, 29, 0.50) 52%, rgba(20, 83, 45, 0.58) 100%),
+            linear-gradient(120deg, rgba(69, 10, 10, 0.68) 0%, rgba(153, 27, 27, 0.55) 50%, rgba(20, 83, 45, 0.64) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FFFFFF;
-        padding: 34px 36px;
-        border-radius: 22px;
-        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
-        margin-bottom: 18px;
+        padding: 36px 38px;
+        border-radius: 24px;
+        box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+        margin-bottom: 20px;
         border: 1px solid rgba(255, 255, 255, 0.45);
         animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }}
@@ -368,33 +398,35 @@ st.markdown(f"""
         left: 0;
         width: 45%;
         height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-        animation: shimmerSweep 6s ease-in-out infinite;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+        animation: shimmerSweep 5.5s ease-in-out infinite;
         pointer-events: none;
     }}
 
     .hero-badge {{
         display: inline-block;
-        background: rgba(15, 23, 42, 0.72);
+        background: rgba(15, 23, 42, 0.75);
+        backdrop-filter: blur(8px);
         color: #FEF08A !important;
         font-size: 0.78rem;
         font-weight: 700;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
-        padding: 6px 13px;
+        padding: 6px 14px;
         border-radius: 999px;
         margin-bottom: 12px;
-        border: 1px solid rgba(254, 240, 138, 0.5);
+        border: 1px solid rgba(254, 240, 138, 0.55);
         animation: floatGentle 3.4s ease-in-out infinite, pulseDot 2.8s infinite;
     }}
 
     .hero-title {{
-        font-size: 2.15rem;
+        font-size: 2.25rem;
         font-weight: 800;
         margin: 0 0 10px 0;
-        line-height: 1.18;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
         color: #FFFFFF !important;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
     }}
 
     .hero-subtitle {{
@@ -403,69 +435,74 @@ st.markdown(f"""
         margin: 0;
         color: #FFFFFF !important;
         max-width: 840px;
-        background: rgba(15, 23, 42, 0.60);
-        padding: 12px 16px;
-        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.62);
+        backdrop-filter: blur(8px);
+        padding: 13px 18px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
         text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
     }}
 
     .hero-stickers {{
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
+        gap: 9px;
+        margin-top: 18px;
     }}
 
     .sticker-chip {{
-        background: rgba(15, 23, 42, 0.74);
-        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: rgba(15, 23, 42, 0.76);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.42);
         color: #FFFFFF !important;
         font-size: 0.8rem;
         font-weight: 600;
-        padding: 5px 12px;
+        padding: 6px 13px;
         border-radius: 999px;
         transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     }}
 
     .sticker-chip:hover {{
-        transform: translateY(-3px) scale(1.04);
-        background: rgba(220, 38, 38, 0.88);
+        transform: translateY(-3px) scale(1.05);
+        background: rgba(220, 38, 38, 0.90);
         border-color: #FEF08A;
     }}
 
-    /* Kartu Sorotan Awal di Halaman Utama dengan Staggered Entrance */
+    /* Kartu Sorotan Awal dengan Glassmorphism */
     .welcome-strip {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 12px;
+        gap: 14px;
         margin-bottom: 20px;
     }}
 
     .welcome-box {{
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid rgba(226, 232, 240, 0.95);
-        border-radius: 16px;
-        padding: 14px 16px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.90);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 18px;
+        padding: 16px 18px;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }}
 
-    .welcome-box:nth-child(1) {{ animation-delay: 0.10s; }}
-    .welcome-box:nth-child(2) {{ animation-delay: 0.22s; }}
-    .welcome-box:nth-child(3) {{ animation-delay: 0.34s; }}
+    .welcome-box:nth-child(1) {{ animation-delay: 0.10s; border-top: 3px solid #DC2626; }}
+    .welcome-box:nth-child(2) {{ animation-delay: 0.22s; border-top: 3px solid #16A34A; }}
+    .welcome-box:nth-child(3) {{ animation-delay: 0.34s; border-top: 3px solid #D97706; }}
 
     .welcome-box:hover {{
         transform: translateY(-5px);
-        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.15);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
         border-color: #FCA5A5;
     }}
 
     .welcome-box-title {{
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         font-weight: 800;
         color: #7F1D1D !important;
-        margin: 0 0 4px 0;
+        margin: 0 0 5px 0;
     }}
 
     .welcome-box-text {{
@@ -473,24 +510,25 @@ st.markdown(f"""
         color: #1E293B !important;
         font-weight: 400 !important;
         margin: 0;
-        line-height: 1.45;
+        line-height: 1.5;
     }}
 
     /* Kartu Bagikan / Share Website */
     .share-card {{
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(226, 232, 240, 0.95);
-        border-top: 4px solid #15803D;
-        border-radius: 16px;
-        padding: 18px 20px;
-        margin-top: 20px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-top: 4px solid #16A34A;
+        border-radius: 18px;
+        padding: 18px 22px;
+        margin-top: 22px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
         transition: transform 0.28s ease, box-shadow 0.28s ease;
     }}
 
     .share-card:hover {{
         transform: translateY(-3px);
-        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.15);
     }}
 
     .share-card-title {{
@@ -523,54 +561,55 @@ st.markdown(f"""
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #16A34A;
+        background: linear-gradient(135deg, #16A34A, #15803D);
         color: #FFFFFF !important;
         text-decoration: none !important;
         font-weight: 700;
         font-size: 0.85rem;
-        padding: 8px 14px;
+        padding: 9px 15px;
         border-radius: 10px;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }}
 
     .share-btn-wa:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
+        box-shadow: 0 8px 16px rgba(22, 163, 74, 0.35);
     }}
 
     .share-btn-tg {{
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #0284C7;
+        background: linear-gradient(135deg, #0284C7, #0369A1);
         color: #FFFFFF !important;
         text-decoration: none !important;
         font-weight: 700;
         font-size: 0.85rem;
-        padding: 8px 14px;
+        padding: 9px 15px;
         border-radius: 10px;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }}
 
     .share-btn-tg:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
+        box-shadow: 0 8px 16px rgba(2, 132, 199, 0.35);
     }}
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {{
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(226, 232, 240, 0.95);
-        border-left: 5px solid #B91C1C;
-        border-radius: 14px;
-        padding: 12px 18px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-left: 5px solid #DC2626;
+        border-radius: 16px;
+        padding: 13px 18px;
         margin-bottom: 20px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
         animation: fadeSlideUp 0.55s ease-out;
     }}
 
@@ -585,7 +624,7 @@ st.markdown(f"""
         background: #FEF2F2;
         color: #991B1B !important;
         border: 1px solid #FECACA;
-        padding: 4px 11px;
+        padding: 4px 12px;
         border-radius: 999px;
         font-size: 0.8rem;
         font-weight: 600;
@@ -608,33 +647,43 @@ st.markdown(f"""
         border-color: #FDE68A;
     }}
 
-    /* Kartu Metrik dengan Animasi Masuk & Hover Lift */
+    /* Kartu Metrik KPI Modern — Font Responsif Anti Terpotong */
     [data-testid="stMetric"] {{
-        background: rgba(255, 255, 255, 0.96);
-        padding: 18px 20px;
-        border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.95);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 16px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-top: 4px solid #DC2626;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
         animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }}
 
     [data-testid="stMetric"]:hover {{
-        transform: translateY(-5px);
-        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.15);
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
     }}
 
     [data-testid="stMetricLabel"] {{
-        font-size: 0.86rem !important;
+        font-size: 0.82rem !important;
         font-weight: 600 !important;
-        color: #334155 !important;
+        color: #475569 !important;
+        white-space: normal !important;
     }}
 
     [data-testid="stMetricValue"] {{
-        font-size: 1.55rem !important;
+        font-size: clamp(1.05rem, 1.45vw, 1.42rem) !important;
         font-weight: 800 !important;
         color: #0F172A !important;
+        letter-spacing: -0.01em;
+    }}
+
+    [data-testid="stMetricValue"] > div {{
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
     }}
 
     /* Judul Bagian */
@@ -643,12 +692,13 @@ st.markdown(f"""
         align-items: center;
         gap: 10px;
         margin: 8px 0 14px 0;
-        padding: 10px 16px;
-        background: rgba(255, 255, 255, 0.96);
-        border-radius: 12px;
-        border: 1px solid rgba(226, 232, 240, 0.95);
+        padding: 11px 18px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-left: 5px solid #DC2626;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
         transition: transform 0.25s ease;
     }}
 
@@ -657,7 +707,7 @@ st.markdown(f"""
     }}
 
     .section-title {{
-        font-size: 1.15rem;
+        font-size: 1.12rem;
         font-weight: 800;
         color: #0F172A !important;
         margin: 0;
@@ -665,7 +715,8 @@ st.markdown(f"""
 
     /* Sidebar Styling - Rapih & Tidak Bold */
     [data-testid="stSidebar"] {{
-        background: rgba(248, 250, 252, 0.98);
+        background: rgba(248, 250, 252, 0.96);
+        backdrop-filter: blur(14px);
         border-right: 1px solid #E2E8F0;
     }}
 
@@ -673,10 +724,10 @@ st.markdown(f"""
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         border-left: 4px solid #DC2626;
-        border-radius: 12px;
+        border-radius: 14px;
         padding: 14px 16px;
         margin-bottom: 14px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
         animation: fadeSlideUp 0.5s ease-out;
     }}
 
@@ -711,30 +762,32 @@ st.markdown(f"""
         margin-bottom: 6px;
     }}
 
-    /* Container Chart & Tabel dengan Animasi Hover & Scroll */
+    /* Container Chart & Tabel dengan Glassmorphism & Hover Lift */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
-        background: rgba(255, 255, 255, 0.96);
-        padding: 14px;
-        border-radius: 16px;
-        border: 1px solid rgba(226, 232, 240, 0.95);
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }}
 
     [data-testid="stPlotlyChart"]:hover,
     [data-testid="stDataFrame"]:hover {{
-        transform: translateY(-3px);
-        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.15);
     }}
 
     /* Footer */
     .app-footer {{
         margin-top: 20px;
         padding: 16px 20px;
-        background: rgba(255, 255, 255, 0.96);
-        border: 1px solid rgba(226, 232, 240, 0.95);
-        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 16px;
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
@@ -747,12 +800,39 @@ st.markdown(f"""
 
 
 def aktifkan_scroll_motion():
-    """Mengaktifkan animasi reveal otomatis saat pengguna melakukan scrolling."""
+    """Mengaktifkan scroll progress bar, scroll reveal, dan animasi counter angka KPI."""
     components.html(
         """
         <script>
         (function() {
             const doc = window.parent.document;
+            const win = window.parent;
+
+            // 1. Bilah Progres Scroll di Bagian Atas Layar
+            let bar = doc.getElementById('simonica-scroll-progress');
+            if (!bar) {
+                bar = doc.createElement('div');
+                bar.id = 'simonica-scroll-progress';
+                doc.body.appendChild(bar);
+            }
+
+            function updateScrollBar() {
+                const scrollContainer = doc.querySelector('[data-testid="stAppViewContainer"]') || doc.documentElement;
+                const scrollTop = scrollContainer.scrollTop || win.scrollY || 0;
+                const scrollHeight = scrollContainer.scrollHeight - scrollContainer.clientHeight;
+                const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+                bar.style.width = pct + '%';
+            }
+
+            const mainScroller = doc.querySelector('[data-testid="stAppViewContainer"]');
+            if (mainScroller && !mainScroller.dataset.scrollBarBound) {
+                mainScroller.dataset.scrollBarBound = "1";
+                mainScroller.addEventListener('scroll', updateScrollBar, { passive: true });
+            }
+            win.addEventListener('scroll', updateScrollBar, { passive: true });
+            updateScrollBar();
+
+            // 2. Animasi Reveal saat Scrolling
             const selectors = [
                 '.section-header',
                 '[data-testid="stMetric"]',
@@ -771,11 +851,11 @@ def aktifkan_scroll_motion():
                         if (entry.isIntersecting) {
                             setTimeout(() => {
                                 entry.target.classList.add('is-visible');
-                            }, (idx % 4) * 70);
+                            }, (idx % 4) * 75);
                             observer.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.08 });
+                }, { threshold: 0.06 });
 
                 targets.forEach((el) => {
                     if (!el.dataset.motionBound) {
@@ -786,9 +866,52 @@ def aktifkan_scroll_motion():
                 });
             }
 
+            // 3. Animasi Angka Berhitung Naik (Count-Up) pada Kartu Metrik
+            function animateCounters() {
+                const metricVals = doc.querySelectorAll('[data-testid="stMetricValue"] div');
+                metricVals.forEach((el) => {
+                    const raw = el.textContent.trim();
+                    if (!raw || raw === '-' || el.dataset.counted === raw) return;
+
+                    const match = raw.match(/^([^0-9-]*)([0-9.,]+)(.*)$/);
+                    if (!match) return;
+
+                    const prefix = match[1];
+                    const numStr = match[2];
+                    const suffix = match[3];
+                    const hasDecimal = numStr.includes('.');
+                    const decimalPlaces = hasDecimal ? (numStr.split('.')[1] || '').length : 0;
+                    const target = parseFloat(numStr.replace(/,/g, ''));
+
+                    if (isNaN(target) || target === 0) return;
+                    el.dataset.counted = raw;
+
+                    const duration = 850;
+                    const startTime = performance.now();
+
+                    function tick(now) {
+                        const progress = Math.min((now - startTime) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = target * eased;
+                        const formatted = current.toLocaleString('en-US', {
+                            minimumFractionDigits: decimalPlaces,
+                            maximumFractionDigits: decimalPlaces
+                        });
+                        el.textContent = prefix + formatted + suffix;
+                        if (progress < 1) {
+                            requestAnimationFrame(tick);
+                        } else {
+                            el.textContent = raw;
+                        }
+                    }
+                    requestAnimationFrame(tick);
+                });
+            }
+
             initReveal();
-            setTimeout(initReveal, 350);
-            setTimeout(initReveal, 900);
+            animateCounters();
+            setTimeout(() => { initReveal(); animateCounters(); }, 350);
+            setTimeout(() => { initReveal(); animateCounters(); }, 950);
         })();
         </script>
         """,
@@ -814,7 +937,8 @@ def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Plus Jakarta Sans, sans-serif", color="#0F172A", size=12),
-        transition=dict(duration=550, easing="cubic-in-out"),
+        transition=dict(duration=600, easing="cubic-in-out"),
+        hovermode="x unified" if not is_pie else "closest",
         legend=dict(
             title_text="",
             orientation="h",
