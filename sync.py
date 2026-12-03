@@ -1,5 +1,6 @@
 from urllib.parse import quote
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 import psycopg2
 import plotly.express as px
@@ -38,8 +39,77 @@ st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+    html {{
+        scroll-behavior: smooth;
+    }}
+
     html, body, [class*="css"] {{
         font-family: 'Plus Jakarta Sans', sans-serif;
+    }}
+
+    /* ==========================================
+       KEYFRAMES ANIMASI MOTION & INTERAKTIF
+       ========================================== */
+    @keyframes fadeSlideUp {{
+        0% {{
+            opacity: 0;
+            transform: translateY(28px) scale(0.985);
+        }}
+        100% {{
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }}
+    }}
+
+    @keyframes heroReveal {{
+        0% {{
+            opacity: 0;
+            transform: translateY(-20px) scale(0.98);
+        }}
+        100% {{
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }}
+    }}
+
+    @keyframes floatGentle {{
+        0%, 100% {{
+            transform: translateY(0px);
+        }}
+        50% {{
+            transform: translateY(-4px);
+        }}
+    }}
+
+    @keyframes shimmerSweep {{
+        0% {{
+            transform: translateX(-120%) skewX(-20deg);
+        }}
+        100% {{
+            transform: translateX(260%) skewX(-20deg);
+        }}
+    }}
+
+    @keyframes pulseDot {{
+        0%, 100% {{
+            box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.55);
+        }}
+        50% {{
+            box-shadow: 0 0 0 8px rgba(254, 240, 138, 0);
+        }}
+    }}
+
+    /* Kelas helper untuk Scroll Reveal via JavaScript */
+    .reveal-on-scroll {{
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+
+    .reveal-on-scroll.is-visible {{
+        opacity: 1;
+        transform: translateY(0);
     }}
 
     /* Background cabai segar ikut di-scroll & terlihat jelas di sela-sela kartu */
@@ -62,6 +132,7 @@ st.markdown(f"""
 
     [data-testid="stHeader"] {{
         background: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(8px);
         border-bottom: 1px solid rgba(15, 23, 42, 0.10);
     }}
 
@@ -83,7 +154,7 @@ st.markdown(f"""
         font-weight: 500;
     }}
 
-    /* Shape background putih untuk seluruh widget kontrol */
+    /* Shape background putih untuk seluruh widget kontrol + transisi halus */
     .main [data-testid="stSelectbox"],
     .main [data-testid="stRadio"],
     .main [data-testid="stMultiSelect"],
@@ -100,6 +171,15 @@ st.markdown(f"""
         border: 1px solid rgba(203, 213, 225, 0.95);
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         margin-bottom: 8px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }}
+
+    .main [data-testid="stSelectbox"]:hover,
+    .main [data-testid="stRadio"]:hover,
+    .main [data-testid="stForm"]:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.11);
+        border-color: rgba(220, 38, 38, 0.35);
     }}
 
     [data-baseweb="select"] > div,
@@ -107,6 +187,7 @@ st.markdown(f"""
         background-color: #F8FAFC !important;
         color: #0F172A !important;
         border-color: #CBD5E1 !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }}
 
     [data-baseweb="select"] span,
@@ -123,18 +204,21 @@ st.markdown(f"""
         border: 1px solid #CBD5E1 !important;
         border-radius: 12px !important;
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16) !important;
+        animation: fadeSlideUp 0.22s ease-out;
     }}
 
     ul[role="listbox"] li,
     [data-baseweb="menu"] li {{
         color: #0F172A !important;
         background-color: #FFFFFF !important;
+        transition: background-color 0.18s ease, padding-left 0.18s ease;
     }}
 
     ul[role="listbox"] li:hover,
     [data-baseweb="menu"] li:hover {{
         background-color: #FEF2F2 !important;
         color: #991B1B !important;
+        padding-left: 18px !important;
     }}
 
     .main [data-testid="stTabs"] {{
@@ -143,6 +227,7 @@ st.markdown(f"""
         border-radius: 16px;
         border: 1px solid rgba(203, 213, 225, 0.95);
         box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+        animation: fadeSlideUp 0.5s ease-out;
     }}
 
     .main [data-testid="stExpander"],
@@ -152,6 +237,12 @@ st.markdown(f"""
         border: 1px solid rgba(203, 213, 225, 0.95) !important;
         box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
         margin-bottom: 16px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }}
+
+    .main [data-testid="stExpander"]:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
     }}
 
     .main [data-testid="stExpander"] summary,
@@ -179,8 +270,10 @@ st.markdown(f"""
         border-radius: 14px !important;
         border: 1px solid #FECACA !important;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        animation: fadeSlideUp 0.45s ease-out;
     }}
 
+    /* Tombol Interaktif dengan Efek Lift & Tekan */
     [data-testid="stDownloadButton"] button,
     [data-testid="stButton"] button,
     [data-testid="stFormSubmitButton"] button {{
@@ -191,16 +284,25 @@ st.markdown(f"""
         font-weight: 600 !important;
         padding: 8px 16px !important;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
 
     [data-testid="stDownloadButton"] button:hover,
     [data-testid="stButton"] button:hover,
     [data-testid="stFormSubmitButton"] button:hover {{
-        background: #FEF2F2 !important;
-        color: #7F1D1D !important;
+        background: #DC2626 !important;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25) !important;
     }}
 
-    /* Kartu Halaman Login Awal */
+    [data-testid="stDownloadButton"] button:active,
+    [data-testid="stButton"] button:active,
+    [data-testid="stFormSubmitButton"] button:active {{
+        transform: translateY(0px) scale(0.98);
+    }}
+
+    /* Kartu Halaman Login Awal dengan Animasi Masuk Staggered */
     .login-role-card {{
         background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(203, 213, 225, 0.95);
@@ -208,14 +310,24 @@ st.markdown(f"""
         padding: 22px 24px;
         box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
         height: 100%;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }}
+
+    .login-role-card:hover {{
+        transform: translateY(-6px);
+        box-shadow: 0 18px 34px rgba(15, 23, 42, 0.18);
     }}
 
     .login-role-card.admin-card {{
         border-top: 5px solid #DC2626;
+        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.12s;
     }}
 
     .login-role-card.user-card {{
         border-top: 5px solid #15803D;
+        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: 0.26s;
     }}
 
     .login-card-title {{
@@ -233,7 +345,7 @@ st.markdown(f"""
         line-height: 1.5;
     }}
 
-    /* Hero Banner dengan Background Cabai Segar yang Ikut Scroll */
+    /* Hero Banner dengan Animasi Masuk & Kilau Halus */
     .hero-card {{
         position: relative;
         overflow: hidden;
@@ -246,6 +358,19 @@ st.markdown(f"""
         box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
         margin-bottom: 18px;
         border: 1px solid rgba(255, 255, 255, 0.45);
+        animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }}
+
+    .hero-card::after {{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 45%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+        animation: shimmerSweep 6s ease-in-out infinite;
+        pointer-events: none;
     }}
 
     .hero-badge {{
@@ -260,6 +385,7 @@ st.markdown(f"""
         border-radius: 999px;
         margin-bottom: 12px;
         border: 1px solid rgba(254, 240, 138, 0.5);
+        animation: floatGentle 3.4s ease-in-out infinite, pulseDot 2.8s infinite;
     }}
 
     .hero-title {{
@@ -298,9 +424,16 @@ st.markdown(f"""
         font-weight: 600;
         padding: 5px 12px;
         border-radius: 999px;
+        transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     }}
 
-    /* Kartu Sorotan Awal di Halaman Utama */
+    .sticker-chip:hover {{
+        transform: translateY(-3px) scale(1.04);
+        background: rgba(220, 38, 38, 0.88);
+        border-color: #FEF08A;
+    }}
+
+    /* Kartu Sorotan Awal di Halaman Utama dengan Staggered Entrance */
     .welcome-strip {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -314,6 +447,18 @@ st.markdown(f"""
         border-radius: 16px;
         padding: 14px 16px;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }}
+
+    .welcome-box:nth-child(1) {{ animation-delay: 0.10s; }}
+    .welcome-box:nth-child(2) {{ animation-delay: 0.22s; }}
+    .welcome-box:nth-child(3) {{ animation-delay: 0.34s; }}
+
+    .welcome-box:hover {{
+        transform: translateY(-5px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.15);
+        border-color: #FCA5A5;
     }}
 
     .welcome-box-title {{
@@ -340,6 +485,12 @@ st.markdown(f"""
         padding: 18px 20px;
         margin-top: 20px;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }}
+
+    .share-card:hover {{
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
     }}
 
     .share-card-title {{
@@ -379,6 +530,12 @@ st.markdown(f"""
         font-size: 0.85rem;
         padding: 8px 14px;
         border-radius: 10px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }}
+
+    .share-btn-wa:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35);
     }}
 
     .share-btn-tg {{
@@ -392,6 +549,12 @@ st.markdown(f"""
         font-size: 0.85rem;
         padding: 8px 14px;
         border-radius: 10px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }}
+
+    .share-btn-tg:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(2, 132, 199, 0.35);
     }}
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
@@ -408,6 +571,7 @@ st.markdown(f"""
         justify-content: space-between;
         gap: 10px;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        animation: fadeSlideUp 0.55s ease-out;
     }}
 
     .filter-pill-group {{
@@ -425,6 +589,11 @@ st.markdown(f"""
         border-radius: 999px;
         font-size: 0.8rem;
         font-weight: 600;
+        transition: transform 0.2s ease;
+    }}
+
+    .filter-pill:hover {{
+        transform: scale(1.04);
     }}
 
     .filter-pill.green {{
@@ -439,7 +608,7 @@ st.markdown(f"""
         border-color: #FDE68A;
     }}
 
-    /* Kartu Metrik */
+    /* Kartu Metrik dengan Animasi Masuk & Hover Lift */
     [data-testid="stMetric"] {{
         background: rgba(255, 255, 255, 0.96);
         padding: 18px 20px;
@@ -447,6 +616,13 @@ st.markdown(f"""
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-top: 4px solid #DC2626;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }}
+
+    [data-testid="stMetric"]:hover {{
+        transform: translateY(-5px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.15);
     }}
 
     [data-testid="stMetricLabel"] {{
@@ -473,6 +649,11 @@ st.markdown(f"""
         border: 1px solid rgba(226, 232, 240, 0.95);
         border-left: 5px solid #DC2626;
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        transition: transform 0.25s ease;
+    }}
+
+    .section-header:hover {{
+        transform: translateX(4px);
     }}
 
     .section-title {{
@@ -496,6 +677,7 @@ st.markdown(f"""
         padding: 14px 16px;
         margin-bottom: 14px;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        animation: fadeSlideUp 0.5s ease-out;
     }}
 
     .sidebar-brand-title {{
@@ -529,7 +711,7 @@ st.markdown(f"""
         margin-bottom: 6px;
     }}
 
-    /* Container Chart & Tabel */
+    /* Container Chart & Tabel dengan Animasi Hover & Scroll */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
         background: rgba(255, 255, 255, 0.96);
@@ -537,6 +719,13 @@ st.markdown(f"""
         border-radius: 16px;
         border: 1px solid rgba(226, 232, 240, 0.95);
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }}
+
+    [data-testid="stPlotlyChart"]:hover,
+    [data-testid="stDataFrame"]:hover {{
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
     }}
 
     /* Footer */
@@ -557,6 +746,57 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 
+def aktifkan_scroll_motion():
+    """Mengaktifkan animasi reveal otomatis saat pengguna melakukan scrolling."""
+    components.html(
+        """
+        <script>
+        (function() {
+            const doc = window.parent.document;
+            const selectors = [
+                '.section-header',
+                '[data-testid="stMetric"]',
+                '[data-testid="stPlotlyChart"]',
+                '[data-testid="stDataFrame"]',
+                '.share-card',
+                '.app-footer',
+                '.welcome-box',
+                '.login-role-card'
+            ];
+
+            function initReveal() {
+                const targets = doc.querySelectorAll(selectors.join(','));
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry, idx) => {
+                        if (entry.isIntersecting) {
+                            setTimeout(() => {
+                                entry.target.classList.add('is-visible');
+                            }, (idx % 4) * 70);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+
+                targets.forEach((el) => {
+                    if (!el.dataset.motionBound) {
+                        el.dataset.motionBound = "1";
+                        el.classList.add('reveal-on-scroll');
+                        observer.observe(el);
+                    }
+                });
+            }
+
+            initReveal();
+            setTimeout(initReveal, 350);
+            setTimeout(initReveal, 900);
+        })();
+        </script>
+        """,
+        height=0,
+        width=0
+    )
+
+
 def section_heading(title_text):
     st.markdown(
         f"""
@@ -574,6 +814,7 @@ def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Plus Jakarta Sans, sans-serif", color="#0F172A", size=12),
+        transition=dict(duration=550, easing="cubic-in-out"),
         legend=dict(
             title_text="",
             orientation="h",
@@ -871,6 +1112,7 @@ if st.session_state["role"] is None:
             st.session_state["role"] = "user"
             st.rerun()
 
+    aktifkan_scroll_motion()
     st.stop()
 
 
@@ -1503,3 +1745,5 @@ st.markdown("""
     <span>🗄️ Sumber data: Data Warehouse Kelompok (<code>cabai_pusat</code>)</span>
 </div>
 """, unsafe_allow_html=True)
+
+aktifkan_scroll_motion()
