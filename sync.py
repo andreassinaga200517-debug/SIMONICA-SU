@@ -1346,6 +1346,7 @@ def section_heading(title_text):
 
 
 def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
+    raw_title = fig.layout.title.text or ""
     fig.update_layout(
         template="plotly_white",
         paper_bgcolor="rgba(0,0,0,0)",
@@ -1353,23 +1354,34 @@ def style_chart(fig, y_title=None, x_title=None, rotate_x=False, is_pie=False):
         font=dict(family="Plus Jakarta Sans, sans-serif", color="#1C1917", size=12),
         transition=dict(duration=600, easing="cubic-in-out"),
         hovermode="x unified" if not is_pie else "closest",
+        title=dict(
+            text=raw_title,
+            x=0,
+            xanchor="left",
+            y=0.97,
+            yanchor="top",
+            font=dict(size=15, color="#1C1917")
+        ),
         legend=dict(
             title_text="",
             orientation="h",
             yanchor="bottom",
             y=1.02,
-            xanchor="right",
-            x=1
+            xanchor="left",
+            x=0,
+            bgcolor="rgba(255,255,255,0.85)",
+            bordercolor="#E5DFD0",
+            borderwidth=1
         ),
-        margin=dict(l=12, r=12, t=48, b=12),
+        margin=dict(l=14, r=18, t=88, b=24),
     )
     if not is_pie:
         if y_title:
-            fig.update_yaxes(title_text=y_title, showgrid=True, gridcolor="#E5DFD0")
+            fig.update_yaxes(title_text=y_title, showgrid=True, gridcolor="#E5DFD0", automargin=True)
         if x_title:
-            fig.update_xaxes(title_text=x_title, showgrid=False)
+            fig.update_xaxes(title_text=x_title, showgrid=False, automargin=True)
         if rotate_x:
-            fig.update_xaxes(tickangle=-35)
+            fig.update_xaxes(tickangle=-35, automargin=True)
     return fig
 
 
@@ -2215,7 +2227,7 @@ elif menu == "💰 Statistik Harga":
         y_col=kolom_harga,
         color_col="komoditas",
         jenis_chart="📊 Bar Chart" if jenis_chart_harga == "🥧 Pie Chart" else jenis_chart_harga,
-        title_text=f"🏙️ {jenis_harga} Berdasarkan Kabupaten / Kota",
+        title_text=f"🏙️ {jenis_harga} per Kabupaten / Kota",
         y_label=f"{jenis_harga} (Rp/kg)",
         x_label="📍 Kabupaten / Kota",
         rotate_x=True
@@ -2243,7 +2255,7 @@ elif menu == "💰 Statistik Harga":
     ))
     fig_margin.update_layout(
         barmode="group",
-        title="📊 Selisih Rata-rata Harga Tingkat Produsen vs Konsumen per Tahun"
+        title="📊 Selisih Rata-rata Harga Produsen vs Konsumen per Tahun"
     )
     st.plotly_chart(style_chart(fig_margin, y_title="Harga (Rp/kg)", x_title="📅 Tahun"), width="stretch")
 
