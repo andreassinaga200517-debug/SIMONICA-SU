@@ -1706,8 +1706,8 @@ if st.session_state["role"] is None:
         f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
         f'<p class="hero-subtitle">'
         f'Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk: '
-        f'<strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau '
-        f'<strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).'
+        f'<strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data, atau '
+        f'<strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data.'
         f'</p>'
         f'</div>'
         f'{HERO_2D_SVG}'
@@ -1720,7 +1720,7 @@ if st.session_state["role"] is None:
     with col_admin_login:
         st.markdown(
             '<div class="login-role-card admin-card">'
-            '<p class="login-card-title">🛠️ Masuk sebagai Admin (Bisa Edit)</p>'
+            '<p class="login-card-title">🛠️ Masuk sebagai Admin</p>'
             '<p class="login-card-desc">Khusus pembuat/pengelola untuk menambah, mengubah, dan menghapus data cabai.</p>'
             '</div>',
             unsafe_allow_html=True
@@ -1742,8 +1742,8 @@ if st.session_state["role"] is None:
     with col_user_login:
         st.markdown(
             '<div class="login-role-card user-card">'
-            '<p class="login-card-title">👤 Masuk sebagai Pengguna (Tidak Bisa Edit)</p>'
-            '<p class="login-card-desc">Akses lihat dashboard, grafik produksi & harga, filter data, serta unduh CSV tanpa hak edit.</p>'
+            '<p class="login-card-title">👤 Masuk sebagai Pengguna</p>'
+            '<p class="login-card-desc">Akses lihat dashboard, grafik produksi & harga, filter data, serta unduh CSV.</p>'
             '</div>',
             unsafe_allow_html=True
         )
@@ -1921,9 +1921,9 @@ st.sidebar.markdown(
 )
 
 if is_admin:
-    st.sidebar.success(f"🛠️ Mode Admin (Bisa Edit)\n{ADMIN_EMAIL}")
+    st.sidebar.success(f"🛠️ Mode Admin\n{ADMIN_EMAIL}")
 else:
-    st.sidebar.info("👤 Mode Pengguna (Tidak Bisa Edit)")
+    st.sidebar.info("👤 Mode Pengguna")
 
 if st.sidebar.button("🚪 Ganti Peran / Keluar", width="stretch"):
     st.session_state["role"] = None
@@ -2062,7 +2062,7 @@ filtered_df = df[
 ringkas_tahun = ringkas_pilihan(selected_tahun, tahun_options, "📅 Tahun")
 ringkas_kab = ringkas_pilihan(selected_kabupaten, kabupaten_options, "📍 Kabupaten")
 ringkas_kom = ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Komoditas")
-label_peran = "🛠️ Admin (Bisa Edit)" if is_admin else "👤 Pengguna (Tidak Bisa Edit)"
+label_peran = "🛠️ Admin" if is_admin else "👤 Pengguna"
 
 st.markdown(
     f'<div class="filter-summary-bar">'
