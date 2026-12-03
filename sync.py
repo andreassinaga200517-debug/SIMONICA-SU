@@ -29,7 +29,7 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-# Gambar panen cabai merah segar
+# Gambar panen cabai merah segar untuk aksen Hero Banner
 BG_CABAI_SCROLL = (
     "https://png.pngtree.com/thumb_back/fh260/background/20250704/"
     "pngtree-fresh-red-chili-peppers-heap-spicy-food-harvest-image_17591770.webp"
@@ -38,9 +38,9 @@ BG_CABAI_SCROLL = (
 # Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit
 HERO_2D_SVG = (
     '<div class="hero-2d-stage" aria-hidden="true">'
-    '<svg class="hero-2d-particle p1" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.75"/></svg>'
-    '<svg class="hero-2d-particle p2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#FDE68A" fill-opacity="0.75"/></svg>'
-    '<svg class="hero-2d-particle p3" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.75"/></svg>'
+    '<svg class="hero-2d-particle p1" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.8"/></svg>'
+    '<svg class="hero-2d-particle p2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#FDE68A" fill-opacity="0.8"/></svg>'
+    '<svg class="hero-2d-particle p3" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.8"/></svg>'
     '<svg class="chili-2d-red" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">'
     '<ellipse cx="92" cy="162" rx="42" ry="8" fill="rgba(15,23,42,0.28)"/>'
     '<path d="M118 36 C126 22, 142 18, 150 24 C144 30, 134 34, 126 42" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>'
@@ -67,7 +67,7 @@ HERO_2D_SVG = (
 
 st.markdown(f"""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     html {{
         scroll-behavior: smooth;
@@ -78,27 +78,87 @@ st.markdown(f"""
     }}
 
     /* ==========================================
-       KEYFRAMES ANIMASI 2D & MOTION INTERAKTIF
+       KEYFRAMES ANIMASI ENTRANCE & MOTION HALUS
        ========================================== */
+    @keyframes entranceCurtainFade {{
+        0% {{
+            opacity: 1;
+            transform: translateY(0);
+        }}
+        72% {{
+            opacity: 1;
+            transform: translateY(0);
+        }}
+        100% {{
+            opacity: 0;
+            transform: translateY(-100%);
+            visibility: hidden;
+        }}
+    }}
+
+    @keyframes entranceLogoPop {{
+        0% {{
+            opacity: 0;
+            transform: scale(0.86) translateY(14px);
+            letter-spacing: 0.14em;
+        }}
+        55% {{
+            opacity: 1;
+            transform: scale(1.02) translateY(0);
+            letter-spacing: 0.04em;
+        }}
+        100% {{
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            letter-spacing: 0.02em;
+        }}
+    }}
+
+    @keyframes entranceLineExpand {{
+        0% {{
+            width: 0%;
+            opacity: 0;
+        }}
+        100% {{
+            width: 140px;
+            opacity: 1;
+        }}
+    }}
+
     @keyframes fadeSlideUp {{
         0% {{
             opacity: 0;
-            transform: translateY(26px) scale(0.985);
+            transform: translateY(28px) scale(0.985);
+            filter: blur(2px);
         }}
         100% {{
             opacity: 1;
             transform: translateY(0) scale(1);
+            filter: blur(0);
         }}
     }}
 
     @keyframes heroReveal {{
         0% {{
             opacity: 0;
-            transform: translateY(-18px) scale(0.985);
+            transform: translateY(24px) scale(0.975);
+            filter: blur(3px);
         }}
         100% {{
             opacity: 1;
             transform: translateY(0) scale(1);
+            filter: blur(0);
+        }}
+    }}
+
+    @keyframes sidebarSlideIn {{
+        0% {{
+            opacity: 0;
+            transform: translateX(-22px);
+        }}
+        100% {{
+            opacity: 1;
+            transform: translateX(0);
         }}
     }}
 
@@ -132,7 +192,7 @@ st.markdown(f"""
     @keyframes particleFloat {{
         0%, 100% {{
             transform: translateY(0px) rotate(0deg) scale(1);
-            opacity: 0.75;
+            opacity: 0.8;
         }}
         50% {{
             transform: translateY(-14px) rotate(22deg) scale(1.12);
@@ -176,6 +236,47 @@ st.markdown(f"""
         100% {{ background-position: 0% 50%; }}
     }}
 
+    /* Tirai Sambutan Entrance Saat Membuka / Ganti Mode */
+    .simonica-entrance-curtain {{
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #14361F 0%, #1C1917 55%, #7F1D1D 100%);
+        z-index: 999998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        animation: entranceCurtainFade 1.35s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }}
+
+    .entrance-emblem {{
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+        font-weight: 800;
+        color: #FDFBF7;
+        margin: 0;
+        animation: entranceLogoPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }}
+
+    .entrance-sub {{
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #FDE68A;
+        margin-top: 8px;
+        animation: fadeSlideUp 0.7s ease-out 0.15s both;
+    }}
+
+    .entrance-line {{
+        height: 3px;
+        background: linear-gradient(90deg, #4ADE80, #FDE68A, #F87171);
+        border-radius: 999px;
+        margin-top: 14px;
+        animation: entranceLineExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }}
+
     /* Bilah Progres Scroll di Paling Atas Layar */
     #simonica-scroll-progress {{
         position: fixed;
@@ -195,8 +296,8 @@ st.markdown(f"""
     .reveal-on-scroll {{
         opacity: 0;
         transform: translateY(24px);
-        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }}
 
     .reveal-on-scroll.is-visible {{
@@ -204,34 +305,32 @@ st.markdown(f"""
         transform: translateY(0);
     }}
 
-    /* Background cabai segar dengan lapisan warm cream organik */
+    /* Latar Belakang Warm Ivory Bersih & Elegan Ala Editorial Modern */
     .stApp {{
         background-color: #FDFBF7;
         background-image:
-            linear-gradient(180deg, rgba(253, 251, 247, 0.42) 0%, rgba(247, 244, 235, 0.38) 50%, rgba(253, 251, 247, 0.48) 100%),
-            url("{BG_CABAI_SCROLL}");
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
+            radial-gradient(#E2DAC8 0.85px, transparent 0.85px),
+            linear-gradient(180deg, #FDFBF7 0%, #F7F4EB 100%);
+        background-size: 22px 22px, 100% 100%;
         background-attachment: scroll;
         color: #1C1917;
     }}
 
     [data-testid="stAppViewContainer"] > .main {{
         background: transparent;
-        background-attachment: scroll;
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(253, 251, 247, 0.88) !important;
+        background: rgba(253, 251, 247, 0.90) !important;
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
-        border-bottom: 1px solid #E7E2D5;
+        border-bottom: 1px solid #E5DFD0;
     }}
 
     .block-container {{
         padding-top: 1.75rem;
-        padding-bottom: 2.5rem;
+        padding-bottom: 2.75rem;
+        max-width: 1240px;
         background: transparent;
     }}
 
@@ -247,7 +346,7 @@ st.markdown(f"""
         font-weight: 500;
     }}
 
-    /* Kartu Kontrol Gaya Editorial Warm Cream */
+    /* Kartu Kontrol Gaya Editorial Bersih */
     .main [data-testid="stSelectbox"],
     .main [data-testid="stRadio"],
     .main [data-testid="stMultiSelect"],
@@ -258,13 +357,11 @@ st.markdown(f"""
     [data-testid="stSidebar"] [data-testid="stRadio"],
     [data-testid="stSidebar"] [data-testid="stMultiSelect"],
     [data-testid="stSidebar"] [data-testid="stTextInput"] {{
-        background: rgba(253, 251, 247, 0.96) !important;
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: #FFFFFF !important;
         padding: 13px 16px;
         border-radius: 16px;
         border: 1px solid #E5DFD0;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+        box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
         margin-bottom: 10px;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }}
@@ -273,13 +370,13 @@ st.markdown(f"""
     .main [data-testid="stRadio"]:hover,
     .main [data-testid="stForm"]:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(28, 25, 23, 0.10);
+        box-shadow: 0 12px 26px rgba(28, 25, 23, 0.08);
         border-color: #15803D;
     }}
 
     [data-baseweb="select"] > div,
     [data-baseweb="input"] > div {{
-        background-color: #FFFFFF !important;
+        background-color: #FDFBF7 !important;
         color: #1C1917 !important;
         border-color: #D6CFC0 !important;
         border-radius: 11px !important;
@@ -295,18 +392,18 @@ st.markdown(f"""
     [data-baseweb="popover"],
     [data-baseweb="menu"],
     ul[role="listbox"] {{
-        background-color: #FDFBF7 !important;
+        background-color: #FFFFFF !important;
         color: #1C1917 !important;
         border: 1px solid #D6CFC0 !important;
         border-radius: 14px !important;
-        box-shadow: 0 14px 32px rgba(28, 25, 23, 0.16) !important;
+        box-shadow: 0 14px 32px rgba(28, 25, 23, 0.14) !important;
         animation: fadeSlideUp 0.22s ease-out;
     }}
 
     ul[role="listbox"] li,
     [data-baseweb="menu"] li {{
         color: #1C1917 !important;
-        background-color: #FDFBF7 !important;
+        background-color: #FFFFFF !important;
         transition: background-color 0.18s ease, padding-left 0.18s ease;
     }}
 
@@ -318,36 +415,35 @@ st.markdown(f"""
     }}
 
     .main [data-testid="stTabs"] {{
-        background: rgba(253, 251, 247, 0.96) !important;
-        backdrop-filter: blur(14px);
-        padding: 16px 18px;
-        border-radius: 18px;
+        background: #FFFFFF !important;
+        padding: 18px 20px;
+        border-radius: 20px;
         border: 1px solid #E5DFD0;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
-        animation: fadeSlideUp 0.5s ease-out;
+        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+        animation: fadeSlideUp 0.65s ease-out 0.25s both;
     }}
 
     .main [data-testid="stExpander"],
     [data-testid="stSidebar"] [data-testid="stExpander"] {{
-        background: rgba(253, 251, 247, 0.96) !important;
-        backdrop-filter: blur(14px);
+        background: #FFFFFF !important;
         border-radius: 16px !important;
         border: 1px solid #E5DFD0 !important;
-        box-shadow: 0 8px 20px rgba(28, 25, 23, 0.08);
-        margin-bottom: 16px;
+        box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+        margin-bottom: 18px;
+        animation: fadeSlideUp 0.65s ease-out 0.35s both;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }}
 
     .main [data-testid="stExpander"]:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 12px 26px rgba(28, 25, 23, 0.12);
+        box-shadow: 0 12px 26px rgba(28, 25, 23, 0.09);
     }}
 
     .main [data-testid="stExpander"] summary,
     [data-testid="stSidebar"] [data-testid="stExpander"] summary {{
-        background: linear-gradient(90deg, #FEF9EC, #ECFDF5) !important;
+        background: linear-gradient(90deg, #FDFBF7, #ECFDF5) !important;
         border-radius: 14px !important;
-        padding: 11px 15px !important;
+        padding: 11px 16px !important;
     }}
 
     .main [data-testid="stExpander"] summary p,
@@ -358,31 +454,30 @@ st.markdown(f"""
 
     .main [data-testid="stExpanderDetails"],
     [data-testid="stSidebar"] [data-testid="stExpanderDetails"] {{
-        background: #FDFBF7 !important;
+        background: #FFFFFF !important;
         padding: 12px 16px 16px 16px !important;
         border-radius: 0 0 16px 16px !important;
     }}
 
     [data-testid="stAlert"] {{
-        background: rgba(253, 251, 247, 0.96) !important;
-        backdrop-filter: blur(12px);
-        border-radius: 14px !important;
+        background: #FFFFFF !important;
+        border-radius: 16px !important;
         border: 1px solid #E5DFD0 !important;
-        box-shadow: 0 6px 16px rgba(28, 25, 23, 0.06);
-        animation: fadeSlideUp 0.45s ease-out;
+        box-shadow: 0 6px 16px rgba(28, 25, 23, 0.05);
+        animation: fadeSlideUp 0.55s ease-out both;
     }}
 
     /* Tombol Pill Organik Modern */
     [data-testid="stDownloadButton"] button,
     [data-testid="stButton"] button,
     [data-testid="stFormSubmitButton"] button {{
-        background: linear-gradient(135deg, #FFFFFF 0%, #F7F4EB 100%) !important;
+        background: #FFFFFF !important;
         color: #14532D !important;
         border: 1.5px solid #15803D !important;
         border-radius: 999px !important;
         font-weight: 600 !important;
-        padding: 9px 20px !important;
-        box-shadow: 0 4px 12px rgba(21, 128, 61, 0.10);
+        padding: 9px 22px !important;
+        box-shadow: 0 4px 12px rgba(21, 128, 61, 0.08);
         transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
 
@@ -392,7 +487,7 @@ st.markdown(f"""
         background: linear-gradient(135deg, #15803D 0%, #166534 100%) !important;
         color: #FDFBF7 !important;
         transform: translateY(-2px);
-        box-shadow: 0 10px 22px rgba(21, 128, 61, 0.25) !important;
+        box-shadow: 0 10px 22px rgba(21, 128, 61, 0.24) !important;
     }}
 
     [data-testid="stDownloadButton"] button:active,
@@ -401,50 +496,46 @@ st.markdown(f"""
         transform: translateY(0px) scale(0.98);
     }}
 
-    /* Kartu Halaman Login Awal dengan Bingkai Editorial */
+    /* Kartu Halaman Login Awal dengan Bingkai Editorial & Staggered Entrance */
     .login-role-card {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-radius: 22px;
         padding: 26px 28px;
-        box-shadow: 0 12px 30px rgba(28, 25, 23, 0.12);
+        box-shadow: 0 10px 28px rgba(28, 25, 23, 0.07);
         height: 100%;
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
     }}
 
     .login-role-card:hover {{
         transform: translateY(-6px);
-        box-shadow: 0 20px 38px rgba(28, 25, 23, 0.18);
+        box-shadow: 0 18px 36px rgba(28, 25, 23, 0.12);
     }}
 
     .login-role-card.admin-card {{
         border-top: 5px solid #B91C1C;
-        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.12s;
+        animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
     }}
 
     .login-role-card.user-card {{
         border-top: 5px solid #15803D;
-        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.26s;
+        animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
     }}
 
     .login-card-title {{
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.25rem;
+        font-size: 1.28rem;
         font-weight: 800;
         color: #1C1917 !important;
         margin: 0 0 8px 0;
     }}
 
     .login-card-desc {{
-        font-size: 0.88rem;
-        color: #44403C !important;
+        font-size: 0.89rem;
+        color: #57534E !important;
         font-weight: 400 !important;
         margin: 0 0 14px 0;
-        line-height: 1.55;
+        line-height: 1.6;
     }}
 
     /* Hero Banner Editorial Warm Organic + Ilustrasi 2D Animasi */
@@ -452,15 +543,15 @@ st.markdown(f"""
         position: relative;
         overflow: hidden;
         background:
-            linear-gradient(125deg, rgba(20, 48, 28, 0.84) 0%, rgba(127, 29, 29, 0.72) 55%, rgba(20, 83, 45, 0.82) 100%),
+            linear-gradient(125deg, rgba(20, 54, 31, 0.90) 0%, rgba(127, 29, 29, 0.80) 56%, rgba(20, 83, 45, 0.88) 100%),
             url("{BG_CABAI_SCROLL}") center / cover scroll no-repeat;
         color: #FDFBF7;
-        padding: 38px 40px 48px 40px;
+        padding: 40px 42px 50px 42px;
         border-radius: 26px;
-        box-shadow: 0 18px 36px rgba(28, 25, 23, 0.22);
-        margin-bottom: 22px;
-        border: 1.5px solid rgba(253, 230, 138, 0.45);
-        animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        box-shadow: 0 18px 38px rgba(28, 25, 23, 0.16);
+        margin-bottom: 24px;
+        border: 1px solid #D6CFC0;
+        animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
     }}
 
     .hero-card::after {{
@@ -597,13 +688,13 @@ st.markdown(f"""
 
     .hero-title {{
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 2.55rem;
+        font-size: 2.6rem;
         font-weight: 800;
         margin: 0 0 12px 0;
         line-height: 1.15;
         letter-spacing: -0.01em;
         color: #FDFBF7 !important;
-        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }}
 
     .hero-subtitle {{
@@ -612,12 +703,11 @@ st.markdown(f"""
         margin: 0;
         color: #FDFBF7 !important;
         max-width: 780px;
-        background: rgba(20, 35, 24, 0.66);
+        background: rgba(20, 35, 24, 0.62);
         backdrop-filter: blur(8px);
         padding: 14px 20px;
         border-radius: 16px;
         border: 1px solid rgba(253, 251, 247, 0.22);
-        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
     }}
 
     .hero-stickers {{
@@ -628,14 +718,14 @@ st.markdown(f"""
     }}
 
     .sticker-chip {{
-        background: rgba(253, 251, 247, 0.94);
+        background: #FDFBF7;
         border: 1px solid #E5DFD0;
         color: #14532D !important;
         font-size: 0.8rem;
         font-weight: 700;
         padding: 6px 14px;
         border-radius: 999px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
         transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
     }}
 
@@ -645,7 +735,7 @@ st.markdown(f"""
         color: #FDFBF7 !important;
     }}
 
-    /* Kartu Sorotan Awal Gaya Katalog Produk/Fitur */
+    /* Kartu Sorotan Awal Gaya Katalog Editorial */
     .welcome-strip {{
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -654,24 +744,22 @@ st.markdown(f"""
     }}
 
     .welcome-box {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-radius: 20px;
-        padding: 18px 20px;
-        box-shadow: 0 8px 22px rgba(28, 25, 23, 0.08);
+        padding: 20px 22px;
+        box-shadow: 0 8px 22px rgba(28, 25, 23, 0.05);
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }}
 
-    .welcome-box:nth-child(1) {{ animation-delay: 0.10s; border-bottom: 4px solid #B91C1C; }}
-    .welcome-box:nth-child(2) {{ animation-delay: 0.22s; border-bottom: 4px solid #15803D; }}
-    .welcome-box:nth-child(3) {{ animation-delay: 0.34s; border-bottom: 4px solid #D97706; }}
+    .welcome-box:nth-child(1) {{ animation-delay: 0.50s; border-bottom: 4px solid #B91C1C; }}
+    .welcome-box:nth-child(2) {{ animation-delay: 0.62s; border-bottom: 4px solid #15803D; }}
+    .welcome-box:nth-child(3) {{ animation-delay: 0.74s; border-bottom: 4px solid #D97706; }}
 
     .welcome-box:hover {{
         transform: translateY(-5px);
-        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.14);
+        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.10);
         border-color: #15803D;
     }}
 
@@ -683,8 +771,8 @@ st.markdown(f"""
     }}
 
     .icon-2d-badge {{
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
         border-radius: 12px;
         display: inline-flex;
         align-items: center;
@@ -699,15 +787,15 @@ st.markdown(f"""
 
     .welcome-box-title {{
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.02rem;
+        font-size: 1.05rem;
         font-weight: 800;
         color: #1C1917 !important;
         margin: 0;
     }}
 
     .welcome-box-text {{
-        font-size: 0.85rem;
-        color: #44403C !important;
+        font-size: 0.86rem;
+        color: #57534E !important;
         font-weight: 400 !important;
         margin: 0;
         line-height: 1.55;
@@ -715,25 +803,24 @@ st.markdown(f"""
 
     /* Kartu Bagikan / Share Website */
     .share-card {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-top: 4px solid #15803D;
         border-radius: 20px;
         padding: 20px 24px;
-        margin-top: 22px;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+        margin-top: 24px;
+        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
         transition: transform 0.28s ease, box-shadow 0.28s ease;
     }}
 
     .share-card:hover {{
         transform: translateY(-3px);
-        box-shadow: 0 14px 30px rgba(28, 25, 23, 0.12);
+        box-shadow: 0 14px 30px rgba(28, 25, 23, 0.09);
     }}
 
     .share-card-title {{
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.1rem;
+        font-size: 1.12rem;
         font-weight: 800;
         color: #14532D !important;
         margin: 0 0 4px 0;
@@ -741,7 +828,7 @@ st.markdown(f"""
 
     .share-card-desc {{
         font-size: 0.86rem;
-        color: #44403C !important;
+        color: #57534E !important;
         font-weight: 400 !important;
         margin: 0 0 12px 0;
     }}
@@ -774,7 +861,7 @@ st.markdown(f"""
 
     .share-btn-wa:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(21, 128, 61, 0.32);
+        box-shadow: 0 8px 16px rgba(21, 128, 61, 0.30);
     }}
 
     .share-btn-tg {{
@@ -793,25 +880,24 @@ st.markdown(f"""
 
     .share-btn-tg:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 8px 16px rgba(180, 83, 9, 0.32);
+        box-shadow: 0 8px 16px rgba(180, 83, 9, 0.30);
     }}
 
     /* Baris Ringkasan Opsi Pilihan Aktif */
     .filter-summary-bar {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-left: 5px solid #15803D;
         border-radius: 16px;
         padding: 13px 18px;
-        margin-bottom: 20px;
+        margin-bottom: 22px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        box-shadow: 0 8px 22px rgba(28, 25, 23, 0.08);
-        animation: fadeSlideUp 0.55s ease-out;
+        box-shadow: 0 6px 20px rgba(28, 25, 23, 0.05);
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
     }}
 
     .filter-pill-group {{
@@ -850,21 +936,19 @@ st.markdown(f"""
 
     /* Kartu Metrik KPI Modern — Gaya Kartu Produk/Highlight */
     [data-testid="stMetric"] {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: #FFFFFF;
         padding: 18px 20px;
         border-radius: 20px;
         border: 1px solid #E5DFD0;
         border-bottom: 4px solid #15803D;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-        animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
     }}
 
     [data-testid="stMetric"]:hover {{
         transform: translateY(-6px) scale(1.01);
-        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.14);
+        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.11);
         border-color: #15803D;
     }}
 
@@ -895,12 +979,11 @@ st.markdown(f"""
         gap: 10px;
         margin: 8px 0 14px 0;
         padding: 12px 18px;
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
+        background: #FFFFFF;
         border-radius: 16px;
         border: 1px solid #E5DFD0;
         border-left: 5px solid #B91C1C;
-        box-shadow: 0 6px 18px rgba(28, 25, 23, 0.07);
+        box-shadow: 0 6px 18px rgba(28, 25, 23, 0.04);
         transition: transform 0.25s ease;
     }}
 
@@ -910,33 +993,34 @@ st.markdown(f"""
 
     .section-title {{
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.2rem;
+        font-size: 1.22rem;
         font-weight: 800;
         color: #1C1917 !important;
         margin: 0;
     }}
 
-    /* Sidebar Styling - Nuansa Warm Cream & Hijau Daun */
+    /* Sidebar Styling - Nuansa Warm Cream & Hijau Daun + Entrance Slide */
     [data-testid="stSidebar"] {{
         background: #F7F4EB;
         border-right: 1px solid #E5DFD0;
+        animation: sidebarSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
     }}
 
     .sidebar-brand {{
-        background: #FDFBF7;
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-left: 4px solid #15803D;
         border-radius: 16px;
         padding: 15px 16px;
         margin-bottom: 14px;
-        box-shadow: 0 4px 12px rgba(28, 25, 23, 0.05);
-        animation: fadeSlideUp 0.5s ease-out;
+        box-shadow: 0 4px 12px rgba(28, 25, 23, 0.04);
+        animation: fadeSlideUp 0.55s ease-out 0.45s both;
     }}
 
     .sidebar-brand-title {{
         font-family: 'Playfair Display', Georgia, serif;
         font-weight: 700 !important;
-        font-size: 1.05rem;
+        font-size: 1.06rem;
         letter-spacing: 0.01em;
         color: #14532D !important;
         margin: 0 0 6px 0;
@@ -964,30 +1048,28 @@ st.markdown(f"""
         margin-bottom: 6px;
     }}
 
-    /* Container Chart & Tabel dengan Kartu Warm Cream */
+    /* Container Chart & Tabel dengan Kartu Putih Bersih */
     [data-testid="stPlotlyChart"],
     [data-testid="stDataFrame"] {{
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
+        background: #FFFFFF;
         padding: 18px;
         border-radius: 20px;
         border: 1px solid #E5DFD0;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }}
 
     [data-testid="stPlotlyChart"]:hover,
     [data-testid="stDataFrame"]:hover {{
         transform: translateY(-4px);
-        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.13);
+        box-shadow: 0 16px 32px rgba(28, 25, 23, 0.10);
     }}
 
     /* Footer */
     .app-footer {{
-        margin-top: 20px;
+        margin-top: 22px;
         padding: 16px 22px;
-        background: rgba(253, 251, 247, 0.96);
-        backdrop-filter: blur(14px);
+        background: #FFFFFF;
         border: 1px solid #E5DFD0;
         border-radius: 18px;
         display: flex;
@@ -999,6 +1081,18 @@ st.markdown(f"""
     }}
 </style>
 """, unsafe_allow_html=True)
+
+
+def tampilkan_tirai_entrance(mode_label="Portal Monitoring Cabai Sumatera Utara"):
+    """Menampilkan tirai pembuka sinematik saat pertama membuka web atau masuk mode Pengguna/Admin."""
+    st.markdown(
+        f'<div class="simonica-entrance-curtain" aria-hidden="true">'
+        f'<p class="entrance-emblem">🌶️ SIMONICA-SU</p>'
+        f'<span class="entrance-sub">{mode_label}</span>'
+        f'<div class="entrance-line"></div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
 
 
 def aktifkan_scroll_motion():
@@ -1053,7 +1147,7 @@ def aktifkan_scroll_motion():
                         if (entry.isIntersecting) {
                             setTimeout(() => {
                                 entry.target.classList.add('is-visible');
-                            }, (idx % 4) * 75);
+                            }, (idx % 4) * 80);
                             observer.unobserve(entry.target);
                         }
                     });
@@ -1088,7 +1182,7 @@ def aktifkan_scroll_motion():
                     if (isNaN(target) || target === 0) return;
                     el.dataset.counted = raw;
 
-                    const duration = 850;
+                    const duration = 950;
                     const startTime = performance.now();
 
                     function tick(now) {
@@ -1112,8 +1206,8 @@ def aktifkan_scroll_motion():
 
             initReveal();
             animateCounters();
-            setTimeout(() => { initReveal(); animateCounters(); }, 350);
-            setTimeout(() => { initReveal(); animateCounters(); }, 950);
+            setTimeout(() => { initReveal(); animateCounters(); }, 400);
+            setTimeout(() => { initReveal(); animateCounters(); }, 1050);
         })();
         </script>
         """,
@@ -1381,7 +1475,14 @@ def execute_query(query, params=None):
 if "role" not in st.session_state:
     st.session_state["role"] = None
 
+if "entrance_shown_for" not in st.session_state:
+    st.session_state["entrance_shown_for"] = None
+
 if st.session_state["role"] is None:
+    if st.session_state["entrance_shown_for"] != "login":
+        tampilkan_tirai_entrance("Portal Monitoring Cabai Sumatera Utara")
+        st.session_state["entrance_shown_for"] = "login"
+
     st.markdown(
         f'<div class="hero-card">'
         f'<div class="hero-content-wrap">'
@@ -1417,6 +1518,7 @@ if st.session_state["role"] is None:
             if submit_admin:
                 if cek_login_admin(email_login, pass_login):
                     st.session_state["role"] = "admin"
+                    st.session_state["entrance_shown_for"] = None
                     st.rerun()
                 else:
                     st.error("Email atau password admin salah.")
@@ -1433,6 +1535,7 @@ if st.session_state["role"] is None:
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button("➡️ Masuk sebagai Pengguna", width="stretch"):
             st.session_state["role"] = "user"
+            st.session_state["entrance_shown_for"] = None
             st.rerun()
 
     aktifkan_scroll_motion()
@@ -1440,6 +1543,15 @@ if st.session_state["role"] is None:
 
 
 is_admin = st.session_state["role"] == "admin"
+
+if st.session_state["entrance_shown_for"] != st.session_state["role"]:
+    label_entrance = (
+        "Mode Admin · Akses Kelola & Edit Data"
+        if is_admin
+        else "Mode Pengguna · Eksplorasi Data Cabai Sumut"
+    )
+    tampilkan_tirai_entrance(label_entrance)
+    st.session_state["entrance_shown_for"] = st.session_state["role"]
 
 
 # ==========================================
@@ -1574,6 +1686,7 @@ else:
 
 if st.sidebar.button("🚪 Ganti Peran / Keluar", width="stretch"):
     st.session_state["role"] = None
+    st.session_state["entrance_shown_for"] = None
     st.rerun()
 
 daftar_halaman = [
