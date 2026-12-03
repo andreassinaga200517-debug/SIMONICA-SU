@@ -35,64 +35,35 @@ BG_CABAI_SCROLL = (
     "pngtree-fresh-red-chili-peppers-heap-spicy-food-harvest-image_17591770.webp"
 )
 
-# Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit untuk Hero Banner
-HERO_2D_SVG = """
-<div class="hero-2d-stage" aria-hidden="true">
-    <!-- Partikel 2D Geometri & Daun -->
-    <svg class="hero-2d-particle p1" viewBox="0 0 40 40">
-        <path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.75"/>
-    </svg>
-    <svg class="hero-2d-particle p2" viewBox="0 0 40 40">
-        <circle cx="20" cy="20" r="10" fill="#FEF08A" fill-opacity="0.7"/>
-    </svg>
-    <svg class="hero-2d-particle p3" viewBox="0 0 40 40">
-        <path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.75"/>
-    </svg>
-
-    <!-- Ilustrasi 2D Cabai Merah Keriting -->
-    <svg class="chili-2d-red" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="92" cy="162" rx="42" ry="8" fill="rgba(15,23,42,0.28)"/>
-        <!-- Tangkai Hijau -->
-        <path d="M118 36 C126 22, 142 18, 150 24 C144 30, 134 34, 126 42" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>
-        <path d="M106 44 C112 34, 126 34, 130 44 C122 50, 112 50, 106 44 Z" fill="#16A34A"/>
-        <!-- Badan Cabai Merah 2D -->
-        <path d="M114 42 C132 58, 134 94, 106 124 C84 148, 50 156, 34 148 C28 145, 30 138, 38 134 C60 124, 78 104, 88 76 C94 58, 100 44, 114 42 Z"
-              fill="url(#gradCabaiMerah)" stroke="#FEE2E2" stroke-width="2.5"/>
-        <!-- Kilau 2D -->
-        <path d="M104 56 C112 68, 110 88, 96 106" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>
-        <defs>
-            <linearGradient id="gradCabaiMerah" x1="34" y1="42" x2="128" y2="152" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#EF4444"/>
-                <stop offset="55%" stop-color="#DC2626"/>
-                <stop offset="100%" stop-color="#991B1B"/>
-            </linearGradient>
-        </defs>
-    </svg>
-
-    <!-- Ilustrasi 2D Cabai Rawit Hijau -->
-    <svg class="chili-2d-green" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M44 32 C36 20, 24 18, 18 24 C24 29, 32 32, 38 38" stroke="#86EFAC" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M46 36 C32 48, 30 76, 52 98 C68 114, 92 120, 104 114 C108 112, 106 106, 100 103 C84 96, 70 82, 63 62 C59 49, 55 38, 46 36 Z"
-              fill="url(#gradCabaiRawit)" stroke="#DCFCE7" stroke-width="2"/>
-        <path d="M52 48 C48 58, 50 72, 60 85" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>
-        <defs>
-            <linearGradient id="gradCabaiRawit" x1="32" y1="36" x2="106" y2="116" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4ADE80"/>
-                <stop offset="55%" stop-color="#16A34A"/>
-                <stop offset="100%" stop-color="#14532D"/>
-            </linearGradient>
-        </defs>
-    </svg>
-</div>
-
-<!-- Gelombang 2D Animasi di Dasar Hero -->
-<div class="hero-wave-2d" aria-hidden="true">
-    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <path class="wave-layer-1" d="M0,36 C240,68 480,4 720,36 C960,68 1200,4 1440,36 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.16)"/>
-        <path class="wave-layer-2" d="M0,46 C320,14 640,72 960,38 C1180,16 1320,52 1440,42 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.24)"/>
-    </svg>
-</div>
-"""
+# Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit (tanpa indentasi 4 spasi agar tidak dianggap code block oleh Markdown)
+HERO_2D_SVG = (
+    '<div class="hero-2d-stage" aria-hidden="true">'
+    '<svg class="hero-2d-particle p1" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#4ADE80" fill-opacity="0.75"/></svg>'
+    '<svg class="hero-2d-particle p2" viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="#FEF08A" fill-opacity="0.7"/></svg>'
+    '<svg class="hero-2d-particle p3" viewBox="0 0 40 40"><path d="M20 4 C30 10, 34 22, 20 36 C6 22, 10 10, 20 4 Z" fill="#FCA5A5" fill-opacity="0.75"/></svg>'
+    '<svg class="chili-2d-red" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<ellipse cx="92" cy="162" rx="42" ry="8" fill="rgba(15,23,42,0.28)"/>'
+    '<path d="M118 36 C126 22, 142 18, 150 24 C144 30, 134 34, 126 42" stroke="#22C55E" stroke-width="7" stroke-linecap="round"/>'
+    '<path d="M106 44 C112 34, 126 34, 130 44 C122 50, 112 50, 106 44 Z" fill="#16A34A"/>'
+    '<path d="M114 42 C132 58, 134 94, 106 124 C84 148, 50 156, 34 148 C28 145, 30 138, 38 134 C60 124, 78 104, 88 76 C94 58, 100 44, 114 42 Z" fill="url(#gradCabaiMerah)" stroke="#FEE2E2" stroke-width="2.5"/>'
+    '<path d="M104 56 C112 68, 110 88, 96 106" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round"/>'
+    '<defs><linearGradient id="gradCabaiMerah" x1="34" y1="42" x2="128" y2="152" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#EF4444"/><stop offset="55%" stop-color="#DC2626"/><stop offset="100%" stop-color="#991B1B"/>'
+    '</linearGradient></defs></svg>'
+    '<svg class="chili-2d-green" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<path d="M44 32 C36 20, 24 18, 18 24 C24 29, 32 32, 38 38" stroke="#86EFAC" stroke-width="5.5" stroke-linecap="round"/>'
+    '<path d="M46 36 C32 48, 30 76, 52 98 C68 114, 92 120, 104 114 C108 112, 106 106, 100 103 C84 96, 70 82, 63 62 C59 49, 55 38, 46 36 Z" fill="url(#gradCabaiRawit)" stroke="#DCFCE7" stroke-width="2"/>'
+    '<path d="M52 48 C48 58, 50 72, 60 85" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"/>'
+    '<defs><linearGradient id="gradCabaiRawit" x1="32" y1="36" x2="106" y2="116" gradientUnits="userSpaceOnUse">'
+    '<stop offset="0%" stop-color="#4ADE80"/><stop offset="55%" stop-color="#16A34A"/><stop offset="100%" stop-color="#14532D"/>'
+    '</linearGradient></defs></svg>'
+    '</div>'
+    '<div class="hero-wave-2d" aria-hidden="true">'
+    '<svg viewBox="0 0 1440 70" preserveAspectRatio="none">'
+    '<path class="wave-layer-1" d="M0,36 C240,68 480,4 720,36 C960,68 1200,4 1440,36 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.16)"/>'
+    '<path class="wave-layer-2" d="M0,46 C320,14 640,72 960,38 C1180,16 1320,52 1440,42 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.24)"/>'
+    '</svg></div>'
+)
 
 st.markdown(f"""
 <style>
@@ -1148,11 +1119,7 @@ def aktifkan_scroll_motion():
 
 def section_heading(title_text):
     st.markdown(
-        f"""
-        <div class="section-header">
-            <h3 class="section-title">{title_text}</h3>
-        </div>
-        """,
+        f'<div class="section-header"><h3 class="section-title">{title_text}</h3></div>',
         unsafe_allow_html=True
     )
 
@@ -1308,22 +1275,21 @@ def tampilkan_bagian_share(url_link, info_ringkas=""):
     wa_url = f"https://wa.me/?text={quote(pesan_share)}"
     tg_url = f"https://t.me/share/url?url={quote(url_link)}&text={quote(pesan_share)}"
 
-    st.markdown("""
-    <div class="share-card">
-        <p class="share-card-title">🔗 Bagikan Website SIMONICA-SU</p>
-        <p class="share-card-desc">Salin tautan aplikasi di bawah ini atau bagikan langsung ke rekan dan kelompok Anda.</p>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="share-card">'
+        '<p class="share-card-title">🔗 Bagikan Website SIMONICA-SU</p>'
+        '<p class="share-card-desc">Salin tautan aplikasi di bawah ini atau bagikan langsung ke rekan dan kelompok Anda.</p>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
     st.code(url_link, language="text")
 
     st.markdown(
-        f"""
-        <div class="share-btn-row">
-            <a class="share-btn-wa" href="{wa_url}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>
-            <a class="share-btn-tg" href="{tg_url}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>
-        </div>
-        """,
+        f'<div class="share-btn-row">'
+        f'<a class="share-btn-wa" href="{wa_url}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>'
+        f'<a class="share-btn-tg" href="{tg_url}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -1411,32 +1377,32 @@ if "role" not in st.session_state:
     st.session_state["role"] = None
 
 if st.session_state["role"] is None:
-    st.markdown(f"""
-    <div class="hero-card">
-        <div class="hero-content-wrap">
-            <div class="hero-badge"><span class="live-radar-dot"></span> Portal Masuk SIMONICA-SU</div>
-            <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
-            <p class="hero-subtitle">
-                Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk:
-                <strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau
-                <strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).
-            </p>
-        </div>
-        {HERO_2D_SVG}
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="hero-card">'
+        f'<div class="hero-content-wrap">'
+        f'<div class="hero-badge"><span class="live-radar-dot"></span> Portal Masuk SIMONICA-SU</div>'
+        f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
+        f'<p class="hero-subtitle">'
+        f'Sistem Monitoring Cabai Sumatera Utara. Silakan pilih mode masuk: '
+        f'<strong>Masuk sebagai Admin</strong> untuk mengelola & mengedit data (bisa diedit), atau '
+        f'<strong>Masuk sebagai Pengguna</strong> untuk melihat statistik & data (tidak bisa diedit).'
+        f'</p>'
+        f'</div>'
+        f'{HERO_2D_SVG}'
+        f'</div>',
+        unsafe_allow_html=True
+    )
 
     col_admin_login, col_user_login = st.columns(2)
 
     with col_admin_login:
-        st.markdown("""
-        <div class="login-role-card admin-card">
-            <p class="login-card-title">🛠️ Masuk sebagai Admin (Bisa Edit)</p>
-            <p class="login-card-desc">
-                Khusus pembuat/pengelola untuk menambah, mengubah, dan menghapus data cabai.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="login-role-card admin-card">'
+            '<p class="login-card-title">🛠️ Masuk sebagai Admin (Bisa Edit)</p>'
+            '<p class="login-card-desc">Khusus pembuat/pengelola untuk menambah, mengubah, dan menghapus data cabai.</p>'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
         with st.form("form_login_awal_admin"):
             email_login = st.text_input("Email Admin", placeholder="Masukkan email admin")
@@ -1451,14 +1417,13 @@ if st.session_state["role"] is None:
                     st.error("Email atau password admin salah.")
 
     with col_user_login:
-        st.markdown("""
-        <div class="login-role-card user-card">
-            <p class="login-card-title">👤 Masuk sebagai Pengguna (Tidak Bisa Edit)</p>
-            <p class="login-card-desc">
-                Akses lihat dashboard, grafik produksi & harga, filter data, serta unduh CSV tanpa hak edit.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="login-role-card user-card">'
+            '<p class="login-card-title">👤 Masuk sebagai Pengguna (Tidak Bisa Edit)</p>'
+            '<p class="login-card-desc">Akses lihat dashboard, grafik produksi & harga, filter data, serta unduh CSV tanpa hak edit.</p>'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button("➡️ Masuk sebagai Pengguna", width="stretch"):
@@ -1476,78 +1441,66 @@ is_admin = st.session_state["role"] == "admin"
 # 4. HEADER WEBSITE SETELAH MASUK
 # ==========================================
 
-st.markdown(f"""
-<div class="hero-card">
-    <div class="hero-content-wrap">
-        <div class="hero-badge"><span class="live-radar-dot"></span> Portal Data Cabai Sumatera Utara</div>
-        <h1 class="hero-title">🌶️ SIMONICA-SU</h1>
-        <p class="hero-subtitle">
-            Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk
-            memantau produksi, harga di tingkat produsen, dan harga konsumen
-            cabai merah keriting serta cabai rawit antar-kabupaten/kota.
-        </p>
-        <div class="hero-stickers">
-            <span class="sticker-chip">🌶️ Komoditas Cabai</span>
-            <span class="sticker-chip">🌾 Produksi (kw)</span>
-            <span class="sticker-chip">💰 Harga Produsen</span>
-            <span class="sticker-chip">💵 Harga Konsumen</span>
-            <span class="sticker-chip">📍 Kab/Kota Sumut</span>
-        </div>
-    </div>
-    {HERO_2D_SVG}
-</div>
-
-<div class="welcome-strip">
-    <div class="welcome-box">
-        <div class="welcome-box-head">
-            <span class="icon-2d-badge" style="background:#FEE2E2;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="12" width="4" height="8" rx="1.5" fill="#DC2626"/>
-                    <rect x="10" y="7" width="4" height="13" rx="1.5" fill="#EF4444"/>
-                    <rect x="17" y="4" width="4" height="16" rx="1.5" fill="#16A34A"/>
-                </svg>
-            </span>
-            <p class="welcome-box-title">Pantau Produksi Panen</p>
-        </div>
-        <p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>
-    </div>
-    <div class="welcome-box">
-        <div class="welcome-box-head">
-            <span class="icon-2d-badge" style="background:#DCFCE7;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 17L9 11L13 15L21 7" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M16 7H21V12" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-            <p class="welcome-box-title">Bandingkan Harga Pasar</p>
-        </div>
-        <p class="welcome-box-text">Amati pergerakan rata-rata harga produsen dan harga konsumen (Rp/kg) secara interaktif.</p>
-    </div>
-    <div class="welcome-box">
-        <div class="welcome-box-head">
-            <span class="icon-2d-badge" style="background:#FEF3C7;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M4 18H20" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-            </span>
-            <p class="welcome-box-title">Eksplorasi & Unduh CSV</p>
-        </div>
-        <p class="welcome-box-text">Saring data sesuai kebutuhan lalu unduh tabel hasil filter langsung dalam format CSV.</p>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    f'<div class="hero-card">'
+    f'<div class="hero-content-wrap">'
+    f'<div class="hero-badge"><span class="live-radar-dot"></span> Portal Data Cabai Sumatera Utara</div>'
+    f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
+    f'<p class="hero-subtitle">'
+    f'Sistem Monitoring Cabai Sumatera Utara — platform informasi terintegrasi untuk '
+    f'memantau produksi, harga di tingkat produsen, dan harga konsumen '
+    f'cabai merah keriting serta cabai rawit antar-kabupaten/kota.'
+    f'</p>'
+    f'<div class="hero-stickers">'
+    f'<span class="sticker-chip">🌶️ Komoditas Cabai</span>'
+    f'<span class="sticker-chip">🌾 Produksi (kw)</span>'
+    f'<span class="sticker-chip">💰 Harga Produsen</span>'
+    f'<span class="sticker-chip">💵 Harga Konsumen</span>'
+    f'<span class="sticker-chip">📍 Kab/Kota Sumut</span>'
+    f'</div>'
+    f'</div>'
+    f'{HERO_2D_SVG}'
+    f'</div>'
+    f'<div class="welcome-strip">'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#FEE2E2;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1.5" fill="#DC2626"/><rect x="10" y="7" width="4" height="13" rx="1.5" fill="#EF4444"/><rect x="17" y="4" width="4" height="16" rx="1.5" fill="#16A34A"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Pantau Produksi Panen</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Cek volume produksi (kw) per tahun, wilayah, dan jenis cabai dengan pilihan chart fleksibel.</p>'
+    f'</div>'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#DCFCE7;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17L9 11L13 15L21 7" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7H21V12" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Bandingkan Harga Pasar</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Amati pergerakan rata-rata harga produsen dan harga konsumen (Rp/kg) secara interaktif.</p>'
+    f'</div>'
+    f'<div class="welcome-box">'
+    f'<div class="welcome-box-head">'
+    f'<span class="icon-2d-badge" style="background:#FEF3C7;">'
+    f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4V15M12 15L8 11M12 15L16 11" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18H20" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/></svg>'
+    f'</span>'
+    f'<p class="welcome-box-title">Eksplorasi & Unduh CSV</p>'
+    f'</div>'
+    f'<p class="welcome-box-text">Saring data sesuai kebutuhan lalu unduh tabel hasil filter langsung dalam format CSV.</p>'
+    f'</div>'
+    f'</div>',
+    unsafe_allow_html=True
+)
 
 with st.expander("🔗 Link Share Website SIMONICA-SU (Klik untuk Salin & Bagikan)"):
     st.caption("Klik tombol salin di pojok kanan kotak link atau kirim langsung via aplikasi pesan:")
     st.code(URL_WEBSITE_SIMONICA, language="text")
     st.markdown(
-        f"""
-        <div class="share-btn-row">
-            <a class="share-btn-wa" href="https://wa.me/?text={quote(f'🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara): {URL_WEBSITE_SIMONICA}')}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>
-            <a class="share-btn-tg" href="https://t.me/share/url?url={quote(URL_WEBSITE_SIMONICA)}&text={quote('🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara)')}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>
-        </div>
-        """,
+        f'<div class="share-btn-row">'
+        f'<a class="share-btn-wa" href="https://wa.me/?text={quote(f"🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara): {URL_WEBSITE_SIMONICA}")}" target="_blank" rel="noopener noreferrer">💬 Bagikan ke WhatsApp</a>'
+        f'<a class="share-btn-tg" href="https://t.me/share/url?url={quote(URL_WEBSITE_SIMONICA)}&text={quote("🌶️ Cek dashboard SIMONICA-SU (Monitoring Cabai Sumatera Utara)")}" target="_blank" rel="noopener noreferrer">✈️ Bagikan ke Telegram</a>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -1601,12 +1554,13 @@ for kolom in kolom_numerik:
 # 6. SIDEBAR NAVIGASI, STATUS PERAN & FILTER
 # ==========================================
 
-st.sidebar.markdown("""
-<div class="sidebar-brand">
-    <p class="sidebar-brand-title">🌶️ Panel Kontrol SIMONICA-SU</p>
-    <p class="sidebar-brand-desc">Pilih halaman dan sesuaikan opsi 📅 Tahun, 📍 Kabupaten, serta 🌶️ Komoditas.</p>
-</div>
-""", unsafe_allow_html=True)
+st.sidebar.markdown(
+    '<div class="sidebar-brand">'
+    '<p class="sidebar-brand-title">🌶️ Panel Kontrol SIMONICA-SU</p>'
+    '<p class="sidebar-brand-desc">Pilih halaman dan sesuaikan opsi 📅 Tahun, 📍 Kabupaten, serta 🌶️ Komoditas.</p>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 if is_admin:
     st.sidebar.success(f"🛠️ Mode Admin (Bisa Edit)\n{ADMIN_EMAIL}")
@@ -1752,18 +1706,16 @@ ringkas_kom = ringkas_pilihan(selected_komoditas, komoditas_options, "🌶️ Ko
 label_peran = "🛠️ Admin (Bisa Edit)" if is_admin else "👤 Pengguna (Tidak Bisa Edit)"
 
 st.markdown(
-    f"""
-    <div class="filter-summary-bar">
-        <div class="filter-pill-group">
-            <span style="font-size:0.84rem;font-weight:700;color:#0F172A;">🎯 Opsi Aktif:</span>
-            <span class="filter-pill">{ringkas_tahun}</span>
-            <span class="filter-pill">{ringkas_kab}</span>
-            <span class="filter-pill green">{ringkas_kom}</span>
-            <span class="filter-pill amber">{label_peran}</span>
-        </div>
-        <span class="filter-pill amber">📦 {len(filtered_df):,} baris data</span>
-    </div>
-    """,
+    f'<div class="filter-summary-bar">'
+    f'<div class="filter-pill-group">'
+    f'<span style="font-size:0.84rem;font-weight:700;color:#0F172A;">🎯 Opsi Aktif:</span>'
+    f'<span class="filter-pill">{ringkas_tahun}</span>'
+    f'<span class="filter-pill">{ringkas_kab}</span>'
+    f'<span class="filter-pill green">{ringkas_kom}</span>'
+    f'<span class="filter-pill amber">{label_peran}</span>'
+    f'</div>'
+    f'<span class="filter-pill amber">📦 {len(filtered_df):,} baris data</span>'
+    f'</div>',
     unsafe_allow_html=True
 )
 
@@ -2120,11 +2072,12 @@ tampilkan_bagian_share(
     info_ringkas=f"{menu} · {ringkas_tahun} · {ringkas_kom}"
 )
 
-st.markdown("""
-<div class="app-footer">
-    <span>🌶️ <strong>SIMONICA-SU</strong> · Sistem Monitoring Cabai Sumatera Utara</span>
-    <span>🗄️ Sumber data: Data Warehouse Kelompok (<code>cabai_pusat</code>)</span>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<div class="app-footer">'
+    '<span>🌶️ <strong>SIMONICA-SU</strong> · Sistem Monitoring Cabai Sumatera Utara</span>'
+    '<span>🗄️ Sumber data: Data Warehouse Kelompok (<code>cabai_pusat</code>)</span>'
+    '</div>',
+    unsafe_allow_html=True
+)
 
 aktifkan_scroll_motion()
