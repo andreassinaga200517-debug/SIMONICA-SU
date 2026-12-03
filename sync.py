@@ -934,14 +934,15 @@ st.markdown(f"""
         border-color: #FDE68A;
     }}
 
-    /* Kartu Metrik KPI Modern — Gaya Kartu Produk/Highlight */
+    /* Kartu Metrik KPI Modern — Responsif Anti Terpotong & Anti Keluar Bingkai */
     [data-testid="stMetric"] {{
         background: #FFFFFF;
-        padding: 18px 20px;
+        padding: 16px 14px;
         border-radius: 20px;
         border: 1px solid #E5DFD0;
         border-bottom: 4px solid #15803D;
         box-shadow: 0 8px 24px rgba(28, 25, 23, 0.05);
+        overflow: hidden;
         transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
     }}
@@ -952,24 +953,31 @@ st.markdown(f"""
         border-color: #15803D;
     }}
 
-    [data-testid="stMetricLabel"] {{
-        font-size: 0.82rem !important;
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] > div,
+    [data-testid="stMetricLabel"] p {{
+        font-size: 0.78rem !important;
         font-weight: 600 !important;
         color: #57534E !important;
         white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        line-height: 1.3 !important;
     }}
 
     [data-testid="stMetricValue"] {{
-        font-size: clamp(1.05rem, 1.45vw, 1.42rem) !important;
+        font-size: clamp(0.92rem, 1.15vw, 1.22rem) !important;
         font-weight: 800 !important;
         color: #1C1917 !important;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.02em;
+        line-height: 1.25 !important;
+        margin-top: 4px;
     }}
 
     [data-testid="stMetricValue"] > div {{
-        white-space: nowrap !important;
-        overflow: visible !important;
-        text-overflow: unset !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
     }}
 
     /* Judul Bagian Gaya Editorial Serif */
