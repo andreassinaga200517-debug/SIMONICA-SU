@@ -30,11 +30,17 @@ WARNA_KOMODITAS = {
     "Tidak Diketahui": "#64748B"
 }
 
-# Gambar panen cabai merah segar untuk aksen Hero Banner
+# Gambar panen cabai merah segar (cadangan & aksen Hero Banner)
 BG_CABAI_SCROLL = (
     "https://png.pngtree.com/thumb_back/fh260/background/20250704/"
     "pngtree-fresh-red-chili-peppers-heap-spicy-food-harvest-image_17591770.webp"
 )
+
+# Video latar belakang cabai untuk halaman login awal (MP4 langsung + cadangan otomatis)
+VIDEO_BG_CABAI_URLS = [
+    "https://assets.mixkit.co/videos/preview/mixkit-red-chili-peppers-on-a-wooden-table-42885-large.mp4",
+    "https://assets.mixkit.co/videos/preview/mixkit-red-peppers-falling-in-slow-motion-42889-large.mp4",
+]
 
 # Ilustrasi SVG 2D Animasi Cabai Merah & Cabai Rawit
 HERO_2D_SVG = (
@@ -257,7 +263,7 @@ st.markdown(f"""
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        animation: entranceCurtainFade 1.3s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        animation: entranceCurtainFade 1.35s cubic-bezier(0.77, 0, 0.175, 1) forwards;
     }}
 
     .entrance-emblem {{
@@ -285,6 +291,44 @@ st.markdown(f"""
         border-radius: 999px;
         margin-top: 14px;
         animation: entranceLineExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }}
+
+    /* Video Background Fullscreen Khusus Halaman Login */
+    .login-video-bg-wrap {{
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background: url("{BG_CABAI_SCROLL}") center / cover no-repeat;
+    }}
+
+    .login-video-bg-wrap video {{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+        filter: saturate(1.15) contrast(1.05);
+    }}
+
+    .login-video-overlay {{
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(20, 54, 31, 0.78) 0%,
+            rgba(28, 25, 23, 0.72) 50%,
+            rgba(127, 29, 29, 0.78) 100%
+        );
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
     }}
 
     /* Bilah Progres Scroll di Paling Atas Layar */
@@ -328,13 +372,16 @@ st.markdown(f"""
 
     [data-testid="stAppViewContainer"] > .main {{
         background: transparent;
+        position: relative;
+        z-index: 1;
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(253, 251, 247, 0.90) !important;
+        background: rgba(253, 251, 247, 0.88) !important;
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         border-bottom: 1px solid #E5DFD0;
+        z-index: 2;
     }}
 
     .block-container {{
@@ -342,6 +389,8 @@ st.markdown(f"""
         padding-bottom: 2.75rem;
         max-width: 1240px;
         background: transparent;
+        position: relative;
+        z-index: 2;
     }}
 
     /* Seluruh teks umum & label widget gelap dan kontras */
@@ -367,11 +416,12 @@ st.markdown(f"""
     [data-testid="stSidebar"] [data-testid="stRadio"],
     [data-testid="stSidebar"] [data-testid="stMultiSelect"],
     [data-testid="stSidebar"] [data-testid="stTextInput"] {{
-        background: #FFFFFF !important;
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(10px);
         padding: 13px 16px;
         border-radius: 16px;
         border: 1px solid #E5DFD0;
-        box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
+        box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
         margin-bottom: 10px;
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }}
@@ -381,7 +431,7 @@ st.markdown(f"""
     .main [data-testid="stTextInput"]:hover,
     .main [data-testid="stForm"]:hover {{
         transform: translateY(-2px);
-        box-shadow: 0 12px 26px rgba(28, 25, 23, 0.08);
+        box-shadow: 0 12px 26px rgba(28, 25, 23, 0.12);
         border-color: #15803D;
     }}
 
@@ -488,7 +538,7 @@ st.markdown(f"""
         border-radius: 999px !important;
         font-weight: 600 !important;
         padding: 9px 22px !important;
-        box-shadow: 0 4px 12px rgba(21, 128, 61, 0.08);
+        box-shadow: 0 4px 12px rgba(21, 128, 61, 0.12);
         transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }}
 
@@ -498,7 +548,7 @@ st.markdown(f"""
         background: linear-gradient(135deg, #15803D 0%, #166534 100%) !important;
         color: #FDFBF7 !important;
         transform: translateY(-2px);
-        box-shadow: 0 10px 22px rgba(21, 128, 61, 0.24) !important;
+        box-shadow: 0 10px 22px rgba(21, 128, 61, 0.28) !important;
     }}
 
     [data-testid="stDownloadButton"] button:active,
@@ -507,20 +557,23 @@ st.markdown(f"""
         transform: translateY(0px) scale(0.98);
     }}
 
-    /* Kartu Halaman Login Awal dengan Bingkai Editorial & Staggered Entrance */
+    /* Kartu Halaman Login Awal dengan Bingkai Glassmorphism di Atas Video */
     .login-role-card {{
-        background: #FFFFFF;
-        border: 1px solid #E5DFD0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(253, 251, 247, 0.65);
         border-radius: 22px;
         padding: 26px 28px;
-        box-shadow: 0 10px 28px rgba(28, 25, 23, 0.07);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
         height: 100%;
+        margin-bottom: 12px;
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
     }}
 
     .login-role-card:hover {{
         transform: translateY(-6px);
-        box-shadow: 0 18px 36px rgba(28, 25, 23, 0.12);
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.30);
     }}
 
     .login-role-card.admin-card {{
@@ -545,7 +598,7 @@ st.markdown(f"""
         font-size: 0.89rem;
         color: #57534E !important;
         font-weight: 400 !important;
-        margin: 0 0 14px 0;
+        margin: 0 0 6px 0;
         line-height: 1.6;
     }}
 
@@ -559,10 +612,21 @@ st.markdown(f"""
         color: #FDFBF7;
         padding: 40px 42px 50px 42px;
         border-radius: 26px;
-        box-shadow: 0 18px 38px rgba(28, 25, 23, 0.16);
+        box-shadow: 0 18px 38px rgba(28, 25, 23, 0.22);
         margin-bottom: 18px;
-        border: 1px solid #D6CFC0;
+        border: 1px solid rgba(253, 251, 247, 0.35);
         animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }}
+
+    .hero-card.login-glass-hero {{
+        background: linear-gradient(
+            125deg,
+            rgba(20, 54, 31, 0.76) 0%,
+            rgba(127, 29, 29, 0.68) 56%,
+            rgba(20, 83, 45, 0.76) 100%
+        );
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
     }}
 
     .hero-card::after {{
@@ -1216,6 +1280,22 @@ def tampilkan_tirai_entrance(mode_label="Portal Monitoring Cabai Sumatera Utara"
     )
 
 
+def tampilkan_video_bg_login():
+    """Memasang video cabai fullscreen di belakang layar login awal dengan cadangan gambar otomatis."""
+    sources_html = "".join(
+        f'<source src="{url}" type="video/mp4">' for url in VIDEO_BG_CABAI_URLS
+    )
+    st.markdown(
+        f'<div class="login-video-bg-wrap" aria-hidden="true">'
+        f'<video autoplay loop muted playsinline poster="{BG_CABAI_SCROLL}">'
+        f'{sources_html}'
+        f'</video>'
+        f'<div class="login-video-overlay"></div>'
+        f'</div>',
+        unsafe_allow_html=True
+    )
+
+
 def aktifkan_scroll_motion():
     """Mengaktifkan scroll progress bar, scroll reveal, dan animasi counter angka KPI."""
     components.html(
@@ -1603,7 +1683,7 @@ def execute_query(query, params=None):
 
 
 # ==========================================
-# 3. LAYAR LOGIN AWAL (ADMIN VS PENGGUNA)
+# 3. LAYAR LOGIN AWAL (VIDEO BG + ADMIN VS PENGGUNA)
 # ==========================================
 
 if "role" not in st.session_state:
@@ -1613,12 +1693,14 @@ if "entrance_shown_for" not in st.session_state:
     st.session_state["entrance_shown_for"] = None
 
 if st.session_state["role"] is None:
+    tampilkan_video_bg_login()
+
     if st.session_state["entrance_shown_for"] != "login":
         tampilkan_tirai_entrance("Portal Monitoring Cabai Sumatera Utara")
         st.session_state["entrance_shown_for"] = "login"
 
     st.markdown(
-        f'<div class="hero-card">'
+        f'<div class="hero-card login-glass-hero">'
         f'<div class="hero-content-wrap">'
         f'<div class="hero-badge"><span class="live-radar-dot"></span> Portal Masuk SIMONICA-SU</div>'
         f'<h1 class="hero-title">🌶️ SIMONICA-SU</h1>'
